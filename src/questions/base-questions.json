@@ -1,0 +1,4159 @@
+[
+ {
+  "id": "fd-da28f6b1ee",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "easy",
+  "prompt": "Wie heißt die Hauptstadt von Portugal?",
+  "correctAnswer": "Lissabon",
+  "acceptedVariants": [
+   "Lisboa",
+   "Lisbon"
+  ],
+  "sourceTitle": "Wikipedia: Lissabon",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272797220",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdiehauptstadtvonportugal",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-4920b594bc",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Welcher Fluss fließt durch Wien, Bratislava, Budapest und Belgrad?",
+  "correctAnswer": "Donau",
+  "acceptedVariants": [
+   "Danube",
+   "Duna"
+  ],
+  "sourceTitle": "Wikipedia: Donau",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273319638",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherflussfliesstdurchwienbratislavabudapestundbelgrad",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-da80a36c92",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Welche Meerenge trennt Europa und Afrika an der schmalsten Stelle?",
+  "correctAnswer": "Straße von Gibraltar",
+  "acceptedVariants": [
+   "Gibraltar",
+   "Meerenge von Gibraltar",
+   "Strasse von Gibraltar"
+  ],
+  "sourceTitle": "Wikipedia: Straße von Gibraltar",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271799831",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchemeerengetrennteuropaundafrikaanderschmalstenstelle",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-36bf0b2a97",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie heißt die Hauptstadt von Australien?",
+  "correctAnswer": "Canberra",
+  "acceptedVariants": [],
+  "explanation": "Sydney ist größer, die Hauptstadt ist aber Canberra.",
+  "sourceTitle": "Wikipedia: Canberra",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272750954",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdiehauptstadtvonaustralien",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-0f17d4a628",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "easy",
+  "prompt": "Auf welchem Kontinent liegt die Wüste Gobi?",
+  "correctAnswer": "Asien",
+  "acceptedVariants": [
+   "Asia",
+   "Zentralasien",
+   "Ostasien"
+  ],
+  "sourceTitle": "Wikipedia: Gobi",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272599081",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "aufwelchemkontinentliegtdiewustegobi",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f854c9ef78",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Welcher See ist der tiefste der Erde?",
+  "correctAnswer": "Baikalsee",
+  "acceptedVariants": [
+   "Baikal",
+   "Der Baikal"
+  ],
+  "sourceTitle": "Wikipedia: Baikalsee",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272664838",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherseeistdertiefstedererde",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-cdff9f7fd2",
+  "type": "text",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie heißt die größte Insel der Erde?",
+  "correctAnswer": "Grönland",
+  "acceptedVariants": [
+   "Greenland",
+   "Kalaallit Nunaat"
+  ],
+  "explanation": "Australien ist größer, gilt aber als Kontinent.",
+  "sourceTitle": "Wikipedia: Grönland",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273368394",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdiegrossteinseldererde",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-9b1e0b6faa",
+  "type": "multipleChoice",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "In welchem Land liegt die Ruinenstadt Machu Picchu?",
+  "correctAnswer": "Peru",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Peru"
+   },
+   {
+    "id": "b",
+    "text": "Bolivien"
+   },
+   {
+    "id": "c",
+    "text": "Ecuador"
+   },
+   {
+    "id": "d",
+    "text": "Mexiko"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Machu Picchu",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273158608",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemlandliegtdieruinenstadtmachupicchu",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2e84e2b359",
+  "type": "multipleChoice",
+  "category": "Geografie",
+  "difficulty": "hard",
+  "prompt": "Welches dieser Länder hat keinen Zugang zum Meer?",
+  "correctAnswer": "Paraguay",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Paraguay"
+   },
+   {
+    "id": "b",
+    "text": "Uruguay"
+   },
+   {
+    "id": "c",
+    "text": "Guatemala"
+   },
+   {
+    "id": "d",
+    "text": "Kambodscha"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Paraguay",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273298860",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesdieserlanderhatkeinenzugangzummeer",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-bed7766444",
+  "type": "multipleChoice",
+  "category": "Geografie",
+  "difficulty": "easy",
+  "prompt": "In welchem Gebirge liegt der Mount Everest?",
+  "correctAnswer": "Himalaya",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Himalaya"
+   },
+   {
+    "id": "b",
+    "text": "Karakorum"
+   },
+   {
+    "id": "c",
+    "text": "Anden"
+   },
+   {
+    "id": "d",
+    "text": "Kaukasus"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Mount Everest",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272969920",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemgebirgeliegtdermounteverest",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a560328ce8",
+  "type": "multipleChoice",
+  "category": "Geografie",
+  "difficulty": "hard",
+  "prompt": "Wie heißt die Hauptstadt von Neuseeland?",
+  "correctAnswer": "Wellington",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Wellington"
+   },
+   {
+    "id": "b",
+    "text": "Auckland"
+   },
+   {
+    "id": "c",
+    "text": "Christchurch"
+   },
+   {
+    "id": "d",
+    "text": "Hamilton"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Wellington",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272219298",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdiehauptstadtvonneuseeland",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d9aff85683",
+  "type": "number",
+  "category": "Geografie",
+  "difficulty": "easy",
+  "prompt": "Wie viele Bundesländer hat Deutschland?",
+  "correctAnswer": 16,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Land (Deutschland)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272868611",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielebundeslanderhatdeutschland",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-8c1a5b69f4",
+  "type": "number",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie viele Nachbarstaaten grenzen auf dem Landweg an Deutschland?",
+  "correctAnswer": 9,
+  "acceptedVariants": [],
+  "explanation": "Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien und Niederlande.",
+  "sourceTitle": "Wikipedia: Deutschland",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273407163",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielenachbarstaatengrenzenaufdemlandwegandeutschland",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fbaafcd10a",
+  "type": "estimate",
+  "category": "Geografie",
+  "difficulty": "easy",
+  "prompt": "Wie viele Meter über dem Meer liegt der Gipfel der Zugspitze?",
+  "correctAnswer": 2962,
+  "acceptedVariants": [],
+  "unit": "m",
+  "sourceTitle": "Wikipedia: Zugspitze",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273415482",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielemeteruberdemmeerliegtdergipfelderzugspitze",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-21e74746f9",
+  "type": "estimate",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie viele Meter tief ist der Baikalsee an seiner tiefsten Stelle?",
+  "correctAnswer": 1642,
+  "acceptedVariants": [],
+  "unit": "m",
+  "sourceTitle": "Wikipedia: Baikalsee",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272664838",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielemetertiefistderbaikalseeanseinertiefstenstelle",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-0b094fa0d7",
+  "type": "estimate",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie viele Kilometer lang ist der Suezkanal?",
+  "correctAnswer": 193.3,
+  "acceptedVariants": [],
+  "unit": "km",
+  "explanation": "Gemeint ist die Länge einschließlich der nördlichen und südlichen Zufahrtskanäle.",
+  "sourceTitle": "Wikipedia: Suezkanal",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271181891",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielekilometerlangistdersuezkanal",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-41b9a182d0",
+  "type": "estimate",
+  "category": "Geografie",
+  "difficulty": "medium",
+  "prompt": "Wie viele Meter hoch ist der Kilimandscharo?",
+  "correctAnswer": 5895,
+  "acceptedVariants": [],
+  "unit": "m",
+  "sourceTitle": "Wikipedia: Kilimandscharo",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270891480",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielemeterhochistderkilimandscharo",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-308e70b816",
+  "type": "estimate",
+  "category": "Geografie",
+  "difficulty": "hard",
+  "prompt": "Wie viele Quadratkilometer groß ist das Bundesland Saarland, gerundet auf ganze Zahlen?",
+  "correctAnswer": 2570,
+  "acceptedVariants": [],
+  "unit": "km²",
+  "explanation": "Je nach Rundung werden 2.570 Quadratkilometer angegeben.",
+  "sourceTitle": "Wikipedia: Saarland",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272808136",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielequadratkilometergrossistdasbundeslandsaarlandgerundetaufganzezahlen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-6da8437316",
+  "type": "number",
+  "category": "Geschichte",
+  "difficulty": "easy",
+  "prompt": "In welchem Jahr fiel die Berliner Mauer?",
+  "correctAnswer": 1989,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Berliner Mauer",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273377998",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrfieldieberlinermauer",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-dbc244abb9",
+  "type": "number",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr begann die Französische Revolution?",
+  "correctAnswer": 1789,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Französische Revolution",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272777327",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrbeganndiefranzosischerevolution",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-5e9946b24b",
+  "type": "number",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr betrat zum ersten Mal ein Mensch den Mond?",
+  "correctAnswer": 1969,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Apollo 11",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272934327",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrbetratzumerstenmaleinmenschdenmond",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e3b14772ca",
+  "type": "number",
+  "category": "Geschichte",
+  "difficulty": "easy",
+  "prompt": "In welchem Jahr endete der Zweite Weltkrieg?",
+  "correctAnswer": 1945,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Zweiter Weltkrieg",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272788020",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrendetederzweiteweltkrieg",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-ed561a3d53",
+  "type": "text",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "Welche Stadt wurde im Jahr 79 zusammen mit Herculaneum vom Vesuv verschüttet?",
+  "correctAnswer": "Pompeji",
+  "acceptedVariants": [
+   "Pompeii",
+   "Pompei"
+  ],
+  "sourceTitle": "Wikipedia: Pompeji",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271183336",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchestadtwurdeimjahr79zusammenmitherculaneumvomvesuvverschuttet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-35f5afc94e",
+  "type": "text",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "Wer erreichte 1492 mit drei Schiffen die Karibik?",
+  "correctAnswer": "Christoph Kolumbus",
+  "acceptedVariants": [
+   "Kolumbus",
+   "Columbus",
+   "Christopher Columbus",
+   "Cristóbal Colón"
+  ],
+  "sourceTitle": "Wikipedia: Christoph Kolumbus",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272952985",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wererreichte1492mitdreischiffendiekaribik",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a80812e65f",
+  "type": "text",
+  "category": "Geschichte",
+  "difficulty": "easy",
+  "prompt": "Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?",
+  "correctAnswer": "Konrad Adenauer",
+  "acceptedVariants": [
+   "Adenauer"
+  ],
+  "sourceTitle": "Wikipedia: Konrad Adenauer",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273120161",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werwardererstebundeskanzlerderbundesrepublikdeutschland",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-186ffa731c",
+  "type": "text",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "Wie heißt der Stein, mit dessen Hilfe die ägyptischen Hieroglyphen entziffert wurden?",
+  "correctAnswer": "Stein von Rosette",
+  "acceptedVariants": [
+   "Rosetta-Stein",
+   "Rosettastein",
+   "Rosetta Stone",
+   "Rosette",
+   "Stein von Rosetta"
+  ],
+  "sourceTitle": "Wikipedia: Stein von Rosette",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268605849",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdersteinmitdessenhilfedieagyptischenhieroglyphenentziffertwurden",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d9c7c95ed6",
+  "type": "text",
+  "category": "Geschichte",
+  "difficulty": "hard",
+  "prompt": "Welche Königin regierte das Vereinigte Königreich von 1837 bis 1901?",
+  "correctAnswer": "Victoria",
+  "acceptedVariants": [
+   "Queen Victoria",
+   "Königin Victoria",
+   "Viktoria",
+   "Königin Viktoria"
+  ],
+  "sourceTitle": "Wikipedia: Victoria (Vereinigtes Königreich)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273152243",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchekoniginregiertedasvereinigtekonigreichvon1837bis1901",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-7bd8ae1052",
+  "type": "multipleChoice",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "Welches Volk erbaute die Stadt Tenochtitlan?",
+  "correctAnswer": "Azteken",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Azteken"
+   },
+   {
+    "id": "b",
+    "text": "Inka"
+   },
+   {
+    "id": "c",
+    "text": "Maya"
+   },
+   {
+    "id": "d",
+    "text": "Olmeken"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Tenochtitlan",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272052564",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesvolkerbautediestadttenochtitlan",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-3d79335721",
+  "type": "multipleChoice",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "In welcher Stadt wurde 1914 der österreichische Thronfolger Franz Ferdinand ermordet?",
+  "correctAnswer": "Sarajevo",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Sarajevo"
+   },
+   {
+    "id": "b",
+    "text": "Belgrad"
+   },
+   {
+    "id": "c",
+    "text": "Wien"
+   },
+   {
+    "id": "d",
+    "text": "Zagreb"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Attentat von Sarajevo",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272941031",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadtwurde1914derosterreichischethronfolgerfranzferdinandermordet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e4d9067dda",
+  "type": "multipleChoice",
+  "category": "Geschichte",
+  "difficulty": "hard",
+  "prompt": "Wie hieß das Schiff, mit dem die Pilgerväter 1620 nach Nordamerika segelten?",
+  "correctAnswer": "Mayflower",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Mayflower"
+   },
+   {
+    "id": "b",
+    "text": "Santa Maria"
+   },
+   {
+    "id": "c",
+    "text": "Endeavour"
+   },
+   {
+    "id": "d",
+    "text": "Victory"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Mayflower",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271907852",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wiehiessdasschiffmitdemdiepilgervater1620nachnordamerikasegelten",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-541b9369c1",
+  "type": "multipleChoice",
+  "category": "Geschichte",
+  "difficulty": "hard",
+  "prompt": "In welcher Stadt trat 1848 die erste gesamtdeutsche Nationalversammlung zusammen?",
+  "correctAnswer": "Frankfurt am Main",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Frankfurt am Main"
+   },
+   {
+    "id": "b",
+    "text": "Weimar"
+   },
+   {
+    "id": "c",
+    "text": "Berlin"
+   },
+   {
+    "id": "d",
+    "text": "Leipzig"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "explanation": "Sie tagte in der Frankfurter Paulskirche.",
+  "sourceTitle": "Wikipedia: Frankfurter Nationalversammlung",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273275998",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadttrat1848dieerstegesamtdeutschenationalversammlungzusammen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-5e75956ea0",
+  "type": "estimate",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr wurde Karl der Große zum Kaiser gekrönt?",
+  "correctAnswer": 800,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Karl der Große",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272884614",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdekarldergrossezumkaisergekront",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-598bfc7112",
+  "type": "estimate",
+  "category": "Geschichte",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr sank die Titanic?",
+  "correctAnswer": 1912,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Titanic (Schiff)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272904031",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrsankdietitanic",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-af62d117f5",
+  "type": "estimate",
+  "category": "Geschichte",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr fuhr die Dampflokomotive „Adler“ zum ersten Mal zwischen Nürnberg und Fürth?",
+  "correctAnswer": 1835,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: LEG – Adler und Pfeil",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271486729",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrfuhrdiedampflokomotiveadlerzumerstenmalzwischennurnbergundfurth",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-7356c27df8",
+  "type": "estimate",
+  "category": "Geschichte",
+  "difficulty": "hard",
+  "prompt": "Welches Jahr gilt offiziell als das der Wiederentdeckung von Machu Picchu?",
+  "correctAnswer": 1911,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Machu Picchu",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273158608",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesjahrgiltoffiziellalsdasderwiederentdeckungvonmachupicchu",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-00c4ecb1fd",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "easy",
+  "prompt": "Welches chemische Element hat das Symbol O?",
+  "correctAnswer": "Sauerstoff",
+  "acceptedVariants": [
+   "Oxygen",
+   "Oxygenium"
+  ],
+  "sourceTitle": "Wikipedia: Sauerstoff",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272953181",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcheschemischeelementhatdassymbolo",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-db650ae52a",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Welches chemische Element hat das Symbol Fe?",
+  "correctAnswer": "Eisen",
+  "acceptedVariants": [
+   "Ferrum",
+   "Iron"
+  ],
+  "sourceTitle": "Wikipedia: Eisen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272963047",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcheschemischeelementhatdassymbolfe",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-8d59b28598",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Welcher Planet unseres Sonnensystems ist der größte?",
+  "correctAnswer": "Jupiter",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Jupiter (Planet)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272225920",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherplanetunseressonnensystemsistdergrosste",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-33e7a5ae38",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "easy",
+  "prompt": "Welcher Planet ist der Sonne am nächsten?",
+  "correctAnswer": "Merkur",
+  "acceptedVariants": [
+   "Mercury"
+  ],
+  "sourceTitle": "Wikipedia: Merkur (Planet)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272667782",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherplanetistdersonneamnachsten",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-31cae42c67",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Wer veröffentlichte die spezielle und die allgemeine Relativitätstheorie?",
+  "correctAnswer": "Albert Einstein",
+  "acceptedVariants": [
+   "Einstein"
+  ],
+  "sourceTitle": "Wikipedia: Albert Einstein",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273322656",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werveroffentlichtediespezielleunddieallgemeinerelativitatstheorie",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-53268f0390",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "Welches Metall ist bei Raumtemperatur und normalem Druck flüssig und steckte früher in Thermometern?",
+  "correctAnswer": "Quecksilber",
+  "acceptedVariants": [
+   "Mercury",
+   "Hydrargyrum"
+  ],
+  "sourceTitle": "Wikipedia: Quecksilber",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273394156",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesmetallistbeiraumtemperaturundnormalemdruckflussigundstecktefruherinthermometern",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-6a91ce6603",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Wer entdeckte 1928 die antibakterielle Wirkung von Penicillin?",
+  "correctAnswer": "Alexander Fleming",
+  "acceptedVariants": [
+   "Fleming"
+  ],
+  "sourceTitle": "Wikipedia: Alexander Fleming",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272038171",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werentdeckte1928dieantibakteriellewirkungvonpenicillin",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-77015319a6",
+  "type": "text",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "Welches Organ des Menschen produziert Insulin?",
+  "correctAnswer": "Bauchspeicheldrüse",
+  "acceptedVariants": [
+   "Pankreas",
+   "Pancreas"
+  ],
+  "sourceTitle": "Wikipedia: Bauchspeicheldrüse",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272147975",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesorgandesmenschenproduziertinsulin",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-039ff20ea6",
+  "type": "multipleChoice",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Welches Gas macht den größten Anteil der Erdatmosphäre aus?",
+  "correctAnswer": "Stickstoff",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Stickstoff"
+   },
+   {
+    "id": "b",
+    "text": "Sauerstoff"
+   },
+   {
+    "id": "c",
+    "text": "Kohlenstoffdioxid"
+   },
+   {
+    "id": "d",
+    "text": "Argon"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "explanation": "Trockene Luft besteht zu rund 78 Prozent aus Stickstoff.",
+  "sourceTitle": "Wikipedia: Erdatmosphäre",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269512997",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesgasmachtdengrosstenanteildererdatmosphareaus",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e06a33330b",
+  "type": "multipleChoice",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "Welche Einheit misst den elektrischen Widerstand?",
+  "correctAnswer": "Ohm",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Ohm"
+   },
+   {
+    "id": "b",
+    "text": "Volt"
+   },
+   {
+    "id": "c",
+    "text": "Ampere"
+   },
+   {
+    "id": "d",
+    "text": "Watt"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Ohm",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272930218",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcheeinheitmisstdenelektrischenwiderstand",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a48cd04f7f",
+  "type": "multipleChoice",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Woraus besteht ein Diamant?",
+  "correctAnswer": "Kohlenstoff",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Kohlenstoff"
+   },
+   {
+    "id": "b",
+    "text": "Silizium"
+   },
+   {
+    "id": "c",
+    "text": "Calcium"
+   },
+   {
+    "id": "d",
+    "text": "Quarz"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Diamant",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273302116",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "worausbestehteindiamant",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-24a33fb736",
+  "type": "multipleChoice",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "Wer stellte 1869 ein Periodensystem der Elemente vor?",
+  "correctAnswer": "Dmitri Mendelejew",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Dmitri Mendelejew"
+   },
+   {
+    "id": "b",
+    "text": "Louis Pasteur"
+   },
+   {
+    "id": "c",
+    "text": "Niels Bohr"
+   },
+   {
+    "id": "d",
+    "text": "Michael Faraday"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Dmitri Iwanowitsch Mendelejew",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272761974",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werstellte1869einperiodensystemderelementevor",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-ba5161c4b4",
+  "type": "number",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Wie viele Planeten hat unser Sonnensystem?",
+  "correctAnswer": 8,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Sonnensystem",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272479946",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieleplanetenhatunsersonnensystem",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-dbb9c59d25",
+  "type": "number",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Bei wie viel Grad Celsius siedet Wasser unter normalem Luftdruck auf Meereshöhe?",
+  "correctAnswer": 100,
+  "acceptedVariants": [],
+  "unit": "°C",
+  "sourceTitle": "Wikipedia: Wasser",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272901750",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "beiwievielgradcelsiussiedetwasserunternormalemluftdruckaufmeereshohe",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a92b75c9f0",
+  "type": "number",
+  "category": "Wissenschaft",
+  "difficulty": "easy",
+  "prompt": "Wie viele Zentimeter hat ein Meter?",
+  "correctAnswer": 100,
+  "acceptedVariants": [],
+  "unit": "cm",
+  "sourceTitle": "Wikipedia: Meter",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270814506",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielezentimeterhateinmeter",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e9ca3e8b2a",
+  "type": "number",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "Welche Ordnungszahl hat Kohlenstoff im Periodensystem?",
+  "correctAnswer": 6,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Kohlenstoff",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273101820",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcheordnungszahlhatkohlenstoffimperiodensystem",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2095053b52",
+  "type": "estimate",
+  "category": "Wissenschaft",
+  "difficulty": "easy",
+  "prompt": "Wie viele Kilometer legt Licht im Vakuum in einer Sekunde zurück?",
+  "correctAnswer": 299792.458,
+  "acceptedVariants": [],
+  "unit": "km",
+  "explanation": "Es sind 299.792,458 Kilometer pro Sekunde.",
+  "sourceTitle": "Wikipedia: Lichtgeschwindigkeit",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273221170",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielekilometerlegtlichtimvakuumineinersekundezuruck",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-018784a4ee",
+  "type": "estimate",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Bei wie viel Grad Celsius schmilzt Eisen?",
+  "correctAnswer": 1538,
+  "acceptedVariants": [],
+  "unit": "°C",
+  "sourceTitle": "Wikipedia: Eisen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272963047",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "beiwievielgradcelsiusschmilzteisen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e3f2e38c2d",
+  "type": "estimate",
+  "category": "Wissenschaft",
+  "difficulty": "medium",
+  "prompt": "Bei wie viel Grad Celsius schmilzt Gold?",
+  "correctAnswer": 1064,
+  "acceptedVariants": [],
+  "unit": "°C",
+  "explanation": "Der Schmelzpunkt liegt bei rund 1.064 Grad Celsius.",
+  "sourceTitle": "Wikipedia: Gold",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273166074",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "beiwievielgradcelsiusschmilztgold",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-81b60475ac",
+  "type": "estimate",
+  "category": "Wissenschaft",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr wurde der Planet Neptun entdeckt?",
+  "correctAnswer": 1846,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Neptun (Planet)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273370650",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdederplanetneptunentdeckt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-1605a5735f",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "easy",
+  "prompt": "Welches heute lebende Tier ist das größte und schwerste der Erde?",
+  "correctAnswer": "Blauwal",
+  "acceptedVariants": [
+   "Der Blauwal",
+   "Blue Whale"
+  ],
+  "sourceTitle": "Wikipedia: Blauwal",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269212801",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesheutelebendetieristdasgrossteundschwerstedererde",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-994fc3efd8",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Welches ist das schnellste Landtier auf kurzer Strecke?",
+  "correctAnswer": "Gepard",
+  "acceptedVariants": [
+   "Cheetah"
+  ],
+  "sourceTitle": "Wikipedia: Gepard",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273274827",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesistdasschnellstelandtieraufkurzerstrecke",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-00cf45328b",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Wovon ernährt sich der Koala fast ausschließlich?",
+  "correctAnswer": "Eukalyptus",
+  "acceptedVariants": [
+   "Eukalyptusblätter",
+   "Eukalyptusblättern",
+   "Blätter vom Eukalyptus"
+  ],
+  "sourceTitle": "Wikipedia: Koala",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273082820",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wovonernahrtsichderkoalafastausschliesslich",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f2916c9179",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "easy",
+  "prompt": "Wie heißt der Nachwuchs des Pferdes?",
+  "correctAnswer": "Fohlen",
+  "acceptedVariants": [
+   "Füllen"
+  ],
+  "sourceTitle": "Wikipedia: Fohlen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=251620506",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdernachwuchsdespferdes",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-0027fe11f0",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "hard",
+  "prompt": "Zu welcher Tierklasse gehören Spinnen, Skorpione und Milben?",
+  "correctAnswer": "Spinnentiere",
+  "acceptedVariants": [
+   "Arachnida",
+   "Arachniden"
+  ],
+  "sourceTitle": "Wikipedia: Spinnentiere",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=263631376",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "zuwelchertierklassegehorenspinnenskorpioneundmilben",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-87d1de61a3",
+  "type": "text",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Aus den Früchten welcher Pflanze wird Schokolade hergestellt?",
+  "correctAnswer": "Kakaobaum",
+  "acceptedVariants": [
+   "Kakao",
+   "Kakaopflanze",
+   "Kakaobohne",
+   "Theobroma cacao"
+  ],
+  "sourceTitle": "Wikipedia: Kakaobaum",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268908793",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "ausdenfruchtenwelcherpflanzewirdschokoladehergestellt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d33fb077aa",
+  "type": "multipleChoice",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Welcher dieser Vögel kann nicht fliegen?",
+  "correctAnswer": "Emu",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Emu"
+   },
+   {
+    "id": "b",
+    "text": "Albatros"
+   },
+   {
+    "id": "c",
+    "text": "Kranich"
+   },
+   {
+    "id": "d",
+    "text": "Uhu"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Großer Emu",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269007346",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherdieservogelkannnichtfliegen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-5d6b18fed7",
+  "type": "multipleChoice",
+  "category": "Natur",
+  "difficulty": "hard",
+  "prompt": "Wie viele Herzen hat ein Oktopus?",
+  "correctAnswer": "3",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "explanation": "Ein Hauptherz und zwei Kiemenherzen.",
+  "sourceTitle": "Wikipedia: Kraken",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=264687481",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieleherzenhateinoktopus",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-43a3e18385",
+  "type": "multipleChoice",
+  "category": "Natur",
+  "difficulty": "easy",
+  "prompt": "Zu welcher Gruppe zählt der Fliegenpilz?",
+  "correctAnswer": "Giftpilze",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Giftpilze"
+   },
+   {
+    "id": "b",
+    "text": "Speisepilze"
+   },
+   {
+    "id": "c",
+    "text": "Schimmelpilze"
+   },
+   {
+    "id": "d",
+    "text": "Hefepilze"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Fliegenpilz",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270622647",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "zuwelchergruppezahltderfliegenpilz",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a3c6b27c54",
+  "type": "multipleChoice",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Welches Säugetier legt Eier?",
+  "correctAnswer": "Schnabeltier",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Schnabeltier"
+   },
+   {
+    "id": "b",
+    "text": "Biber"
+   },
+   {
+    "id": "c",
+    "text": "Faultier"
+   },
+   {
+    "id": "d",
+    "text": "Gürteltier"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Schnabeltier",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269965411",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchessaugetierlegteier",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-1aa137786a",
+  "type": "multipleChoice",
+  "category": "Natur",
+  "difficulty": "hard",
+  "prompt": "Welcher Baum trägt Bucheckern?",
+  "correctAnswer": "Buche",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Buche"
+   },
+   {
+    "id": "b",
+    "text": "Eiche"
+   },
+   {
+    "id": "c",
+    "text": "Linde"
+   },
+   {
+    "id": "d",
+    "text": "Birke"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Rotbuche",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269461826",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherbaumtragtbucheckern",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2ed9336a87",
+  "type": "number",
+  "category": "Natur",
+  "difficulty": "easy",
+  "prompt": "Wie viele Beine hat eine Spinne?",
+  "correctAnswer": 8,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Webspinnen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269329056",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielebeinehateinespinne",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-54d79b5301",
+  "type": "number",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Wie viele Beine hat ein ausgewachsenes Insekt normalerweise?",
+  "correctAnswer": 6,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Insekten",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273264040",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielebeinehateinausgewachsenesinsektnormalerweise",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b128e999a1",
+  "type": "estimate",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Wie viele Tage ist eine Afrikanische Elefantenkuh ungefähr trächtig?",
+  "correctAnswer": 660,
+  "acceptedVariants": [],
+  "unit": "Tage",
+  "sourceTitle": "Wikipedia: Afrikanischer Elefant",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271663503",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieletageisteineafrikanischeelefantenkuhungefahrtrachtig",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-043aba2fd3",
+  "type": "estimate",
+  "category": "Natur",
+  "difficulty": "hard",
+  "prompt": "Wie viele Zähne hat ein ausgewachsener Haushund im vollständigen Gebiss?",
+  "correctAnswer": 42,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Haushund",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273089906",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielezahnehateinausgewachsenerhaushundimvollstandigengebiss",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2a1e283902",
+  "type": "estimate",
+  "category": "Natur",
+  "difficulty": "medium",
+  "prompt": "Wie viele Tage dauert es im Schnitt, bis ein Hühnerküken nach Brutbeginn schlüpft?",
+  "correctAnswer": 21,
+  "acceptedVariants": [],
+  "unit": "Tage",
+  "sourceTitle": "Wikipedia: Haushuhn",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272407422",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieletagedauertesimschnittbiseinhuhnerkukennachbrutbeginnschlupft",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-68a861d23c",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "easy",
+  "prompt": "Wer malte die „Mona Lisa“?",
+  "correctAnswer": "Leonardo da Vinci",
+  "acceptedVariants": [
+   "Leonardo",
+   "da Vinci"
+  ],
+  "sourceTitle": "Wikipedia: Mona Lisa",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273386087",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wermaltediemonalisa",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-85e93dafd8",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "Von wem stammt das Drama „Faust. Eine Tragödie“?",
+  "correctAnswer": "Johann Wolfgang von Goethe",
+  "acceptedVariants": [
+   "Goethe",
+   "Johann Wolfgang Goethe",
+   "J. W. von Goethe"
+  ],
+  "sourceTitle": "Wikipedia: Faust. Eine Tragödie",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270747321",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "vonwemstammtdasdramafausteinetragodie",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fb28c6903d",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "In welcher Stadt steht die Sagrada Família?",
+  "correctAnswer": "Barcelona",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Sagrada Família",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272649090",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadtstehtdiesagradafamilia",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-54fc67f8d6",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "Wer schrieb „Die Verwandlung“, in der Gregor Samsa als Ungeziefer erwacht?",
+  "correctAnswer": "Franz Kafka",
+  "acceptedVariants": [
+   "Kafka"
+  ],
+  "sourceTitle": "Wikipedia: Die Verwandlung",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273285814",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werschriebdieverwandlungindergregorsamsaalsungeziefererwacht",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2ebd35f72a",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "easy",
+  "prompt": "Wer schrieb „Romeo und Julia“?",
+  "correctAnswer": "William Shakespeare",
+  "acceptedVariants": [
+   "Shakespeare"
+  ],
+  "sourceTitle": "Wikipedia: Romeo und Julia",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273390624",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werschriebromeoundjulia",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fd947b38e1",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "In welchem Museum hängt die „Mona Lisa“?",
+  "correctAnswer": "Louvre",
+  "acceptedVariants": [
+   "Musée du Louvre",
+   "Im Louvre",
+   "Louvre in Paris"
+  ],
+  "sourceTitle": "Wikipedia: Mona Lisa",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273386087",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemmuseumhangtdiemonalisa",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-5fb654943c",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "hard",
+  "prompt": "Welche schwedische Autorin erfand Pippi Langstrumpf?",
+  "correctAnswer": "Astrid Lindgren",
+  "acceptedVariants": [
+   "Lindgren"
+  ],
+  "sourceTitle": "Wikipedia: Pippi Langstrumpf",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273272657",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcheschwedischeautorinerfandpippilangstrumpf",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a643897511",
+  "type": "text",
+  "category": "Kultur",
+  "difficulty": "hard",
+  "prompt": "Welcher Maler schuf „Der Schrei“?",
+  "correctAnswer": "Edvard Munch",
+  "acceptedVariants": [
+   "Munch"
+  ],
+  "sourceTitle": "Wikipedia: Der Schrei",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271354389",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchermalerschufderschrei",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f43592fa7f",
+  "type": "multipleChoice",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "Welche deutsche Hochschule prägte ab 1919 Architektur und Design der Moderne?",
+  "correctAnswer": "Bauhaus",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Bauhaus"
+   },
+   {
+    "id": "b",
+    "text": "Städelschule"
+   },
+   {
+    "id": "c",
+    "text": "Folkwangschule"
+   },
+   {
+    "id": "d",
+    "text": "Hochschule für Gestaltung Ulm"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Bauhaus",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272962490",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchedeutschehochschulepragteab1919architekturunddesigndermoderne",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-6b449c2243",
+  "type": "multipleChoice",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "Wer schrieb den Roman „Der Prozess“ nicht zu Ende?",
+  "correctAnswer": "Franz Kafka",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Franz Kafka"
+   },
+   {
+    "id": "b",
+    "text": "Hermann Hesse"
+   },
+   {
+    "id": "c",
+    "text": "Thomas Mann"
+   },
+   {
+    "id": "d",
+    "text": "Stefan Zweig"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Der Process",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270266579",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werschriebdenromanderprozessnichtzuende",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-6b2c7d97eb",
+  "type": "multipleChoice",
+  "category": "Kultur",
+  "difficulty": "hard",
+  "prompt": "Welche Kunstrichtung begründeten Pablo Picasso und Georges Braque?",
+  "correctAnswer": "Kubismus",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Kubismus"
+   },
+   {
+    "id": "b",
+    "text": "Impressionismus"
+   },
+   {
+    "id": "c",
+    "text": "Surrealismus"
+   },
+   {
+    "id": "d",
+    "text": "Pop Art"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Kubismus",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271352625",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchekunstrichtungbegrundetenpablopicassoundgeorgesbraque",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-c3f287d506",
+  "type": "multipleChoice",
+  "category": "Kultur",
+  "difficulty": "hard",
+  "prompt": "In welcher Stadt spielt der Roman „Buddenbrooks“ von Thomas Mann?",
+  "correctAnswer": "Lübeck",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Lübeck"
+   },
+   {
+    "id": "b",
+    "text": "Hamburg"
+   },
+   {
+    "id": "c",
+    "text": "Bremen"
+   },
+   {
+    "id": "d",
+    "text": "Danzig"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Buddenbrooks",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271409459",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadtspieltderromanbuddenbrooksvonthomasmann",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f2496de7df",
+  "type": "multipleChoice",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "Welcher Komponist ist Namensgeber der Festspiele in Bayreuth?",
+  "correctAnswer": "Richard Wagner",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Richard Wagner"
+   },
+   {
+    "id": "b",
+    "text": "Johannes Brahms"
+   },
+   {
+    "id": "c",
+    "text": "Franz Liszt"
+   },
+   {
+    "id": "d",
+    "text": "Richard Strauss"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Bayreuther Festspiele",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272728954",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkomponististnamensgeberderfestspieleinbayreuth",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e8c027304c",
+  "type": "estimate",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr wurde der Eiffelturm fertiggestellt?",
+  "correctAnswer": 1889,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Eiffelturm",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273119029",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdedereiffelturmfertiggestellt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-776c3b1822",
+  "type": "estimate",
+  "category": "Kultur",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr wurde Goethe geboren?",
+  "correctAnswer": 1749,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Johann Wolfgang von Goethe",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273407937",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdegoethegeboren",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-52889d5301",
+  "type": "estimate",
+  "category": "Kultur",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr fanden die ersten Internationalen Filmfestspiele in Berlin statt?",
+  "correctAnswer": 1951,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Internationale Filmfestspiele Berlin",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272547201",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrfandendieersteninternationalenfilmfestspieleinberlinstatt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-3fbb06f5f4",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "easy",
+  "prompt": "Welcher Komponist schrieb „Eine kleine Nachtmusik“?",
+  "correctAnswer": "Wolfgang Amadeus Mozart",
+  "acceptedVariants": [
+   "Mozart",
+   "W. A. Mozart"
+  ],
+  "sourceTitle": "Wikipedia: Eine kleine Nachtmusik",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272813431",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkomponistschriebeinekleinenachtmusik",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a14eb2efa7",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Welcher Komponist schrieb die „Ode an die Freude“ in seine 9. Sinfonie?",
+  "correctAnswer": "Ludwig van Beethoven",
+  "acceptedVariants": [
+   "Beethoven"
+  ],
+  "explanation": "Der Text stammt von Friedrich Schiller, die Musik von Beethoven.",
+  "sourceTitle": "Wikipedia: 9. Sinfonie (Beethoven)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269405741",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkomponistschriebdieodeandiefreudeinseine9sinfonie",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d639f0357e",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Wer komponierte „Die vier Jahreszeiten“ für Violine und Orchester?",
+  "correctAnswer": "Antonio Vivaldi",
+  "acceptedVariants": [
+   "Vivaldi"
+  ],
+  "sourceTitle": "Wikipedia: Die vier Jahreszeiten",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272813458",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werkomponiertedievierjahreszeitenfurviolineundorchester",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-71c9582223",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "easy",
+  "prompt": "Aus welcher Stadt stammen die Beatles?",
+  "correctAnswer": "Liverpool",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: The Beatles",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272666271",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "auswelcherstadtstammendiebeatles",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-4003c99124",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Welche Gruppe gewann 1974 mit „Waterloo“ den Grand Prix Eurovision?",
+  "correctAnswer": "ABBA",
+  "acceptedVariants": [
+   "Abba"
+  ],
+  "sourceTitle": "Wikipedia: ABBA",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273314600",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchegruppegewann1974mitwaterloodengrandprixeurovision",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b89441df8e",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "hard",
+  "prompt": "Welcher Komponist schuf das Ballett „Schwanensee“?",
+  "correctAnswer": "Pjotr Iljitsch Tschaikowski",
+  "acceptedVariants": [
+   "Tschaikowski",
+   "Tschaikowsky",
+   "Peter Tschaikowsky",
+   "Tchaikovsky",
+   "Peter Iljitsch Tschaikowski"
+  ],
+  "sourceTitle": "Wikipedia: Schwanensee",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270209479",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkomponistschufdasballettschwanensee",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-57adbff5e8",
+  "type": "text",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Als König welcher Musikrichtung wird Elvis Presley bezeichnet?",
+  "correctAnswer": "Rock ’n’ Roll",
+  "acceptedVariants": [
+   "Rock and Roll",
+   "Rock n Roll",
+   "Rock & Roll",
+   "RocknRoll"
+  ],
+  "sourceTitle": "Wikipedia: Elvis Presley",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272620332",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "alskonigwelchermusikrichtungwirdelvispresleybezeichnet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-c93baeb44a",
+  "type": "multipleChoice",
+  "category": "Musik",
+  "difficulty": "hard",
+  "prompt": "Welcher Komponist schrieb die Oper „Carmen“?",
+  "correctAnswer": "Georges Bizet",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Georges Bizet"
+   },
+   {
+    "id": "b",
+    "text": "Giuseppe Verdi"
+   },
+   {
+    "id": "c",
+    "text": "Giacomo Puccini"
+   },
+   {
+    "id": "d",
+    "text": "Claude Debussy"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Carmen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271100292",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkomponistschriebdieopercarmen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-21405f99b3",
+  "type": "multipleChoice",
+  "category": "Musik",
+  "difficulty": "hard",
+  "prompt": "In welcher Region entstand der Tango?",
+  "correctAnswer": "Am Río de la Plata",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Am Río de la Plata"
+   },
+   {
+    "id": "b",
+    "text": "In Andalusien"
+   },
+   {
+    "id": "c",
+    "text": "In der Karibik"
+   },
+   {
+    "id": "d",
+    "text": "Im Amazonasgebiet"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "explanation": "Die Flussmündung liegt zwischen Argentinien und Uruguay.",
+  "sourceTitle": "Wikipedia: Tango Argentino",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270439855",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherregionentstanddertango",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-55c0db9178",
+  "type": "multipleChoice",
+  "category": "Musik",
+  "difficulty": "hard",
+  "prompt": "Was bedeutet die Tempobezeichnung „Allegro“ in der Musik?",
+  "correctAnswer": "Schnell",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Schnell"
+   },
+   {
+    "id": "b",
+    "text": "Langsam"
+   },
+   {
+    "id": "c",
+    "text": "Sehr leise"
+   },
+   {
+    "id": "d",
+    "text": "Gebunden"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Allegro",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=242931154",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wasbedeutetdietempobezeichnungallegroindermusik",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a871f6ddf6",
+  "type": "number",
+  "category": "Musik",
+  "difficulty": "easy",
+  "prompt": "Wie viele Saiten hat eine Geige?",
+  "correctAnswer": 4,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Violine",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273082461",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielesaitenhateinegeige",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-ef235f9008",
+  "type": "number",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Wie viele Tasten hat ein modernes Klavier üblicherweise?",
+  "correctAnswer": 88,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Klavier",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273070033",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieletastenhateinmodernesklavierublicherweise",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-092c190ee0",
+  "type": "number",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "Wie viele Linien hat ein klassisches Notensystem?",
+  "correctAnswer": 5,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Notensystem (Musik)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271613029",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielelinienhateinklassischesnotensystem",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-3ea3339869",
+  "type": "estimate",
+  "category": "Musik",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr wurde Wolfgang Amadeus Mozart geboren?",
+  "correctAnswer": 1756,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Wolfgang Amadeus Mozart",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273297714",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdewolfgangamadeusmozartgeboren",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-dfca905b3e",
+  "type": "estimate",
+  "category": "Musik",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr wurde die Hamburger Elbphilharmonie eröffnet?",
+  "correctAnswer": 2017,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Elbphilharmonie",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273407406",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdediehamburgerelbphilharmonieeroffnet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-19b4f5c351",
+  "type": "text",
+  "category": "Sport",
+  "difficulty": "easy",
+  "prompt": "In welcher Sportart gibt es einen Slam Dunk?",
+  "correctAnswer": "Basketball",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Dunking",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272470691",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchersportartgibteseinenslamdunk",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-4a93f7492e",
+  "type": "text",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "In welcher griechischen Stätte fanden die Olympischen Spiele der Antike statt?",
+  "correctAnswer": "Olympia",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Olympische Spiele der Antike",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=259930533",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchergriechischenstattefandendieolympischenspielederantikestatt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-711f60b9d6",
+  "type": "text",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Wie heißt das berühmte Radrennen durch Frankreich, dessen Führender Gelb trägt?",
+  "correctAnswer": "Tour de France",
+  "acceptedVariants": [
+   "Die Tour de France",
+   "Tour"
+  ],
+  "sourceTitle": "Wikipedia: Tour de France",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272903529",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdasberuhmteradrennendurchfrankreichdessenfuhrendergelbtragt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fd35242384",
+  "type": "text",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "In welcher Sportart wird in Wimbledon gespielt?",
+  "correctAnswer": "Tennis",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Wimbledon Championships",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272682008",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchersportartwirdinwimbledongespielt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-bc945df6f4",
+  "type": "text",
+  "category": "Sport",
+  "difficulty": "hard",
+  "prompt": "Welche Farbe hat der Gürtel, den Anfänger im Judo tragen?",
+  "correctAnswer": "Weiß",
+  "acceptedVariants": [
+   "Weiss",
+   "White"
+  ],
+  "sourceTitle": "Wikipedia: Judo",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273390017",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchefarbehatdergurteldenanfangerimjudotragen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-04e252e136",
+  "type": "multipleChoice",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "In welchem Land fand 1930 die erste Fußball-Weltmeisterschaft statt?",
+  "correctAnswer": "Uruguay",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Uruguay"
+   },
+   {
+    "id": "b",
+    "text": "Italien"
+   },
+   {
+    "id": "c",
+    "text": "Brasilien"
+   },
+   {
+    "id": "d",
+    "text": "Frankreich"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Fußball-Weltmeisterschaft 1930",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270842941",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemlandfand1930dieerstefussballweltmeisterschaftstatt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e6e048b057",
+  "type": "multipleChoice",
+  "category": "Sport",
+  "difficulty": "hard",
+  "prompt": "Wie viele Disziplinen umfasst der leichtathletische Siebenkampf am ersten Tag?",
+  "correctAnswer": "4",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "explanation": "Hürdenlauf, Hochsprung, Kugelstoßen und 200-Meter-Lauf.",
+  "sourceTitle": "Wikipedia: Siebenkampf",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270505009",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieledisziplinenumfasstderleichtathletischesiebenkampfamerstentag",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-faf7691ce3",
+  "type": "multipleChoice",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Welche Sportart kombiniert Skilanglauf und Schießen?",
+  "correctAnswer": "Biathlon",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Biathlon"
+   },
+   {
+    "id": "b",
+    "text": "Nordische Kombination"
+   },
+   {
+    "id": "c",
+    "text": "Triathlon"
+   },
+   {
+    "id": "d",
+    "text": "Skeleton"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Biathlon",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272867623",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesportartkombiniertskilanglaufundschiessen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-8662ef64cb",
+  "type": "multipleChoice",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Woraus besteht ein Curlingstein?",
+  "correctAnswer": "Granit",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Granit"
+   },
+   {
+    "id": "b",
+    "text": "Marmor"
+   },
+   {
+    "id": "c",
+    "text": "Gusseisen"
+   },
+   {
+    "id": "d",
+    "text": "Beton"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Curling",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270168942",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "worausbestehteincurlingstein",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-88c805fe1c",
+  "type": "number",
+  "category": "Sport",
+  "difficulty": "easy",
+  "prompt": "Wie viele Spieler einer Mannschaft stehen beim Fußball zu Spielbeginn auf dem Platz, der Torhüter eingerechnet?",
+  "correctAnswer": 11,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Fußball",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272184027",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielespielereinermannschaftstehenbeimfussballzuspielbeginnaufdemplatzdertorhutereingerechnet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-ce19699330",
+  "type": "number",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Wie viele Ringe hat das olympische Symbol?",
+  "correctAnswer": 5,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Olympische Ringe",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268559919",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieleringehatdasolympischesymbol",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-22e63dbf06",
+  "type": "number",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Wie viele Spieler einer Mannschaft stehen beim Volleyball gleichzeitig auf dem Feld?",
+  "correctAnswer": 6,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Volleyball",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273328091",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielespielereinermannschaftstehenbeimvolleyballgleichzeitigaufdemfeld",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-5a49b47953",
+  "type": "number",
+  "category": "Sport",
+  "difficulty": "hard",
+  "prompt": "Wie viele Punkte ist die schwarze Kugel beim Snooker wert?",
+  "correctAnswer": 7,
+  "acceptedVariants": [],
+  "unit": "Punkte",
+  "sourceTitle": "Wikipedia: Snooker",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272412286",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielepunkteistdieschwarzekugelbeimsnookerwert",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-0a7818c8fb",
+  "type": "estimate",
+  "category": "Sport",
+  "difficulty": "easy",
+  "prompt": "Wie viele Meter lang ist die offizielle Marathonstrecke?",
+  "correctAnswer": 42195,
+  "acceptedVariants": [],
+  "unit": "m",
+  "sourceTitle": "Wikipedia: Marathonlauf",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273205764",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielemeterlangistdieoffiziellemarathonstrecke",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-158d02e95e",
+  "type": "estimate",
+  "category": "Sport",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?",
+  "correctAnswer": 1896,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Olympische Sommerspiele 1896",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270938242",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrfandendieerstenolympischenspielederneuzeitstatt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f9b0fccf08",
+  "type": "estimate",
+  "category": "Sport",
+  "difficulty": "medium",
+  "prompt": "Wie viele Zentimeter hoch hängt der Basketballkorb über dem Boden?",
+  "correctAnswer": 305,
+  "acceptedVariants": [],
+  "unit": "cm",
+  "sourceTitle": "Wikipedia: Basketball",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273274617",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielezentimeterhochhangtderbasketballkorbuberdemboden",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-eee5900e33",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "easy",
+  "prompt": "Wofür steht die Abkürzung „WWW“ im Internet?",
+  "correctAnswer": "World Wide Web",
+  "acceptedVariants": [
+   "Worldwide Web"
+  ],
+  "sourceTitle": "Wikipedia: World Wide Web",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270177867",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wofurstehtdieabkurzungwwwiminternet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-45760b9fab",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Wer entwickelte um 1450 in Mainz den Buchdruck mit beweglichen Metalllettern?",
+  "correctAnswer": "Johannes Gutenberg",
+  "acceptedVariants": [
+   "Gutenberg",
+   "Johannes Gensfleisch"
+  ],
+  "sourceTitle": "Wikipedia: Johannes Gutenberg",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272724123",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "werentwickelteum1450inmainzdenbuchdruckmitbeweglichenmetalllettern",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-7cc232a34c",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Welcher Konstrukteur baute 1941 den Computer Z3?",
+  "correctAnswer": "Konrad Zuse",
+  "acceptedVariants": [
+   "Zuse"
+  ],
+  "sourceTitle": "Wikipedia: Zuse Z3",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272886640",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkonstrukteurbaute1941dencomputerz3",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-edff266aad",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "hard",
+  "prompt": "Nach welchem Ingenieur ist ein Motor mit Selbstzündung benannt, der 1893 patentiert wurde?",
+  "correctAnswer": "Rudolf Diesel",
+  "acceptedVariants": [
+   "Diesel"
+  ],
+  "sourceTitle": "Wikipedia: Rudolf Diesel",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271786198",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "nachwelchemingenieuristeinmotormitselbstzundungbenanntder1893patentiertwurde",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-add5b686a9",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Welche beiden Brüder unternahmen 1903 gesteuerte Motorflüge? Gesucht ist der Nachname.",
+  "correctAnswer": "Wright",
+  "acceptedVariants": [
+   "Gebrüder Wright",
+   "Brüder Wright",
+   "Wright Brothers",
+   "Orville und Wilbur Wright"
+  ],
+  "sourceTitle": "Wikipedia: Brüder Wright",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271382137",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchebeidenbruderunternahmen1903gesteuertemotorflugegesuchtistdernachname",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-79cf150086",
+  "type": "text",
+  "category": "Technik",
+  "difficulty": "hard",
+  "prompt": "Mit welchem Gerät misst man den Luftdruck?",
+  "correctAnswer": "Barometer",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Barometer",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270888501",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "mitwelchemgeratmisstmandenluftdruck",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f48f50a9e4",
+  "type": "multipleChoice",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Welche zwei Ziffern verwendet das Binärsystem?",
+  "correctAnswer": "0 und 1",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "0 und 1"
+   },
+   {
+    "id": "b",
+    "text": "1 und 2"
+   },
+   {
+    "id": "c",
+    "text": "0 und 9"
+   },
+   {
+    "id": "d",
+    "text": "1 und 10"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Dualsystem",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272892836",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchezweiziffernverwendetdasbinarsystem",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b4d762a6f5",
+  "type": "multipleChoice",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Wofür steht die Abkürzung „LED“?",
+  "correctAnswer": "Light-emitting diode",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Light-emitting diode"
+   },
+   {
+    "id": "b",
+    "text": "Low-energy device"
+   },
+   {
+    "id": "c",
+    "text": "Laser emission display"
+   },
+   {
+    "id": "d",
+    "text": "Linear electric dimmer"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Leuchtdiode",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272837250",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wofurstehtdieabkurzungled",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a9581b7a67",
+  "type": "multipleChoice",
+  "category": "Technik",
+  "difficulty": "hard",
+  "prompt": "Welcher Kanal verbindet Nordsee und Ostsee durch Schleswig-Holstein?",
+  "correctAnswer": "Nord-Ostsee-Kanal",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Nord-Ostsee-Kanal"
+   },
+   {
+    "id": "b",
+    "text": "Mittellandkanal"
+   },
+   {
+    "id": "c",
+    "text": "Elbe-Seitenkanal"
+   },
+   {
+    "id": "d",
+    "text": "Main-Donau-Kanal"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Nord-Ostsee-Kanal",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273366613",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkanalverbindetnordseeundostseedurchschleswigholstein",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2fb814a6aa",
+  "type": "multipleChoice",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Wofür meldete Carl Benz 1886 ein berühmtes Patent an?",
+  "correctAnswer": "Motorwagen",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Motorwagen"
+   },
+   {
+    "id": "b",
+    "text": "Dampflokomotive"
+   },
+   {
+    "id": "c",
+    "text": "Fahrrad"
+   },
+   {
+    "id": "d",
+    "text": "Telefon"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Benz Patent-Motorwagen Nummer 1",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272938090",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wofurmeldetecarlbenz1886einberuhmtespatentan",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-40e2c155a7",
+  "type": "number",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "Wie viele Bits hat ein Byte üblicherweise?",
+  "correctAnswer": 8,
+  "acceptedVariants": [],
+  "unit": "Bit",
+  "sourceTitle": "Wikipedia: Byte",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273359495",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielebitshateinbyteublicherweise",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fc31a4d737",
+  "type": "number",
+  "category": "Technik",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr stellte Apple das erste iPhone vor?",
+  "correctAnswer": 2007,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: IPhone (1. Generation)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273395387",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrstellteappledasersteiphonevor",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-c2f9225656",
+  "type": "estimate",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr startete Sputnik 1, der erste künstliche Erdsatellit?",
+  "correctAnswer": 1957,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Sputnik 1",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270950168",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrstartetesputnik1dererstekunstlicheerdsatellit",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-483e22e949",
+  "type": "estimate",
+  "category": "Technik",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr wurde der Kölner Dom nach mehr als sechs Jahrhunderten vollendet?",
+  "correctAnswer": 1880,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Kölner Dom",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273296852",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdederkolnerdomnachmehralssechsjahrhundertenvollendet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-338e18b06d",
+  "type": "estimate",
+  "category": "Technik",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr wurde der Nord-Ostsee-Kanal eröffnet?",
+  "correctAnswer": 1895,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Nord-Ostsee-Kanal",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273366613",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdedernordostseekanaleroffnet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-75c68f95e9",
+  "type": "text",
+  "category": "Gesellschaft",
+  "difficulty": "easy",
+  "prompt": "Wie heißt das Parlament der Bundesrepublik Deutschland, das alle Bürgerinnen und Bürger direkt wählen?",
+  "correctAnswer": "Bundestag",
+  "acceptedVariants": [
+   "Deutscher Bundestag"
+  ],
+  "sourceTitle": "Wikipedia: Deutscher Bundestag",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270761080",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdasparlamentderbundesrepublikdeutschlanddasalleburgerinnenundburgerdirektwahlen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-9d97de9baa",
+  "type": "text",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "In welcher Stadt befindet sich der Hauptsitz der Vereinten Nationen?",
+  "correctAnswer": "New York",
+  "acceptedVariants": [
+   "New York City",
+   "NYC",
+   "New York Stadt"
+  ],
+  "sourceTitle": "Wikipedia: UNO-Hauptquartier",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=260479734",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadtbefindetsichderhauptsitzdervereintennationen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-e971541fd7",
+  "type": "text",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "Wie heißt die Währung Japans?",
+  "correctAnswer": "Yen",
+  "acceptedVariants": [
+   "Japanischer Yen",
+   "JPY"
+  ],
+  "sourceTitle": "Wikipedia: Yen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273298935",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdiewahrungjapans",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-0bc09e6ff4",
+  "type": "text",
+  "category": "Gesellschaft",
+  "difficulty": "hard",
+  "prompt": "In welcher Stadt wird der Friedensnobelpreis verliehen?",
+  "correctAnswer": "Oslo",
+  "acceptedVariants": [],
+  "explanation": "Die übrigen Nobelpreise werden in Stockholm überreicht.",
+  "sourceTitle": "Wikipedia: Friedensnobelpreis",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272641032",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadtwirdderfriedensnobelpreisverliehen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-9d4e657c50",
+  "type": "multipleChoice",
+  "category": "Gesellschaft",
+  "difficulty": "easy",
+  "prompt": "Welches Gesetz bildet die Verfassung der Bundesrepublik Deutschland?",
+  "correctAnswer": "Grundgesetz",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Grundgesetz"
+   },
+   {
+    "id": "b",
+    "text": "Bürgerliches Gesetzbuch"
+   },
+   {
+    "id": "c",
+    "text": "Strafgesetzbuch"
+   },
+   {
+    "id": "d",
+    "text": "Handelsgesetzbuch"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Grundgesetz für die Bundesrepublik Deutschland",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273299956",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesgesetzbildetdieverfassungderbundesrepublikdeutschland",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-a9bc55263b",
+  "type": "multipleChoice",
+  "category": "Gesellschaft",
+  "difficulty": "hard",
+  "prompt": "In welcher Stadt hat das Bundesverfassungsgericht seinen Sitz?",
+  "correctAnswer": "Karlsruhe",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Karlsruhe"
+   },
+   {
+    "id": "b",
+    "text": "Berlin"
+   },
+   {
+    "id": "c",
+    "text": "Leipzig"
+   },
+   {
+    "id": "d",
+    "text": "Kassel"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Bundesverfassungsgericht",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271332005",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadthatdasbundesverfassungsgerichtseinensitz",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-90e9c1ab10",
+  "type": "multipleChoice",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "Welche Währung galt in Italien vor dem Euro?",
+  "correctAnswer": "Lira",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Lira"
+   },
+   {
+    "id": "b",
+    "text": "Peseta"
+   },
+   {
+    "id": "c",
+    "text": "Drachme"
+   },
+   {
+    "id": "d",
+    "text": "Escudo"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Italienische Lira",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=264885826",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchewahrunggaltinitalienvordemeuro",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-47892fcb39",
+  "type": "multipleChoice",
+  "category": "Gesellschaft",
+  "difficulty": "hard",
+  "prompt": "In welcher Stadt hat die Europäische Zentralbank ihren Sitz?",
+  "correctAnswer": "Frankfurt am Main",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Frankfurt am Main"
+   },
+   {
+    "id": "b",
+    "text": "Brüssel"
+   },
+   {
+    "id": "c",
+    "text": "Luxemburg"
+   },
+   {
+    "id": "d",
+    "text": "Straßburg"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Europäische Zentralbank",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272737731",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelcherstadthatdieeuropaischezentralbankihrensitz",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-81ca86fe76",
+  "type": "number",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "Wie viele Sterne zeigt die Flagge der Europäischen Union?",
+  "correctAnswer": 12,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Europaflagge",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268553598",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielesternezeigtdieflaggedereuropaischenunion",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-c4f2358925",
+  "type": "number",
+  "category": "Gesellschaft",
+  "difficulty": "easy",
+  "prompt": "Mit wie vielen Jahren wird man in Deutschland volljährig?",
+  "correctAnswer": 18,
+  "acceptedVariants": [],
+  "unit": "Jahre",
+  "sourceTitle": "Wikipedia: Volljährigkeit",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273168553",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "mitwievielenjahrenwirdmanindeutschlandvolljahrig",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-15d81be5c9",
+  "type": "number",
+  "category": "Gesellschaft",
+  "difficulty": "hard",
+  "prompt": "Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?",
+  "correctAnswer": 5,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Sicherheitsrat der Vereinten Nationen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272642519",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielestandigemitgliederhatderunsicherheitsrat",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-4fb93efb28",
+  "type": "estimate",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr erhielten Frauen in Deutschland das Wahlrecht?",
+  "correctAnswer": 1918,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Frauenwahlrecht",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272217518",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrerhieltenfrauenindeutschlanddaswahlrecht",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-be9c696785",
+  "type": "estimate",
+  "category": "Gesellschaft",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr wurde das Euro-Bargeld in Deutschland eingeführt?",
+  "correctAnswer": 2002,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Euro",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272746901",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdedaseurobargeldindeutschlandeingefuhrt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-34688eccae",
+  "type": "estimate",
+  "category": "Gesellschaft",
+  "difficulty": "medium",
+  "prompt": "In welchem Jahr wurden die Vereinten Nationen gegründet?",
+  "correctAnswer": 1945,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Vereinte Nationen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272352141",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrwurdendievereintennationengegrundet",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-db75206fdc",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "easy",
+  "prompt": "Wie nennt man ein Wort, das vorwärts und rückwärts gelesen gleich lautet, etwa „Reliefpfeiler“?",
+  "correctAnswer": "Palindrom",
+  "acceptedVariants": [
+   "Palindromwort"
+  ],
+  "sourceTitle": "Wikipedia: Palindrom",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271313264",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wienenntmaneinwortdasvorwartsundruckwartsgelesengleichlautetetwareliefpfeiler",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-46aaeb51fd",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Wie nennt man Wörter mit gleicher oder ähnlicher Bedeutung?",
+  "correctAnswer": "Synonyme",
+  "acceptedVariants": [
+   "Synonym"
+  ],
+  "sourceTitle": "Wikipedia: Synonym",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269508550",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wienenntmanwortermitgleicheroderahnlicherbedeutung",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-631f05e39b",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Welche Sprache hat in Brasilien den Status der Amtssprache auf Bundesebene?",
+  "correctAnswer": "Portugiesisch",
+  "acceptedVariants": [
+   "Brasilianisches Portugiesisch"
+  ],
+  "sourceTitle": "Wikipedia: Brasilien",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273342916",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesprachehatinbrasiliendenstatusderamtsspracheaufbundesebene",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-bb17dc275d",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Wie heißt der erste Buchstabe des griechischen Alphabets?",
+  "correctAnswer": "Alpha",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Alpha",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=259612042",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdererstebuchstabedesgriechischenalphabets",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-321a0b2993",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "hard",
+  "prompt": "Wie heißt die von Ludwik Lejzer Zamenhof entwickelte Plansprache?",
+  "correctAnswer": "Esperanto",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Esperanto",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273243141",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdievonludwiklejzerzamenhofentwickelteplansprache",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-bd27918ab0",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "hard",
+  "prompt": "Aus welcher Sprache stammt das Wort „Kindergarten“, das auch im Englischen verwendet wird?",
+  "correctAnswer": "Deutsch",
+  "acceptedVariants": [
+   "Aus dem Deutschen",
+   "German"
+  ],
+  "sourceTitle": "Wikipedia: Kindergarten",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273028902",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "auswelchersprachestammtdaswortkindergartendasauchimenglischenverwendetwird",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-8ee16b766a",
+  "type": "text",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Wie heißt die tastbare Schrift, die nach einem französischen Blindenlehrer benannt ist?",
+  "correctAnswer": "Brailleschrift",
+  "acceptedVariants": [
+   "Braille",
+   "Braille-Schrift"
+  ],
+  "sourceTitle": "Wikipedia: Brailleschrift",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271420215",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wieheisstdietastbareschriftdienacheinemfranzosischenblindenlehrerbenanntist",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-9fc949dc84",
+  "type": "multipleChoice",
+  "category": "Sprache",
+  "difficulty": "hard",
+  "prompt": "Welche dieser Sprachen gehört zur finno-ugrischen Sprachfamilie?",
+  "correctAnswer": "Ungarisch",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Ungarisch"
+   },
+   {
+    "id": "b",
+    "text": "Rumänisch"
+   },
+   {
+    "id": "c",
+    "text": "Bulgarisch"
+   },
+   {
+    "id": "d",
+    "text": "Litauisch"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Ungarische Sprache",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272276906",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchediesersprachengehortzurfinnougrischensprachfamilie",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-7044df9118",
+  "type": "multipleChoice",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Welcher Kasus antwortet auf die Frage „Wem?“",
+  "correctAnswer": "Dativ",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Dativ"
+   },
+   {
+    "id": "b",
+    "text": "Genitiv"
+   },
+   {
+    "id": "c",
+    "text": "Akkusativ"
+   },
+   {
+    "id": "d",
+    "text": "Nominativ"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Dativ",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273347787",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherkasusantwortetaufdiefragewem",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f329f0bde2",
+  "type": "multipleChoice",
+  "category": "Sprache",
+  "difficulty": "hard",
+  "prompt": "Was bedeutet das lateinische „carpe diem“ in der üblichen freien Übersetzung?",
+  "correctAnswer": "Nutze den Tag",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Nutze den Tag"
+   },
+   {
+    "id": "b",
+    "text": "Ich denke, also bin ich"
+   },
+   {
+    "id": "c",
+    "text": "Eile mit Weile"
+   },
+   {
+    "id": "d",
+    "text": "Im Wein liegt Wahrheit"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Carpe diem",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271313955",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wasbedeutetdaslateinischecarpedieminderublichenfreienubersetzung",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b7f66d0daf",
+  "type": "multipleChoice",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Welcher Wortart gehört „schnell“ in „das schnelle Auto“ an?",
+  "correctAnswer": "Adjektiv",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Adjektiv"
+   },
+   {
+    "id": "b",
+    "text": "Verb"
+   },
+   {
+    "id": "c",
+    "text": "Präposition"
+   },
+   {
+    "id": "d",
+    "text": "Artikel"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Adjektiv",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273382070",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welcherwortartgehortschnellindasschnelleautoan",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b6ea6676cd",
+  "type": "number",
+  "category": "Sprache",
+  "difficulty": "easy",
+  "prompt": "Wie viele Buchstaben hat das lateinische Alphabet ohne Umlaute und ß?",
+  "correctAnswer": 26,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Lateinisches Alphabet",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271313740",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielebuchstabenhatdaslateinischealphabetohneumlauteundss",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-6bd0c04f91",
+  "type": "number",
+  "category": "Sprache",
+  "difficulty": "medium",
+  "prompt": "Wie viele Fälle hat die deutsche Sprache?",
+  "correctAnswer": 4,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Kasus",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272165304",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielefallehatdiedeutschesprache",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-32691789dc",
+  "type": "estimate",
+  "category": "Sprache",
+  "difficulty": "hard",
+  "prompt": "In welchem Jahr erschien das erste orthographische Wörterbuch von Konrad Duden?",
+  "correctAnswer": 1880,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Duden",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273398934",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "inwelchemjahrerschiendasersteorthographischeworterbuchvonkonradduden",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2bf1e43080",
+  "type": "text",
+  "category": "Allgemeinwissen",
+  "difficulty": "easy",
+  "prompt": "Welche Farbe ergibt die Mischung aus blauer und gelber Malfarbe?",
+  "correctAnswer": "Grün",
+  "acceptedVariants": [
+   "Green"
+  ],
+  "sourceTitle": "Wikipedia: Grün",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272041114",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchefarbeergibtdiemischungausblauerundgelbermalfarbe",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-60c094b61d",
+  "type": "text",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Welches Gewürz wird aus den Narben einer Krokusart gewonnen?",
+  "correctAnswer": "Safran",
+  "acceptedVariants": [
+   "Saffron"
+  ],
+  "sourceTitle": "Wikipedia: Safran",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272942441",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesgewurzwirdausdennarbeneinerkrokusartgewonnen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-fbff5b2baa",
+  "type": "text",
+  "category": "Allgemeinwissen",
+  "difficulty": "easy",
+  "prompt": "Aus welcher Frucht wird Wein üblicherweise gekeltert?",
+  "correctAnswer": "Weintraube",
+  "acceptedVariants": [
+   "Traube",
+   "Trauben",
+   "Weintrauben"
+  ],
+  "sourceTitle": "Wikipedia: Wein",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273387686",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "auswelcherfruchtwirdweinublicherweisegekeltert",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d4c311ccfd",
+  "type": "text",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Welche Hülsenfrucht ist die Hauptzutat von Hummus?",
+  "correctAnswer": "Kichererbse",
+  "acceptedVariants": [
+   "Kichererbsen"
+  ],
+  "sourceTitle": "Wikipedia: Hummus",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272188027",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchehulsenfruchtistdiehauptzutatvonhummus",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-eadc9d4cfe",
+  "type": "text",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Welches Milchprodukt entsteht, wenn man Sahne lange schlägt, bis sich das Fett abtrennt?",
+  "correctAnswer": "Butter",
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Butter",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272576952",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchesmilchproduktentstehtwennmansahnelangeschlagtbissichdasfettabtrennt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-74a5e4c56e",
+  "type": "multipleChoice",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Aus welchem Land stammt die Teigspezialität Pierogi in ihrer bekanntesten Form?",
+  "correctAnswer": "Polen",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Polen"
+   },
+   {
+    "id": "b",
+    "text": "Spanien"
+   },
+   {
+    "id": "c",
+    "text": "Schweden"
+   },
+   {
+    "id": "d",
+    "text": "Irland"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Pirogge",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268526886",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "auswelchemlandstammtdieteigspezialitatpierogiinihrerbekanntestenform",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-80091ed6c8",
+  "type": "multipleChoice",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Welche Figur darf beim Schach andere Figuren überspringen?",
+  "correctAnswer": "Springer",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Springer"
+   },
+   {
+    "id": "b",
+    "text": "Läufer"
+   },
+   {
+    "id": "c",
+    "text": "Turm"
+   },
+   {
+    "id": "d",
+    "text": "Dame"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Springer (Schach)",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267758524",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchefigurdarfbeimschachanderefigurenuberspringen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d4937c3013",
+  "type": "multipleChoice",
+  "category": "Allgemeinwissen",
+  "difficulty": "hard",
+  "prompt": "Aus welcher Pflanze wird Tequila hergestellt?",
+  "correctAnswer": "Agave",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Agave"
+   },
+   {
+    "id": "b",
+    "text": "Mais"
+   },
+   {
+    "id": "c",
+    "text": "Zuckerrohr"
+   },
+   {
+    "id": "d",
+    "text": "Yucca"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Tequila",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273223807",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "auswelcherpflanzewirdtequilahergestellt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-f69baaee7a",
+  "type": "multipleChoice",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Welches Sternzeichen folgt auf den Widder?",
+  "correctAnswer": "Stier",
+  "acceptedVariants": [],
+  "options": [
+   {
+    "id": "a",
+    "text": "Stier"
+   },
+   {
+    "id": "b",
+    "text": "Zwillinge"
+   },
+   {
+    "id": "c",
+    "text": "Fische"
+   },
+   {
+    "id": "d",
+    "text": "Krebs"
+   }
+  ],
+  "acceptedOptionIds": [
+   "a"
+  ],
+  "sourceTitle": "Wikipedia: Tierkreiszeichen",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268258623",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "welchessternzeichenfolgtaufdenwidder",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-1af168a376",
+  "type": "number",
+  "category": "Allgemeinwissen",
+  "difficulty": "easy",
+  "prompt": "Wie viele Felder hat ein Schachbrett?",
+  "correctAnswer": 64,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Schachbrett",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267758505",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielefelderhateinschachbrett",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-b85a69a55a",
+  "type": "number",
+  "category": "Allgemeinwissen",
+  "difficulty": "easy",
+  "prompt": "Wie viele Minuten hat ein Tag?",
+  "correctAnswer": 1440,
+  "acceptedVariants": [],
+  "unit": "Minuten",
+  "explanation": "24 Stunden mal 60 Minuten.",
+  "sourceTitle": "Wikipedia: Tag",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271384842",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieleminutenhateintag",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-2cad95f35e",
+  "type": "number",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Wie viele Karten hat ein übliches Skatblatt?",
+  "correctAnswer": 32,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Skat",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267826055",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielekartenhateinublichesskatblatt",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-dcb59cd673",
+  "type": "number",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Wie viele Augen ergeben alle Seiten eines normalen sechsseitigen Spielwürfels zusammen?",
+  "correctAnswer": 21,
+  "acceptedVariants": [],
+  "explanation": "Gegenüberliegende Seiten ergeben jeweils sieben, dreimal sieben ist 21.",
+  "sourceTitle": "Wikipedia: Spielwürfel",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268083249",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieleaugenergebenalleseiteneinesnormalensechsseitigenspielwurfelszusammen",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-30aa10577c",
+  "type": "number",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Wie viele Tage hat ein Schaltjahr?",
+  "correctAnswer": 366,
+  "acceptedVariants": [],
+  "unit": "Tage",
+  "sourceTitle": "Wikipedia: Schaltjahr",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=266709482",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievieletagehateinschaltjahr",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-43e9c91417",
+  "type": "estimate",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Wie viele Karten hat ein Rommé-Spiel insgesamt, wenn mit zwei französischen Blättern und sechs Jokern gespielt wird?",
+  "correctAnswer": 110,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Rommé",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273127892",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielekartenhateinrommespielinsgesamtwennmitzweifranzosischenblatternundsechsjokerngespieltwird",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ },
+ {
+  "id": "fd-d9352e7d3b",
+  "type": "estimate",
+  "category": "Allgemeinwissen",
+  "difficulty": "medium",
+  "prompt": "Wie viele Stufen führen im Südturm des Kölner Doms bis zur Aussichtsplattform?",
+  "correctAnswer": 533,
+  "acceptedVariants": [],
+  "sourceTitle": "Wikipedia: Kölner Dom",
+  "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=273296852",
+  "verifiedAt": "2026-12-27",
+  "sourceType": "original-verified",
+  "status": "verified",
+  "normalizedFingerprint": "wievielestufenfuhrenimsudturmdeskolnerdomsbiszuraussichtsplattform",
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27"
+ }
+]

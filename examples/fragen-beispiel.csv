@@ -1,0 +1,5 @@
+Frage;Richtige Antwort;Fragetyp;Kategorie;Schwierigkeit;Weitere richtige Antworten;Optionen;Einheit;Toleranz;Erklärung;Quelle;Quellenadresse
+Wie heißt die Farbe zwischen Rot und Gelb im Regenbogen?;Orange;Freitext;Natur;leicht;;;;;;eigenes Wissen;
+Welche dieser Zahlen ist eine Primzahl?;13;Auswahl;Mathematik;mittel;;9|13|15|21;;;13 ist nur durch 1 und sich selbst teilbar.;eigenes Wissen;
+Wie viele Sekunden hat eine Stunde?;3600;Zahl;Mathematik;leicht;;;Sekunden;;60 mal 60.;eigenes Wissen;
+Wie viele Stunden hat ein Jahr mit 365 Tagen?;8760;Schätzfrage;Mathematik;mittel;;;Stunden;;365 mal 24.;eigenes Wissen;

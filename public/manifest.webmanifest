@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "Finale – Das Duell", "short_name": "Finale", "description": "Quiz-Finale für zwei Personen an einem Bildschirm.", "lang": "de", "dir": "ltr",
+  "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#f8f6ff", "theme_color": "#e7e1fb", "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,72 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { begin, btn, quickRound, score, settings } from './helpers';
+
+const file = (name: string, text: string) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(text) });
+test('T25 T26 T27 T28: Import mit Vorschau, Schadcode bleibt Text, Freigabe nötig', async ({ page }) => {
+  await settings(page);
+  let alerts = 0; page.on('dialog', (d) => { alerts += 1; void d.dismiss(); });
+  await page.goto('./#/fragen');
+  const load = async (n: string, t: string) => { await btn(page, 'Importieren').click(); await page.getByLabel('Datei').setInputFiles(file(n, t)); await btn(page, 'Einträge prüfen').click(); };
+  await load('f.json', JSON.stringify([
+    { prompt: 'Zauberwort <img src=x onerror=alert(1)>?', correctAnswer: 'Bitte' }, { prompt: 'Wie heißt die Hauptstadt von Portugal?', correctAnswer: 'Porto' }, { prompt: 'Ohne Antwort hier?' },
+    { prompt: 'Von einer KI entworfen?', correctAnswer: 'ja', sourceType: 'ai-draft', status: 'verified' }]));
+  await expect(page.getByText('Bereit zum Import: 2')).toBeVisible();
+  await expect(page.getByText('Schon vorhanden: 1')).toBeVisible();
+  await expect(page.getByText('Fehlerhaft: 1')).toBeVisible();
+  await page.getByLabel(/Ich habe die Fragen geprüft/).check();
+  await btn(page, '2 Fragen importieren').click();
+  await expect(page.getByText('2 Fragen importiert.')).toBeVisible();
+  await page.getByLabel('Suche').fill('Zauberwort');
+  await expect(page.locator('.qlist')).toContainText('<img src=x');
+  await page.getByLabel('Suche').fill('Von einer KI');
+  await btn(page, /Von einer KI/).click();
+  await expect(page.getByText('Diese Frage hat eine KI entworfen.')).toBeVisible();
+  await btn(page, 'Geprüft, freigeben').click();
+  await expect(btn(page, 'Deaktivieren')).toBeVisible();
+  await btn(page, 'Schließen').click();
+  await load('b.csv', readFileSync('examples/fragen-beispiel.csv', 'utf8'));
+  await expect(page.getByText('Bereit zum Import: 4')).toBeVisible();
+  expect(alerts).toBe(0);
+});
+test('Frage anlegen, bearbeiten, löschen; Grundfrage deaktivieren', async ({ page }) => {
+  await settings(page);
+  await page.goto('./#/fragen');
+  const count = page.getByText(/spielbare Fragen/);
+  const n = Number((await count.textContent())!.split(' ')[0]);
+  await btn(page, 'Neue Frage').click();
+  await btn(page, 'Speichern').click();
+  await expect(page.getByText('Der Fragetext fehlt oder ist zu kurz.')).toBeVisible();
+  await page.getByLabel('Frage', { exact: true }).fill('Wie heißt unsere Katze?');
+  await page.getByLabel('Richtige Antwort', { exact: true }).fill('Mimi');
+  await page.getByLabel(/Ich habe Frage und Lösung geprüft/).check();
+  await btn(page, 'Speichern').click();
+  await expect(count).toContainText(`${n + 1} spielbare`);
+  await page.getByLabel('Suche').fill('Katze'); await btn(page, /Katze/).click(); await btn(page, 'Bearbeiten').click();
+  await page.getByLabel('Richtige Antwort', { exact: true }).fill('Momo'); await btn(page, 'Speichern').click();
+  await btn(page, /Katze/).click(); await expect(page.locator('.facts')).toContainText('Momo');
+  await btn(page, 'Löschen').click(); await page.getByRole('dialog', { name: 'Frage löschen?' }).getByRole('button', { name: 'Löschen' }).click();
+  await expect(count).toContainText(`${n} spielbare`);
+  await page.getByLabel('Suche').fill('Canberra'); await btn(page, /Australien/).click(); await btn(page, 'Deaktivieren').click();
+  await expect(count).toContainText(`${n - 1} spielbare`);
+});
+test('T29 T42: sichern, löschen, wiederherstellen', async ({ page }) => {
+  await begin(page);
+  await quickRound(page, true, false);
+  await btn(page, 'Pause').click(); await btn(page, /Zum Start/).click();
+  await page.goto('./#/einstellungen');
+  const dl = page.waitForEvent('download');
+  await btn(page, 'Sicherung herunterladen').click();
+  const text = readFileSync((await (await dl).path())!, 'utf8');
+  await btn(page, 'Daten löschen').click();
+  await expect(btn(page, 'Ausgewählte löschen')).toBeDisabled();
+  await page.getByLabel('Unterbrochene Partie').check(); await btn(page, 'Ausgewählte löschen').click();
+  await expect(page.getByText('Gelöscht.')).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles(file('x.json', text.replace(/"scores": \{\s*"p1": 4/, '"scores": {"p1": 40')));
+  await expect(page.getByText(/Nicht wiederhergestellt/)).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles(file('x.json', text));
+  await page.getByLabel(/Gespeicherte Partie ersetzen/).check(); await page.getByRole('button', { name: 'Einspielen', exact: true }).click();
+  await expect(page.getByText(/Eingespielt/)).toBeVisible();
+  await page.goto('./#/'); await btn(page, 'Spiel fortsetzen').click();
+  await expect(score(page, 'Mara')).toHaveText('4');
+});

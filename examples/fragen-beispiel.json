@@ -1,0 +1,8 @@
+{
+  "format": "finale-fragen",
+  "version": 1,
+  "questions": [
+    { "prompt": "Wie heißt das Ergebnis einer Addition?", "correctAnswer": "Summe", "type": "text", "category": "Mathematik", "difficulty": "easy", "acceptedVariants": ["Die Summe"], "sourceTitle": "eigenes Wissen" },
+    { "prompt": "Wie viele Ecken hat ein Würfel?", "correctAnswer": 8, "type": "number", "category": "Mathematik", "difficulty": "medium", "sourceTitle": "eigenes Wissen" }
+  ]
+}

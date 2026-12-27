@@ -1,1 +1,58 @@
-# wsmds-
+# Finale – Das Duell
+
+Ein eigenständiges Quiz-Finale für zwei Personen an einem Gerät. Die animierte Figur „Kegel“ moderiert, beide schreiben ihre Antworten auf Papier. Die App ist eine deutschsprachige PWA, braucht kein Konto und keinen API-Key und läuft nach dem ersten Laden offline.
+
+![Bedenkzeit am Desktop](docs/screenshots/desktop-06-bedenkzeit.jpg)
+
+## Voraussetzungen
+
+- Node.js 22 oder neuer (getestet mit 22.24) und npm
+- ein aktueller Browser
+
+## Installation und lokaler Start
+
+```bash
+npm ci
+npm run dev        # Entwicklung, ohne Service Worker
+```
+
+## Produktions-Build
+
+```bash
+npm run build      # Typprüfung und Build nach dist/
+npm run preview    # http://localhost:4173, mit Service Worker
+```
+
+`dist/` ist eine rein statische Website mit relativen Pfaden und läuft auch in einem Unterordner. Für Installation und Offline-Betrieb muss sie über **HTTPS** (oder `localhost`) ausgeliefert werden. Das Öffnen von `index.html` per Doppelklick funktioniert nicht.
+
+## Offline-Erststart
+
+1. Die App einmal mit Internetverbindung öffnen.
+2. Warten, bis auf der Startseite „Offline bereit“ steht.
+3. Ab dann startet und spielt sie ohne Netz.
+
+## Als App installieren
+
+| Plattform | Weg |
+|---|---|
+| Android, Chrome | Menü, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“ |
+| iPhone und iPad, Safari | Teilen, dann „Zum Home-Bildschirm“ |
+| Windows, macOS, Linux mit Chrome oder Edge | Installationssymbol in der Adresszeile |
+| macOS, Safari | Ablage, dann „Zum Dock hinzufügen“ |
+
+Die Menütexte unterscheiden sich je nach Browserversion. Die Installation wurde auf echten Geräten noch nicht geprüft, siehe [TEST_REPORT.md](TEST_REPORT.md).
+
+## Befehle
+
+| Befehl | Zweck |
+|---|---|
+| `npm test` | Unit-Tests |
+| `npm run e2e` | Browsertests, benötigt vorher `npm run build` und einmalig `npx playwright install chromium` |
+| `npm run balance` | Siegchancen des Regelwerks berechnen |
+| `npm run questions:verify` | Grundfragen gegen Wikipedia prüfen und neu erzeugen (Internet nötig) |
+| `npm run screenshots` | Bilder für die visuelle Abnahme, benötigt laufendes `npm run preview` |
+| `npm run icons` | App-Symbole neu erzeugen |
+
+## Dokumente
+
+[Bedienungsanleitung](docs/ANLEITUNG.md) · [Regeln](RULES.md) · [Architektur](ARCHITECTURE.md) · [Entscheidungen](DECISIONS.md) · [Testbericht](TEST_REPORT.md) · [Lizenzen](ASSET_LICENSES.md) · [Versionshinweise](RELEASE_NOTES.md) · [Fragenbelege](docs/QUESTION_EVIDENCE.md)

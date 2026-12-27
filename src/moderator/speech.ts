@@ -1,0 +1,114 @@
+/** Sprachausgabe über austauschbare Provider. Ein Provider darf scheitern, das Spiel läuft weiter. */
+export interface SpeechOptions { rate: number; volume: number; voiceURI: string | null }
+export interface SpeechProvider {
+  readonly id: string;
+  available(o: SpeechOptions): boolean;
+  /** Löst nach dem Sprechen auf, wirft bei Fehlern, endet sofort bei Abbruch. */
+  speak(text: string, o: SpeechOptions, signal: AbortSignal): Promise<void>;
+}
+
+const wait = (ms: number, signal: AbortSignal) => new Promise<void>((resolve) => {
+  if (signal.aborted) return resolve();
+  const t = setTimeout(resolve, ms);
+  signal.addEventListener('abort', () => { clearTimeout(t); resolve(); }, { once: true });
+});
+
+/** Textmodus: hält jede Zeile so lange, wie man zum Lesen braucht. */
+export const textProvider: SpeechProvider = {
+  id: 'text',
+  available: () => true,
+  speak: (text, _o, signal) => wait(Math.min(6500, 700 + text.length * 42), signal),
+};
+
+export function germanVoices(): SpeechSynthesisVoice[] {
+  try { return window.speechSynthesis?.getVoices().filter((v) => /^de\b/i.test(v.lang.replace('_', '-'))) ?? []; } catch { return []; }
+}
+export const deviceProvider: SpeechProvider = {
+  id: 'device',
+  available: () => typeof SpeechSynthesisUtterance !== 'undefined' && germanVoices().length > 0,
+  speak(text, o, signal) {
+    return new Promise<void>((resolve, reject) => {
+      if (signal.aborted) return resolve();
+      const synth = window.speechSynthesis;
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = germanVoices();
+      const voice = voices.find((v) => v.voiceURI === o.voiceURI) ?? voices.find((v) => v.localService) ?? voices[0];
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? 'de-DE';
+      u.rate = o.rate;
+      u.volume = o.volume;
+      let started = false;
+      let settled = false;
+      const end = (error?: string) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(startGuard);
+        if (error) reject(new Error(error)); else resolve();
+      };
+      const startGuard = setTimeout(() => { if (!started) { synth.cancel(); end('Die Sprachausgabe startet nicht.'); } }, 3500);
+      u.onstart = () => { started = true; };
+      u.onend = () => end();
+      u.onerror = (e) => (signal.aborted || e.error === 'interrupted' || e.error === 'canceled' ? end() : end(e.error));
+      signal.addEventListener('abort', () => { synth.cancel(); end(); }, { once: true });
+      synth.speak(u);
+    });
+  },
+};
+
+export interface Line { text: string; kind?: 'say' | 'question' }
+export interface SpeechState { speaking: boolean; line: Line | null; failed: boolean }
+
+/** Höchstens eine Sequenz gleichzeitig. Eine neue Sequenz bricht die alte ab, späte Rückrufe laufen ins Leere. */
+export class SpeechController {
+  state: SpeechState = { speaking: false, line: null, failed: false };
+  private listeners = new Set<() => void>();
+  private abort: AbortController | null = null;
+  constructor(private provider: SpeechProvider, private fallback: SpeechProvider, private onDuck: (active: boolean) => void = () => undefined, private timeout = (t: string, rate: number) => 5000 + (t.length * 130) / rate) {}
+
+  subscribe = (f: () => void) => { this.listeners.add(f); return () => { this.listeners.delete(f); }; };
+  snapshot = () => this.state;
+  private set(p: Partial<SpeechState>) { this.state = { ...this.state, ...p }; this.listeners.forEach((f) => f()); }
+
+  async run(lines: Line[], o: SpeechOptions & { enabled: boolean }): Promise<'done' | 'aborted'> {
+    this.cancel(false);
+    const ctrl = new AbortController();
+    this.abort = ctrl;
+    const { signal } = ctrl;
+    for (const line of lines) {
+      const audible = o.enabled && !this.state.failed && this.provider.available(o);
+      this.set({ line, speaking: true });
+      if (audible) this.onDuck(true);
+      const limit = new AbortController();
+      const stop = () => limit.abort();
+      signal.addEventListener('abort', stop, { once: true });
+      let timedOut = false;
+      const timer = setTimeout(() => { timedOut = true; stop(); }, this.timeout(line.text, o.rate));
+      try {
+        await (audible ? this.provider : this.fallback).speak(line.text, o, limit.signal);
+        if (timedOut && audible) throw new Error('Zeitüberschreitung');
+      } catch {
+        if (!signal.aborted) {
+          this.set({ failed: true });
+          this.onDuck(false);
+          await this.fallback.speak(line.text, o, signal);
+        }
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', stop);
+      }
+      if (signal.aborted) return 'aborted';
+    }
+    this.onDuck(false);
+    this.set({ speaking: false });
+    this.abort = null;
+    return 'done';
+  }
+  cancel(clear = true) {
+    this.abort?.abort();
+    this.abort = null;
+    this.onDuck(false);
+    this.set({ speaking: false, ...(clear ? { line: null } : {}) });
+  }
+  /** Nach einem Fehler erneut versuchen, etwa beim Stimmtest. */
+  retry() { this.set({ failed: false }); }
+}

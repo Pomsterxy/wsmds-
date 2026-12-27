@@ -1,0 +1,76 @@
+# Testbericht, Version 1.0.0
+
+Ausgeführt am 27.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Typprüfung und Produktions-Build | bestanden |
+| Unit-Tests (`npm test`) | 76 von 76 bestanden |
+| Browsertests (`npm run e2e`) | 29 von 29 bestanden, gegen den Produktions-Build |
+| axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
+| `npm audit --omit=dev` | keine bekannten Schwachstellen |
+| Fragenbelege (`npm run questions:verify`) | 177 von 179 belegt. 2 Artikel ließen sich nicht laden, diese Fragen sind nicht enthalten |
+
+## Abnahmetests
+
+U = Unit-Test, B = Browsertest, S = Sichtprüfung. „Teilweise“ heißt: Ein Teil der Erwartung ist nicht nachgewiesen.
+
+| ID | Nachweis | Ergebnis |
+|---|---|---|
+| T01 | B | bestanden |
+| T02 | B legt Personen an, S für Farben und Figuren | bestanden |
+| T03 | B | bestanden |
+| T04 | B mit nachgebildeter Sprachausgabe | teilweise, keine echte Stimme gehört |
+| T05, T06 | U, B | bestanden |
+| T07, T08 | U, B | bestanden |
+| T09 | U | bestanden |
+| T10 | U, B für Einsatz und Verbrauch | bestanden |
+| T11 | U | bestanden |
+| T12, T13, T14 | U, B | bestanden |
+| T15, T16 | U, B | bestanden |
+| T17 | B mit nachgebildeter Sprachausgabe | teilweise, keine echte Stimme gehört |
+| T18 | U, B | bestanden |
+| T19 | U, B | bestanden |
+| T20 | Funktion nicht enthalten, Spiel zeigt keine Meldung dazu | nicht anwendbar |
+| T21 | U, B mit verweigertem Mikrofon | bestanden, echte Erkennung nicht geprüft |
+| T22 | U mit defektem Audio-Kontext, es gibt keine Audio-Dateien | bestanden |
+| T23 | U | bestanden |
+| T24 | U, B | bestanden |
+| T25 bis T28 | U, B | bestanden |
+| T29 | U, B | bestanden |
+| T30, T43 | B, Netz abgeschaltet, neu geladen und gespielt | bestanden |
+| T31 | B | bestanden |
+| T32 | B | bestanden |
+| T33 | U, B | bestanden |
+| T34 | B bei 320×568, 390×844, 768×1024, 844×390, 1280×720, 1920×1080, dazu S | bestanden |
+| T35 | B | bestanden |
+| T36 | B Tastatur und axe | teilweise, kein echter Screenreader |
+| T37 | B | bestanden |
+| T38 | B prüft Stummschaltung und keine doppelte Sprachausgabe | teilweise, Lautstärke nicht gehört |
+| T39 | B | bestanden |
+| T40, T41, T42 | U, B | bestanden |
+| T44 | B ganze Partie, U 200 Zufallspartien | bestanden |
+
+## Sichtprüfung
+
+Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
+
+- Bei vier Antwortoptionen stand eine allein in der letzten Zeile. Jetzt gibt es 1, 2 oder 4 Spalten.
+- Auf kleinen und niedrigen Bildschirmen verdeckten Schaltflächen das Ergebnis. Sie stehen dort nun unter dem Inhalt.
+- Zweistellige Punktstände überlappten auf Smartphones die Rollenbezeichnung.
+- Die Siegerfigur erschien am Desktop doppelt.
+- „Hat notiert“ und „Antwort notiert“ waren kaum unterscheidbar. Bestätigte Personen heißen jetzt „ist fertig“.
+
+Auf niedrigen Bildschirmen (Smartphone quer) muss man bei langen Fragen scrollen.
+
+## Nicht geprüft
+
+- Safari, Firefox und Edge, echte iPhones, iPads und Android-Geräte
+- tatsächliche Installation auf einem Gerät
+- Klang von Musik, Effekten und Gerätestimmen
+- echte Spracherkennung und echte Screenreader
+- eine Partie mit zwei Menschen am selben Gerät
+
+## Offene Fehler
+
+Aus den ausgeführten Tests sind keine offenen Fehler bekannt.

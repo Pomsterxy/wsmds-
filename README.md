@@ -25,6 +25,10 @@ npm run preview    # http://localhost:4173, mit Service Worker
 
 `dist/` ist eine rein statische Website mit relativen Pfaden und läuft auch in einem Unterordner. Für Installation und Offline-Betrieb muss sie über **HTTPS** (oder `localhost`) ausgeliefert werden. Das Öffnen von `index.html` per Doppelklick funktioniert nicht.
 
+## Veröffentlichen mit GitHub Pages
+
+`.github/workflows/pages.yml` prüft, baut und veröffentlicht bei jedem Push auf `main`. Einmalig nötig: unter „Settings“, „Pages“ als Quelle „GitHub Actions“ wählen. Für private Repositories setzt GitHub Pages einen bezahlten Tarif voraus.
+
 ## Offline-Erststart
 
 1. Die App einmal mit Internetverbindung öffnen.

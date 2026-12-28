@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { AudioManager } from './audio/audioManager';
 import { applyAction, initSession, safeResume, validateAction, type Action, type Player, type PlayerId, type Session } from './game/engine';
-import { STANDARD_RULES } from './game/rules';
-import { buildPlan, nextEstimate } from './game/selection';
+import { rulesWithCoins } from './game/rules';
+import { buildPlan, nextQuestion } from './game/selection';
 import { Dialogue } from './moderator/dialogue';
 import { deviceProvider, SpeechController, textProvider } from './moderator/speech';
 import base from './questions/base-questions.json';
@@ -86,7 +86,7 @@ class Store {
     this.audio.unlock();
     const id = newId('finale');
     const { settings, pool, usage } = this.state;
-    const session = initSession({ id, seed: id, now: Date.now(), rules: STANDARD_RULES, players, plan: buildPlan(pool, id, usage, STANDARD_RULES), thinkingSeconds: settings.thinkingSeconds });
+    const session = initSession({ id, seed: id, now: Date.now(), rules: rulesWithCoins(settings.coins), players, plan: buildPlan(pool, id, usage), thinkingSeconds: settings.thinkingSeconds });
     this.set({ session, stored: null, damaged: false, lockLost: false });
     this.persist(session);
     return 'ok';
@@ -116,12 +116,11 @@ class Store {
     if (this.dispatch({ type: 'PAUSE' })) this.quiet();
   }
   syncTimer() { if (this.timerProbe) this.dispatch({ type: 'SYNC_TIMER', remainingMs: this.timerProbe() }); }
-  supplyEstimate(): boolean {
+  supplyQuestion(): boolean {
     const s = this.state.session;
     if (!s) return false;
-    const used = new Set([...s.plan.estimates, ...s.committed.map((r) => r.question)].map((q) => q.id));
-    const q = nextEstimate(this.state.pool, used, this.state.usage);
-    return q ? this.dispatch({ type: 'SUPPLY_ESTIMATE', question: q }) : false;
+    const q = nextQuestion(this.state.pool, new Set(s.plan.questions.map((x) => x.id)), this.state.usage);
+    return q ? this.dispatch({ type: 'SUPPLY_QUESTION', question: q }) : false;
   }
 
   private persist(s: Session) {

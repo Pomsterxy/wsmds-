@@ -3,7 +3,7 @@ import { AudioManager } from '../../src/audio/audioManager';
 import { Dialogue, SCRIPT, type ModEvent } from '../../src/moderator/dialogue';
 import { SpeechController, type SpeechProvider } from '../../src/moderator/speech';
 
-const vars = Object.fromEntries(['champion', 'challenger', 'start', 'risks', 'rounds', 'n', 'category', 'riskWin', 'solution', 'right', 'high', 'low', 'leader', 'winner', 'loser'].map((k) => [k, k]));
+const vars = Object.fromEntries(['champion', 'challenger', 'coins', 'target', 'who', 'n', 'category', 'solution', 'high', 'low', 'leader'].map((k) => [k, k]));
 describe('Moderationstexte', () => {
   it('mindestens 12 Ereignisse mit Varianten, nie zweimal derselbe Satz hintereinander', () => {
     expect(Object.values(SCRIPT).filter((l) => l.plain.length > 1).length).toBeGreaterThanOrEqual(12);
@@ -12,7 +12,7 @@ describe('Moderationstexte', () => {
       for (let i = 0; i < 30; i++) { const l = d.line(e, vars, { persona, humor: 'high', tense: i % 2 === 0 }); expect(l).not.toBe(prev); expect(l).not.toMatch(/[{}]/); prev = l; }
     }
   });
-  it('fehlende Werte fallen auf, statt etwas zu erfinden', () => expect(() => new Dialogue().line('winner', {}, { persona: 'professional', humor: 'low', tense: false })).toThrow());
+  it('fehlende Werte fallen auf, statt etwas zu erfinden', () => expect(() => new Dialogue().line('winnerChampion', {}, { persona: 'professional', humor: 'low', tense: false })).toThrow());
 });
 
 const opts = { enabled: true, rate: 1, volume: 1, voiceURI: null };

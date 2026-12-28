@@ -1,39 +1,24 @@
 import type { Question } from '../questions/types';
 import { createRng, shuffle } from '../utils/rng';
-import type { Ruleset } from './rules';
 
 export interface QuestionPlan {
-  regular: Question[];
-  reserve: Question[];
-  estimates: Question[];
-  /** Anzahl der Fragen, die trotz früherer Verwendung wieder eingeplant wurden. */
+  questions: Question[];
+  /** Anzahl der ersten Fragen, die trotz früherer Verwendung wieder eingeplant wurden. */
   reused: number;
 }
-export interface PoolStatus {
-  regular: number;
-  estimates: number;
-  freshRegular: number;
-  freshEstimates: number;
-  enough: boolean;
-  needsReuse: boolean;
-}
+export interface PoolStatus { playable: number; fresh: number; enough: boolean; needsReuse: boolean }
 
-const RESERVE = 4;
-const ESTIMATES = 5;
-export const isPlayable = (q: Question) => q.status === 'verified';
+/** So viele Fragen müssen für den Start da sein. Höchstens neun Runden bringen Punkte, dazu kommen Runden ohne Punkt. */
+export const MIN_QUESTIONS = 12;
+const PLAN_SIZE = 30;
+/** Schätzfragen passen nicht: Im Finale zählt nur richtig oder falsch. */
+export const isPlayable = (q: Question) => q.status === 'verified' && q.type !== 'estimate';
 
 /** `usage` enthält je Frage-ID den Zeitpunkt der letzten Verwendung. */
-export function poolStatus(pool: readonly Question[], usage: Record<string, number>, rules: Ruleset): PoolStatus {
+export function poolStatus(pool: readonly Question[], usage: Record<string, number>): PoolStatus {
   const ok = pool.filter(isPlayable);
-  const regular = ok.filter((q) => q.type !== 'estimate');
-  const estimates = ok.filter((q) => q.type === 'estimate');
-  const fresh = (list: Question[]) => list.filter((q) => !usage[q.id]).length;
-  const s = { regular: regular.length, estimates: estimates.length, freshRegular: fresh(regular), freshEstimates: fresh(estimates) };
-  return {
-    ...s,
-    enough: s.regular >= rules.regularRounds && s.estimates >= 1,
-    needsReuse: s.freshRegular < rules.regularRounds || s.freshEstimates < 1,
-  };
+  const fresh = ok.filter((q) => !usage[q.id]).length;
+  return { playable: ok.length, fresh, enough: ok.length >= MIN_QUESTIONS, needsReuse: fresh < MIN_QUESTIONS };
 }
 
 /** Unverbrauchte Fragen zuerst (gemischt), danach die am längsten nicht gespielten. */
@@ -59,29 +44,21 @@ function pickBalanced(ordered: Question[], count: number, usage: Record<string, 
   return out;
 }
 
-export function buildPlan(pool: readonly Question[], seed: string, usage: Record<string, number>, rules: Ruleset): QuestionPlan {
-  if (!poolStatus(pool, usage, rules).enough) throw new Error('Zu wenige spielbare Fragen.');
+export function buildPlan(pool: readonly Question[], seed: string, usage: Record<string, number>): QuestionPlan {
+  if (!poolStatus(pool, usage).enough) throw new Error('Zu wenige spielbare Fragen.');
   const rng = createRng(`${seed}:plan`);
-  const ok = pool.filter(isPlayable);
   const snapshot = (q: Question): Question => {
     const copy = structuredClone(q);
     if (copy.options) copy.options = shuffle(copy.options, rng);
     return copy;
   };
-  const regular = pickBalanced(order(ok.filter((q) => q.type !== 'estimate'), usage, rng), rules.regularRounds + RESERVE, usage);
-  const estimates = order(ok.filter((q) => q.type === 'estimate'), usage, rng).slice(0, ESTIMATES);
-  const main = regular.slice(0, rules.regularRounds);
-  return {
-    regular: main.map(snapshot),
-    reserve: regular.slice(rules.regularRounds).map(snapshot),
-    estimates: estimates.map(snapshot),
-    reused: main.filter((q) => usage[q.id]).length,
-  };
+  const picked = pickBalanced(order(pool.filter(isPlayable), usage, rng), PLAN_SIZE, usage);
+  return { questions: picked.map(snapshot), reused: picked.slice(0, MIN_QUESTIONS).filter((q) => usage[q.id]).length };
 }
 
-/** Weitere Schätzfrage, die in dieser Partie noch nicht vorkam. */
-export function nextEstimate(pool: readonly Question[], usedIds: ReadonlySet<string>, usage: Record<string, number>): Question | null {
-  const left = pool.filter((q) => isPlayable(q) && q.type === 'estimate' && !usedIds.has(q.id));
+/** Weitere Frage, die in dieser Partie noch nicht vorkam. */
+export function nextQuestion(pool: readonly Question[], usedIds: ReadonlySet<string>, usage: Record<string, number>): Question | null {
+  const left = pool.filter((q) => isPlayable(q) && !usedIds.has(q.id));
   left.sort((a, b) => (usage[a.id] ?? 0) - (usage[b.id] ?? 0));
   return left[0] ? structuredClone(left[0]) : null;
 }

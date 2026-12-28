@@ -1,8 +1,8 @@
 # Finale – Das Duell
 
-Ein eigenständiges Quiz-Finale für zwei Personen an einem Gerät. Die animierte Figur „Kegel“ moderiert, beide schreiben ihre Antworten auf Papier. Die App ist eine deutschsprachige PWA, braucht kein Konto und keinen API-Key und läuft nach dem ersten Laden offline.
+Ein eigenständiges Quiz-Finale für zwei Personen an einem Gerät. Beide schreiben ihre Antworten verdeckt auf Papier, dann entscheidet der Herausforderer: dem Showmaster glauben oder eine Münze setzen und anzweifeln. Die animierte Figur „Kegel“ moderiert. Die App ist eine deutschsprachige PWA, braucht kein Konto und keinen API-Key und läuft nach dem ersten Laden offline.
 
-![Bedenkzeit am Desktop](docs/screenshots/desktop-06-bedenkzeit.jpg)
+![Die Entscheidung: glauben oder anzweifeln](docs/screenshots/desktop-07b-entscheidung.jpg)
 
 ## Voraussetzungen
 

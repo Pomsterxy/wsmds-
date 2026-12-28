@@ -9,23 +9,23 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
   return (
     <Page title="Spielregeln" onBack={onBack}>
       <article className="prose">
-        <p>„{R.name}“, Version {R.version}. Ein eigenes Regelwerk für diese App. Beim Start einer Partie wird es festgeschrieben.</p>
+        <p>„{R.name}“, Version {R.version}. Beim Start einer Partie werden die Regeln festgeschrieben.</p>
         <h2>Rollen</h2>
-        <p>Eine Person verteidigt den Titel und startet mit {R.championStart} Punkten. Die andere fordert heraus, startet mit {R.challengerStart} Punkten und hat {R.riskUses} Risiko-Aktionen.</p>
+        <p>Eine Person ist Showmaster und verteidigt die Show. Die andere fordert heraus und bekommt je nach Einstellung 1 bis 3 Münzen.</p>
         <h2>Eine Runde</h2>
-        <ol><li>Kegel nennt Thema und Schwierigkeit.</li><li>Wer herausfordert, entscheidet über das Risiko, bevor die Frage erscheint.</li><li>Kegel liest die Frage vor.</li><li>Beide schreiben ihre Antwort verdeckt auf und bestätigen am Bildschirm.</li><li>Ihr deckt die Zettel auf und tragt die Antworten ein. Oder ihr nutzt die Schnellwertung und vergleicht selbst mit der Lösung.</li><li>Ist eine Antwort nicht eindeutig, entscheidet ihr gemeinsam.</li></ol>
-        <h2>Punkte</h2>
-        <table><thead><tr><th>Antwort</th><th>Normal</th><th>Mit Risiko</th></tr></thead><tbody><tr><td>richtig</td><td>+{R.pointsCorrect}</td><td>+{R.riskPointsCorrect}</td></tr><tr><td>falsch oder leer</td><td>0</td><td>−{-R.riskPointsWrong}</td></tr></tbody></table>
-        <p>Niemand fällt unter {R.minimumScore} Punkte.</p>
+        <ol><li>Kegel stellt eine Frage. Beide schreiben ihre Antwort verdeckt auf.</li><li>Zuerst wird der Zettel des Herausforderers geprüft und die Frage aufgelöst. Richtig bringt 1 Punkt.</li><li>Danach entscheidet der Herausforderer, ob der Showmaster richtig liegt. Dessen Zettel bleibt dabei verdeckt.</li><li><b>Glauben:</b> Der Showmaster bekommt 1 Punkt, auch wenn er nur geblufft hat.</li><li><b>Anzweifeln:</b> Der Herausforderer setzt eine Münze, und der Showmaster muss den Zettel zeigen.</li></ol>
+        <table><thead><tr><th>Nach dem Zweifel</th><th>Showmaster</th><th>Münze</th></tr></thead><tbody><tr><td>Showmaster lag richtig</td><td>+1</td><td>verloren</td></tr><tr><td>Showmaster lag falsch</td><td>0</td><td>bleibt</td></tr></tbody></table>
         <h2>Sieg</h2>
-        <p>Nach {R.regularRounds} Fragen gewinnt, wer mehr Punkte hat. Bei Gleichstand folgt eine Schätzfrage: Die kleinere Abweichung gewinnt. Liegen beide gleich weit daneben, folgt die nächste.</p>
+        <p>Wer zuerst {R.targetPoints} Punkte hat, gewinnt. Weil der Herausforderer zuerst geprüft wird, gewinnt er mit seinem {R.targetPoints}. Punkt sofort. Verliert er seine letzte Münze, gewinnt der Showmaster.</p>
+        <h2>Bluffen erlaubt</h2>
+        <p>Als Showmaster darfst du dir nichts anmerken lassen, auch mit leerem Zettel. Antworten nachträglich ändern ist nicht erlaubt.</p>
         <h2>Streitfälle</h2>
         <p>Vor dem Übernehmen könnt ihr jede Wertung ändern. Danach lässt sich die letzte Wertung korrigieren, wenn beide zustimmen. Werdet ihr euch nicht einig, stellt Kegel eine Ersatzfrage, ebenfalls nur mit Zustimmung von beiden.</p>
       </article>
     </Page>
   );
 }
-const REASON = { points: 'nach Punkten', tiebreak: 'per Schätzfrage', draw: 'unentschieden', aborted: 'abgebrochen' };
+const REASON = { points: 'nach Punkten', coins: 'durch verlorene Münzen', tiebreak: 'per Schätzfrage', draw: 'unentschieden', aborted: 'abgebrochen' };
 export function HistoryScreen({ onBack }: { onBack: () => void }) {
   const { history } = useApp();
   return (

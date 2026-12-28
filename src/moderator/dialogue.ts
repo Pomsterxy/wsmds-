@@ -3,8 +3,8 @@
  * Werten aus der Engine gefüllt. Der Moderator erfindet weder Regeln noch Ergebnisse.
  */
 export type ModEvent =
-  | 'intro' | 'roles' | 'rules' | 'roundStart' | 'lastRound' | 'strategy' | 'riskOn' | 'questionLead' | 'think' | 'estimateThink' | 'locked' | 'capture' | 'suspense'
-  | 'unsure' | 'solution' | 'bothRight' | 'oneRight' | 'noneRight' | 'riskWon' | 'riskLost' | 'closer' | 'noDecision' | 'score' | 'scoreTied' | 'tie' | 'winner' | 'draw' | 'aborted' | 'replacement' | 'resume' | 'test';
+  | 'intro' | 'roles' | 'rules' | 'roundStart' | 'questionLead' | 'think' | 'locked' | 'capture' | 'suspense' | 'unsure' | 'solution' | 'chalRight' | 'chalWrong'
+  | 'doubt' | 'lastCoin' | 'coinPlayed' | 'trusted' | 'hostRight' | 'hostWrong' | 'score' | 'scoreTied' | 'matchPoint' | 'winnerChampion' | 'winnerChallenger' | 'noCoins' | 'draw' | 'aborted' | 'replacement' | 'resume' | 'test';
 type Tone = 'plain' | 'humorous' | 'dramatic';
 type Lines = { plain: string[]; humorous?: string[]; dramatic?: string[] };
 
@@ -15,54 +15,56 @@ export const SCRIPT: Record<ModEvent, Lines> = {
     dramatic: ['Das Licht ist an. {champion} gegen {challenger}. Willkommen zum Finale. Ich bin Kegel.'],
   },
   roles: {
-    plain: ['{champion} verteidigt den Titel und startet mit {start} Punkten. {challenger} fordert heraus und hat {risks} Risiko-Aktionen.', '{champion} geht mit {start} Punkten Vorsprung ins Duell. {challenger} darf dafür {risks} Mal ins Risiko gehen.'],
+    plain: ['{champion} ist Showmaster und verteidigt die Show. {challenger} fordert heraus und hat {coins}.', 'Für {champion} steht die Show auf dem Spiel. {challenger} will sie haben und bringt {coins} mit.'],
   },
-  rules: { plain: ['{rounds} Fragen. Legt Stift und Zettel bereit, und lasst niemanden abschreiben.', 'Es kommen {rounds} Fragen. Jede Antwort landet zuerst verdeckt auf eurem Zettel.'] },
+  rules: { plain: ['Wer zuerst {target} Punkte hat, gewinnt. Legt Stift und Zettel bereit, und lasst niemanden spicken.', '{target} Punkte braucht ihr zum Sieg. Eure Antworten schreibt ihr verdeckt auf.'] },
   roundStart: {
-    plain: ['Frage {n} von {rounds}. Das Thema: {category}.', 'Weiter mit Frage {n}. Es geht um {category}.', 'Frage {n}. Thema {category}.'],
+    plain: ['Frage {n}. Das Thema: {category}.', 'Weiter mit Frage {n}. Es geht um {category}.', 'Frage {n}. Thema {category}.'],
     humorous: ['Frage {n}. {category}. Ab jetzt zählt Nachdenken als Sport.', 'Frage {n}, Thema {category}. Wer jetzt nickt, sollte es auch wissen.'],
-    dramatic: ['Frage {n} von {rounds}. {category}. Es bleibt eng.', 'Frage {n}. {category}. Jetzt wird jeder Punkt wichtig.'],
+    dramatic: ['Frage {n}. {category}. Es bleibt eng.', 'Frage {n}. {category}. Jetzt wird jeder Punkt wichtig.'],
   },
-  lastRound: { plain: ['Das ist die letzte reguläre Frage. Thema: {category}.', 'Frage {n} von {rounds}, die letzte. Es geht um {category}.'], dramatic: ['Die letzte Frage. {category}. Danach wird abgerechnet.'] },
-  strategy: {
-    plain: ['{challenger}, gehst du ins Risiko?', '{challenger}, deine Entscheidung: Risiko oder sicher?'],
-    humorous: ['{challenger}, mutig oder vernünftig? Beides ist erlaubt.'],
-    dramatic: ['{challenger}, jetzt oder später? Du entscheidest.'],
-  },
-  riskOn: { plain: ['Risiko ist aktiv. Richtig bringt {challenger} {riskWin} Punkte, falsch kostet einen.', '{challenger} geht ins Risiko. {riskWin} Punkte sind drin, einer kann verloren gehen.'] },
   questionLead: { plain: ['Hier kommt die Frage.', 'Hört gut zu.', 'Die Frage lautet:'] },
   think: {
     plain: ['Notiert eure Antworten. Gebt mir Bescheid, sobald ihr fertig seid.', 'Schreibt eure Antwort verdeckt auf und bestätigt sie dann.', 'Eure Zettel, bitte. Und bestätigen nicht vergessen.'],
     humorous: ['Stift in die Hand, Pokergesicht auf. Bestätigt, wenn ihr fertig seid.'],
     dramatic: ['Jetzt gilt es. Schreibt auf, was ihr glaubt.'],
   },
-  estimateThink: { plain: ['Schreibt beide eine Zahl auf. Wer näher dran ist, gewinnt.', 'Eine Zahl auf jeden Zettel. Die kleinere Abweichung entscheidet.'] },
-  locked: { plain: ['Beide Antworten liegen vor. Zeit für die Auflösung.', 'Beide sind fertig. Ab jetzt wird nichts mehr geändert.', 'Die Zettel sind geschrieben. Wie wollt ihr auswerten?'] },
-  capture: { plain: ['Deckt eure Zettel auf und tragt ein, was dort steht.', 'Tragt eure Antworten genau so ein, wie sie auf dem Zettel stehen.'] },
+  locked: { plain: ['Beide Antworten stehen. {champion}, dein Zettel bleibt verdeckt. {challenger} ist zuerst dran.', 'Ab jetzt wird nichts mehr geändert. Wir beginnen mit {challenger}. {champion} zeigt noch nichts.'] },
+  capture: { plain: ['{who}, dreh deinen Zettel um. Tragt genau das ein, was dort steht.', '{who}, zeig uns deinen Zettel.'] },
   suspense: {
-    plain: ['Schauen wir mal.', 'Ich vergleiche eure Antworten.', 'Einen Moment, bitte.'],
+    plain: ['Schauen wir mal.', 'Ich prüfe die Antwort.', 'Einen Moment, bitte.'],
     humorous: ['Ich tue kurz so, als müsste ich überlegen.', 'Moment, ich leuchte das aus.'],
     dramatic: ['Diese Antwort kann alles verändern.', 'Haltet kurz die Luft an.'],
   },
-  unsure: { plain: ['Bei dieser Wertung brauche ich euch. Prüfen wir sie gemeinsam.', 'Hier entscheide ich nicht allein. Vergleicht eure Zettel mit der Lösung.'] },
+  unsure: { plain: ['Bei dieser Wertung brauche ich euch. Prüfen wir sie gemeinsam.', 'Hier entscheide ich nicht allein. Vergleicht den Zettel mit der Lösung.'] },
   solution: { plain: ['Die richtige Antwort ist: {solution}.', 'Richtig ist: {solution}.', 'Die Lösung lautet: {solution}.'] },
-  bothRight: { plain: ['Das wussten beide.', 'Beide liegen richtig.'], humorous: ['Beide richtig. Habt ihr abgeschrieben?'], dramatic: ['Beide richtig. Keiner gibt nach.'] },
-  oneRight: { plain: ['{right} liegt richtig.', 'Diese Frage geht an {right}.', '{right} hat es gewusst.'], dramatic: ['Das war eine wichtige Antwort von {right}.'] },
-  noneRight: { plain: ['Das war knifflig. Diesmal gibt es für beide keine Punkte für die Frage.', 'Diese Frage war schwer. Weiter geht es.'], humorous: ['Die Frage hat gewonnen. Kommt vor.'] },
-  riskWon: { plain: ['Und das Risiko hat sich gelohnt.', 'Das Risiko geht auf.'] },
-  riskLost: { plain: ['Das Risiko ging diesmal nicht auf. Es bleibt noch alles möglich.', 'Mutig war es trotzdem.'] },
-  closer: { plain: ['{right} liegt näher dran.', 'Die bessere Schätzung kommt von {right}.'] },
-  noDecision: { plain: ['Das bringt noch keine Entscheidung. Wir schätzen noch einmal.', 'Kein Unterschied zwischen euch. Es folgt eine weitere Schätzfrage.'] },
+  chalRight: { plain: ['{challenger} liegt richtig und holt den Punkt.', 'Das stimmt. Ein Punkt für {challenger}.'], dramatic: ['Richtig! Dieser Punkt geht an {challenger}.'] },
+  chalWrong: { plain: ['Das war es leider nicht. Kein Punkt für {challenger}.', '{challenger} geht diesmal leer aus.'], humorous: ['Knapp daneben ist auch vorbei. Kein Punkt für {challenger}.'] },
+  doubt: {
+    plain: ['{challenger}, wusste {champion} die Antwort?', 'Jetzt zu {champion}. {challenger}, glaubst du an eine richtige Antwort?', '{challenger}, schau {champion} genau an. Glauben oder anzweifeln?'],
+    humorous: ['{challenger}, ist das ein Siegerlächeln oder pure Verzweiflung? Du entscheidest.'],
+    dramatic: ['Der Zettel von {champion} liegt verdeckt. {challenger}, was glaubst du?'],
+  },
+  lastCoin: { plain: ['Vorsicht, {challenger}. Das ist deine letzte Münze. Ist sie weg, gewinnt {champion}.', 'Eine Münze hast du noch, {challenger}. Verlierst du sie, bleibt die Show bei {champion}.'] },
+  coinPlayed: { plain: ['{challenger} setzt eine Münze. {champion}, dreh deinen Zettel um.', 'Zweifel! Die Münze liegt auf dem Tisch. {champion}, wir wollen den Zettel sehen.'] },
+  trusted: { plain: ['{challenger} glaubt es. Ein Punkt für {champion}, der Zettel bleibt verdeckt.', 'Geglaubt. {champion} bekommt den Punkt, ganz gleich, was auf dem Zettel steht.'] },
+  hostRight: { plain: ['{champion} wusste es. Punkt für {champion}, und die Münze ist weg.', 'Die Antwort stimmt. {challenger} verliert die Münze, {champion} bekommt den Punkt.'], dramatic: ['Richtig! Dieser Zweifel kostet {challenger} eine Münze.'] },
+  hostWrong: { plain: ['Erwischt! Kein Punkt für {champion}, und {challenger} behält die Münze.', 'Falsch. {challenger} hat richtig gezweifelt und behält die Münze.'], humorous: ['Ertappt! Das war geblufft. Die Münze bleibt bei {challenger}.'] },
   score: {
     plain: ['Es steht {high} zu {low} für {leader}.', '{leader} führt mit {high} zu {low}.'],
     dramatic: ['{leader} liegt vorn, {high} zu {low}. Mehr aber auch nicht.'],
   },
-  scoreTied: { plain: ['Gleichstand. {high} zu {high}.', 'Ihr liegt gleichauf mit je {high} Punkten.'] },
-  tie: { plain: ['Ihr liegt gleichauf. Wir brauchen eine Entscheidung. Es folgt eine Schätzfrage.', 'Gleichstand nach allen Fragen. Jetzt entscheidet eine Schätzfrage.'] },
-  winner: {
-    plain: ['Damit steht das Ergebnis fest. {winner} gewinnt das Finale. Herzlichen Glückwunsch!', '{winner} gewinnt! Herzlichen Glückwunsch, und Applaus für {loser}.'],
-    dramatic: ['Es ist entschieden. {winner} gewinnt dieses Finale!'],
+  scoreTied: { plain: ['Gleichstand. {high} zu {high}.', 'Ihr liegt gleichauf, {high} zu {high}.'] },
+  matchPoint: { plain: ['Ein Punkt fehlt noch. Die nächste Frage kann alles entscheiden.', 'Jetzt kann es ganz schnell gehen. Es fehlt nur noch ein Punkt.'] },
+  winnerChampion: {
+    plain: ['Es bleibt dabei: {champion} behält die Show. Herzlichen Glückwunsch, und Applaus für {challenger}.', '{champion} gewinnt und verteidigt die Show. Herzlichen Glückwunsch!'],
+    dramatic: ['Es ist entschieden. Die Show bleibt bei {champion}!'],
   },
+  winnerChallenger: {
+    plain: ['{challenger} gewinnt! Die Show hat ab sofort einen neuen Showmaster. Applaus auch für {champion}.', 'Geschafft! {challenger} übernimmt die Show. Herzlichen Glückwunsch!'],
+    dramatic: ['Es ist entschieden. {challenger} übernimmt die Show!'],
+  },
+  noCoins: { plain: ['{challenger} hat keine Münze mehr. Damit ist das Finale entschieden.', 'Die letzte Münze ist weg, {challenger}. Das war es.'] },
   draw: { plain: ['Dieses Finale endet unentschieden. Applaus für euch beide.', 'Kein Sieger, keine Niederlage. Ihr trennt euch unentschieden.'] },
   aborted: { plain: ['Das Finale wurde abgebrochen. Es gibt keinen Sieger.', 'Hier endet die Partie ohne Ergebnis.'] },
   replacement: { plain: ['Eine Ersatzfrage gibt es nur, wenn ihr beide zustimmt.', 'Seid ihr euch einig? Dann stelle ich eine neue Frage.'] },

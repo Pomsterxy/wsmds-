@@ -1,3 +1,4 @@
+import { isPlayable } from '../game/selection';
 import { useMemo, useRef, useState } from 'react';
 import { Button, Dialog, Page } from '../components/ui';
 import { checkRows, exportCsv, exportJson, FIELD_LABEL, FIELDS, guessMapping, parseFile, type ImportRow, type Mapping, type ParsedFile } from '../questions/importExport';
@@ -27,7 +28,7 @@ export default function QuestionsScreen({ onBack }: { onBack: () => void }) {
   const reset = () => setLimit(PAGE);
   return (
     <Page title="Fragen" onBack={onBack} actions={<><Button onClick={() => setImporting(true)}>Importieren</Button><Button kind="primary" onClick={() => setEdit('new')}>Neue Frage</Button></>}>
-      <p>{ready.length} spielbare Fragen, davon {ready.filter((q) => q.type === 'estimate').length} Schätzfragen. {own.length ? `${own.length} eigene.` : ''}</p>
+      <p>{ready.filter(isPlayable).length} spielbare Fragen. {ready.some((q) => q.type === 'estimate') ? `Dazu ${ready.filter((q) => q.type === 'estimate').length} Schätzfragen, die im Finale nicht vorkommen.` : ''} {own.length ? `${own.length} eigene.` : ''}</p>
       <div className="filters" onChange={reset}>
         <label className="field grow"><span>Suche</span><input type="search" value={text} onChange={(e) => setText(e.target.value)} /></label>
         <Pick label="Kategorie" value={cat} onChange={setCat} options={cats.map((c) => [c, c])} />

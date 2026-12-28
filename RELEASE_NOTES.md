@@ -1,5 +1,20 @@
 # Versionshinweise
 
+## 2.0.0
+
+**Neues Spielprinzip:** ein Finale mit Münzen, siehe [RULES.md](RULES.md).
+
+- Gespielt wird bis 5 Punkte. Der Herausforderer hat 1 bis 3 Münzen.
+- Nach jeder Frage entscheidet er: dem Showmaster glauben oder ihn anzweifeln.
+- Neue Szene für diese Entscheidung, Münzanzeige und neue Moderationstexte
+- Spielübersicht, Verlauf, Regeln, Korrektur und Ersatzfrage angepasst
+- Entfallen: Startpunkte, Risiko-Aktionen, feste acht Fragen, Stechen per Schätzfrage
+
+**Beim Update beachten**
+
+- Eine noch laufende Partie aus Version 1 lässt sich nicht fortsetzen. Verlauf, eigene Fragen und Einstellungen bleiben erhalten.
+- Von den 177 Grundfragen werden 144 gespielt. Die 33 Schätzfragen bleiben gespeichert, kommen im Finale aber nicht vor.
+
 ## 1.0.0
 
 **Enthalten**
@@ -20,5 +35,4 @@
 - Klang der Stimme hängt vom Gerät ab. Ohne deutsche Stimme moderiert Kegel als Text.
 - Die optionale Spracheingabe gibt es nicht in jedem Browser, und sie kann Internet brauchen.
 - Keine Online-KI-Stimme, kein KI-Fragengenerator, kein XLSX-Import.
-- Bei gleicher Stärke ist der Titelverteidiger im Vorteil, siehe [RULES.md](RULES.md).
 - Browser können lokale Daten bei Platzmangel löschen. Wichtige eigene Fragen als Sicherung speichern.

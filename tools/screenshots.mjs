@@ -15,11 +15,12 @@ await Promise.all([['smartphone', 390, 844], ['desktop', 1280, 800], ['tablet', 
   await p.goto('http://localhost:4173/#/fragen'); await s('10-fragen');
   await p.goto('http://localhost:4173/#/'); await c('Finale starten'); await p.getByLabel('Name').nth(0).fill('Mara'); await p.getByLabel('Name').nth(1).fill('Jonte'); await s('02-vorbereitung');
   await c('Finale beginnen'); await s('03-intro'); await c(/Überspringen|Erste/);
-  for (let i = 0; i < 8; i++) {
-    await c('Weiter'); if (await p.getByRole('button', { name: 'Sicher spielen' }).count()) { if (i === 0) await s('04-risiko'); await c(i < 2 ? 'Risiko einsetzen' : 'Sicher spielen'); }
-    if (i === 0) await s('05-frage'); await c(/Vorlesen|Bedenkzeit/); await c('Mara Antwort'); if (i === 0) await s('06-bedenkzeit'); await c('Jonte Antwort'); await c('Schnellwertung'); await c('Sofort');
-    await p.getByRole('group', { name: 'Mara' }).getByLabel(i % 2 ? 'Falsch' : 'Richtig').check(); await p.getByRole('group', { name: 'Jonte' }).getByLabel(i % 3 ? 'Falsch' : 'Richtig').check();
-    await c('Gemeinsam'); if (i === 0) await s('07-aufloesung'); await c('Wertung übernehmen'); if (i === 0) await s('07b-zwischenstand'); await c(/Nächste|Ergebnis|Weiter|Schätzfrage/);
+  const judge = async (name, right, shot) => { await c('Sofort'); await p.getByRole('group', { name }).getByLabel(right ? 'Richtig' : 'Falsch').check(); if (shot) await s('07a-klaerung'); await c('Gemeinsam'); if (shot) await s('07-aufloesung'); await c('Wertung übernehmen'); };
+  for (const [i, [jonte, mara]] of [[true, true], [true, 'trust'], [false, 'trust'], [true, false], [true, 'trust'], [true, null]].entries()) {
+    if (i === 0) await s('04-runde'); await c('Weiter'); if (i === 0) await s('05-frage'); await c(/Vorlesen|Bedenkzeit/); await c('Mara Antwort'); if (i === 0) await s('06-bedenkzeit'); await c('Jonte Antwort');
+    if (i === 0) await s('06b-antworten'); await c(/^Auflösen/); await judge('Jonte', jonte, i === 0);
+    if (mara !== null) { if (i === 0) await s('07b-entscheidung'); await c(mara === 'trust' ? /^Glauben/ : /^Anzweifeln/); if (mara !== 'trust') await judge('Mara', mara); }
+    if (i === 0) await s('07c-zwischenstand'); await c(/Nächste|Ergebnis/);
   }
   await s('08-sieg');
 }));

@@ -7,8 +7,12 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Moderationsfigur | „Kegel“, ein Bühnenscheinwerfer im Jackett | Eigenständige Figur. Sein Lichtkegel lenkt den Blick auf das Geschehen |
 | Schriften | Gabarito und Atkinson Hyperlegible Next, lokal gebündelt | Gut lesbar auf Distanz, freie Lizenz, keine Fremdanfragen |
 | Ton | Alles mit WebAudio erzeugt | Keine Lizenzfragen, keine Dateien, offline |
-| Risiko-Zeitpunkt | Vor dem Fragetext, nur Thema und Schwierigkeit sichtbar | Sonst wäre das Risiko kein Risiko |
-| Ersetzte Frage | Gibt das eingesetzte Risiko frei | Eine fehlerhafte Frage soll niemanden kosten |
+| Spielprinzip | Ab Version 2 das Finale mit Münzen statt des Punkteduells aus dem Master-Prompt | Ausdrücklicher Wunsch, siehe [RULES.md](RULES.md) |
+| Münzen | In der Vorbereitung wählbar, 3 voreingestellt | Die Vorrunden, in denen man sie erspielt, gibt es hier nicht |
+| Leerer Zettel | Kein Knopf „Keine Antwort“ | Er würde verraten, dass der Showmaster blufft |
+| Interne Rollennamen | `champion` ist der Showmaster | Ältere Verlaufseinträge und Sicherungen bleiben lesbar |
+| Alte laufende Partien | Werden mit Hinweis abgelehnt, nicht umgerechnet | Punkte und Risiko haben im neuen Spiel keine Entsprechung |
+| Ersetzte Frage | Eine gesetzte Münze bleibt erhalten | Eine fehlerhafte Frage soll niemanden kosten |
 | Unsichere Antworten | Nie automatisch richtig oder falsch, gemeinsame Klärung | Ähnliche Namen können falsch sein |
 | Fragenbestand | Je Frage ein Wikipedia-Artikel und ein Textbeleg | Nachprüfbar statt aus dem Gedächtnis. Der Beleg zeigt, dass die Aussage dort steht, nicht dass Wikipedia irrtumsfrei ist |
 | Buchung | Ein unteilbarer Übergang von REVEAL nach ROUND_SUMMARY statt eines eigenen Zustands SCORE_COMMIT | Kein Zwischenzustand, in dem ein Neuladen Punkte verlieren könnte |
@@ -25,6 +29,6 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Sprachpause | Pause bricht den Satz ab, beim Fortsetzen folgt eine neue Ansage |
 | Mundbewegung | Ungefähr im Sprechrhythmus, keine echte Lippensynchronität |
 | Parallaxe im Bühnenlicht | Nicht umgesetzt |
-| Regelwerk | Wie vorgegeben, obwohl der Titelverteidiger rechnerisch im Vorteil ist, siehe [RULES.md](RULES.md) |
+| Regelwerk | Startpunkte, Risiko-Aktionen, acht Fragen und Schätzfragen-Stechen sind entfallen. Dafür gelten die Regeln aus [RULES.md](RULES.md) |
 
 Aussagen zum Verhalten von iOS, Android und Safari beruhen auf allgemeinem Kenntnisstand und wurden nicht auf Geräten geprüft.

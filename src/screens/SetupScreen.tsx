@@ -3,8 +3,8 @@ import { Avatar, AVATAR_IDS, AVATARS, PLAYER_COLORS } from '../components/Avatar
 import { Icon } from '../components/Icon';
 import { Button, Choice, Dialog, Page } from '../components/ui';
 import { other, PLAYER_IDS, type Player, type PlayerId } from '../game/engine';
-import { STANDARD_RULES as R } from '../game/rules';
-import { poolStatus } from '../game/selection';
+import { COIN_CHOICES, STANDARD_RULES as R } from '../game/rules';
+import { MIN_QUESTIONS, poolStatus } from '../game/selection';
 import { store, useApp } from '../store';
 import type { Route } from '../App';
 import { TestVoice } from './SettingsScreen';
@@ -19,7 +19,7 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
   const [p, setP] = useState<Players>(initial ?? FRESH);
   const [locked, setLocked] = useState(false);
   const [drawn, setDrawn] = useState('');
-  const status = poolStatus(pool, usage, R);
+  const status = poolStatus(pool, usage);
   const edit = (id: PlayerId, x: Partial<Player>) => setP((v) => ({ ...v, [id]: { ...v[id], ...x } }));
   const setChampion = (id: PlayerId) => setP((v) => ({ ...v, [id]: { ...v[id], role: 'champion' }, [other(id)]: { ...v[other(id)], role: 'challenger' } }));
   const shown = (id: PlayerId) => p[id].name.trim() || (id === 'p1' ? 'Spieler 1' : 'Spieler 2');
@@ -48,16 +48,19 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
         </div>
         {same && <p className="notice" role="alert">Gebt euch verschiedene Namen, damit Kegel euch auseinanderhalten kann.</p>}
         <section className="setup-block">
-          <Choice label="Wer verteidigt den Titel?" value={p.p1.role === 'champion' ? 'p1' : 'p2'} options={[['p1', shown('p1')], ['p2', shown('p2')]]} onChange={(v) => { setChampion(v); setDrawn(''); }} />
+          <Choice label="Wer ist Showmaster?" value={p.p1.role === 'champion' ? 'p1' : 'p2'} options={[['p1', shown('p1')], ['p2', shown('p2')]]} onChange={(v) => { setChampion(v); setDrawn(''); }} />
           <div className="inline"><Button onClick={() => { const w: PlayerId = crypto.getRandomValues(new Uint8Array(1))[0]! % 2 ? 'p1' : 'p2'; setChampion(w); setDrawn(`Das Los fällt auf ${shown(w)}.`); }}>Rollen auslosen</Button><span role="status">{drawn}</span></div>
+          <Choice label={`Münzen für ${shown(p.p1.role === 'challenger' ? 'p1' : 'p2')}`} value={settings.coins} options={COIN_CHOICES.map((n) => [n, n === 1 ? '1 Münze' : `${n} Münzen`] as const)} onChange={(v) => store.setSettings({ coins: v })} />
+          <p className="muted">Je weniger Münzen, desto schwerer für die Herausforderung.</p>
         </section>
         <section className="setup-block rules-short">
           <h2>So läuft das Duell</h2>
           <ul>
-            <li>{R.regularRounds} Fragen, jede richtige Antwort bringt {R.pointsCorrect} Punkte.</li>
-            <li>Titelverteidiger starten mit {R.championStart} Punkten Vorsprung.</li>
-            <li>Herausforderer dürfen {R.riskUses} Mal ins Risiko: richtig +{R.riskPointsCorrect}, falsch −{-R.riskPointsWrong}.</li>
-            <li>Bei Gleichstand entscheidet eine Schätzfrage.</li>
+            <li>Beide schreiben ihre Antwort verdeckt auf.</li>
+            <li>Zuerst wird der Herausforderer geprüft: richtig bringt 1 Punkt.</li>
+            <li>Dann entscheidet er, ob er dem Showmaster glaubt. Wenn ja, bekommt der Showmaster den Punkt ungesehen.</li>
+            <li>Wenn nein, setzt er eine Münze. Lag der Showmaster richtig, ist sie weg. Lag er falsch, gibt es keinen Punkt.</li>
+            <li>Wer zuerst {R.targetPoints} Punkte hat, gewinnt. Ohne Münzen gewinnt der Showmaster.</li>
           </ul>
           <p><b>Legt bereit:</b> für jede Person einen Stift und einen eigenen Zettel.</p>
         </section>
@@ -66,7 +69,7 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
           <Choice label="Kegels Stil" value={settings.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => store.setSettings({ persona: v })} />
           <TestVoice />
         </section>
-        {!status.enough ? <p className="notice" role="alert">Für ein Finale braucht ihr mindestens {R.regularRounds} geprüfte Fragen und eine geprüfte Schätzfrage. Vorhanden sind {status.regular} und {status.estimates}. <a href="#/fragen">Fragen freigeben oder ergänzen</a></p>
+        {!status.enough ? <p className="notice" role="alert">Für ein Finale braucht ihr mindestens {MIN_QUESTIONS} geprüfte Fragen, Schätzfragen zählen nicht mit. Vorhanden sind {status.playable}. <a href="#/fragen">Fragen freigeben oder ergänzen</a></p>
           : status.needsReuse && <p className="notice">Nicht genug neue Fragen übrig. Einige kommen wieder vor, die ältesten zuerst.</p>}
         <div className="sticky-actions"><Button kind="primary" type="submit" disabled={same || !status.enough}>Finale beginnen</Button></div>
       </form>

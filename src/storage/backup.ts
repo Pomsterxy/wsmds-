@@ -26,7 +26,7 @@ function isHistory(x: unknown): x is HistoryEntry {
   if (!record(x) || typeof x.id !== 'string' || !Number.isFinite(x.finishedAt) || !record(x.players) || !record(x.scores)) return false;
   const h = x as unknown as HistoryEntry;
   return (['p1', 'p2'] as const).every((id) => typeof h.players[id]?.name === 'string' && typeof h.players[id].avatar === 'string' && /^#[0-9a-f]{6}$/i.test(h.players[id].color) && ['champion', 'challenger'].includes(h.players[id].role) && Number.isFinite(h.scores[id]))
-    && (h.winner === null || h.winner === 'p1' || h.winner === 'p2') && ['points', 'tiebreak', 'draw', 'aborted'].includes(h.reason) && Number.isFinite(h.rounds);
+    && (h.winner === null || h.winner === 'p1' || h.winner === 'p2') && ['points', 'coins', 'tiebreak', 'draw', 'aborted'].includes(h.reason) && Number.isFinite(h.rounds);
 }
 
 /** Prüft die ganze Datei, bevor etwas geschrieben wird. Wirft bei unpassenden Dateien. */
@@ -39,6 +39,8 @@ export function readBackup(text: string): Backup {
   if (!Array.isArray(x.history) || !x.history.every(isHistory)) throw new Error('Die Sicherung enthält einen beschädigten Spielverlauf.');
   if (!record(x.overrides) || !Object.values(x.overrides).every((v) => ['draft', 'verified', 'disabled'].includes(v as string))) throw new Error('Die Sicherung enthält beschädigte Statusangaben.');
   if (!record(x.usage) || !Object.values(x.usage).every(Number.isFinite)) throw new Error('Die Sicherung enthält beschädigte Nutzungsdaten.');
+  // Laufende Partien nach dem früheren Regelwerk lassen sich nicht fortsetzen. Der Rest der Sicherung bleibt nutzbar.
+  if (record(x.session) && x.session.schema === 1) x.session = null;
   if (x.session !== null && !isValidSession(x.session, isQuestion)) throw new Error('Die gesicherte Partie ist beschädigt oder ihr Punktestand passt nicht zu den Runden.');
   // KI-Entwürfe bleiben auch dann Entwürfe, wenn die Datei verändert wurde und keine Prüfung vermerkt ist.
   const questions = x.questions.map((q) => (q.sourceType === 'ai-draft' && !q.verifiedAt && q.status === 'verified' ? { ...q, status: 'draft' as const } : q));

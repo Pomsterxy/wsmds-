@@ -14,17 +14,19 @@ export interface Settings {
   motion: 'adaptive' | 'subtle' | 'dynamic' | 'spectacular';
   reduceMotion: boolean;
   thinkingSeconds: number | null;
+  /** Münzen des Herausforderers im nächsten Finale. */
+  coins: 1 | 2 | 3;
   dictation: boolean;
   textScale: 1 | 1.15 | 1.3;
   highContrast: boolean;
 }
 export const DEFAULT_SETTINGS: Settings = {
   speechOn: true, voiceURI: null, rate: 1, speechVolume: 1, soundOn: true, master: 0.7, effects: 0.8, music: 0.5, readOptions: true, pace: 'semi',
-  persona: 'adaptive', humor: 'medium', motion: 'adaptive', reduceMotion: false, thinkingSeconds: null, dictation: false, textScale: 1, highContrast: false,
+  persona: 'adaptive', humor: 'medium', motion: 'adaptive', reduceMotion: false, thinkingSeconds: null, coins: 3, dictation: false, textScale: 1, highContrast: false,
 };
 const ONE_OF: Partial<Record<keyof Settings, readonly unknown[]>> = {
   pace: ['manual', 'semi', 'swift'], persona: ['adaptive', 'professional', 'humorous', 'dramatic'], humor: ['low', 'medium', 'high'],
-  motion: ['adaptive', 'subtle', 'dynamic', 'spectacular'], thinkingSeconds: [null, 30, 45, 60, 90], textScale: [1, 1.15, 1.3],
+  motion: ['adaptive', 'subtle', 'dynamic', 'spectacular'], thinkingSeconds: [null, 30, 45, 60, 90], textScale: [1, 1.15, 1.3], coins: [1, 2, 3],
 };
 const RANGE: Partial<Record<keyof Settings, [number, number]>> = { rate: [0.6, 1.5], speechVolume: [0, 1], master: [0, 1], effects: [0, 1], music: [0, 1] };
 

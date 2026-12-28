@@ -24,7 +24,7 @@ React und TypeScript, gebaut mit Vite. Es gibt keinen Server. Die Spiellogik ist
 4. Der Store sichert Session, Fragenverbrauch und gegebenenfalls Verlauf in **einer** IndexedDB-Transaktion.
 5. Oberfläche und `useDirector` reagieren auf den neuen Zustand. Sprache und Ton lösen nie Punkte aus.
 
-Punktestände werden immer aus den gebuchten Runden berechnet, nie einzeln hochgezählt.
+Punktestände und Münzen werden immer aus den gebuchten Runden berechnet, nie einzeln hochgezählt.
 
 ## Zustandsmaschine
 
@@ -32,15 +32,13 @@ Punktestände werden immer aus den gebuchten Runden berechnet, nie einzeln hochg
 stateDiagram-v2
   [*] --> INTRO
   INTRO --> ROUND_PREPARE
-  ROUND_PREPARE --> STRATEGY_WINDOW: Risiko übrig
-  ROUND_PREPARE --> QUESTION_PRESENT: kein Risiko übrig oder Schätzfrage
-  STRATEGY_WINDOW --> QUESTION_PRESENT
+  ROUND_PREPARE --> QUESTION_PRESENT
   QUESTION_PRESENT --> THINKING
   THINKING --> ANSWERS_LOCKED: beide bestätigt
-  ANSWERS_LOCKED --> CAPTURE: Antworten eintragen
-  ANSWERS_LOCKED --> EVALUATE: Schnellwertung oder beide leer
+  ANSWERS_LOCKED --> CAPTURE: Antwort eintragen
+  ANSWERS_LOCKED --> EVALUATE: Auflösen
   CAPTURE --> EVALUATE
-  EVALUATE --> CONFIRM: unklar
+  EVALUATE --> CONFIRM: unklar oder Zettelvergleich
   EVALUATE --> REVEAL: eindeutig
   CONFIRM --> CAPTURE: Eingabe ändern
   CONFIRM --> REVEAL: gemeinsam bestätigt
@@ -48,17 +46,19 @@ stateDiagram-v2
   QUESTION_REPLACEMENT --> CONFIRM: zurück
   QUESTION_REPLACEMENT --> ROUND_PREPARE
   REVEAL --> CONFIRM: Wertung ändern
-  REVEAL --> ROUND_SUMMARY: buchen
+  REVEAL --> DOUBT: Herausforderer geprüft
+  REVEAL --> ROUND_SUMMARY: Showmaster geprüft oder 5. Punkt
+  DOUBT --> ROUND_SUMMARY: glauben
+  DOUBT --> CAPTURE: anzweifeln, Antwort eintragen
+  DOUBT --> EVALUATE: anzweifeln, Zettelvergleich
   ROUND_SUMMARY --> ROUND_PREPARE: nächste Frage
-  ROUND_SUMMARY --> TIEBREAK: Gleichstand nach Frage 8
-  TIEBREAK --> ROUND_PREPARE: Schätzfrage
-  ROUND_SUMMARY --> TIEBREAK_EXHAUSTED: keine Schätzfrage übrig
-  TIEBREAK_EXHAUSTED --> ROUND_PREPARE: weitere aus dem Pool
-  TIEBREAK_EXHAUSTED --> FINISH: Unentschieden
-  ROUND_SUMMARY --> FINISH
+  ROUND_SUMMARY --> FINISH: 5 Punkte oder keine Münze
+  ROUND_SUMMARY --> QUESTIONS_EXHAUSTED: Plan verbraucht
+  QUESTIONS_EXHAUSTED --> ROUND_PREPARE: weitere aus dem Pool
+  QUESTIONS_EXHAUSTED --> FINISH: Unentschieden
 ```
 
-Maßgeblich ist `src/game/engine.ts`. Abbruch (`ABORTED`) ist aus jedem laufenden Zustand möglich, Pause ist ein eigenes Feld der Session.
+CAPTURE bis REVEAL laufen erst für den Herausforderer und nur nach einem Zweifel auch für den Showmaster. `round.turn` sagt, wer dran ist. Maßgeblich ist `src/game/engine.ts`. Abbruch (`ABORTED`) ist aus jedem laufenden Zustand möglich, Pause ist ein eigenes Feld der Session.
 
 ## Speicher
 
@@ -72,7 +72,7 @@ IndexedDB `finale-das-duell`, Schema 1:
 | `usage` | wann welche Frage zuletzt gespielt wurde |
 | `history` | beendete Partien |
 
-Einstellungen liegen im LocalStorage (`finale.settings.v1`). Eine Revisionsnummer verhindert, dass ein älterer Stand einen neueren überschreibt. Die Web Locks API lässt nur einen Tab spielen. Ohne nutzbaren Speicher läuft die App mit Warnung im Arbeitsspeicher weiter. Schemaänderungen werden in `openPersistence` schrittweise über `oldVersion` ergänzt.
+Einstellungen liegen im LocalStorage (`finale.settings.v1`). Partien tragen eine eigene Schemanummer (`schema: 2`). Ältere werden erkannt und mit Hinweis abgelehnt. Eine Revisionsnummer verhindert, dass ein älterer Stand einen neueren überschreibt. Die Web Locks API lässt nur einen Tab spielen. Ohne nutzbaren Speicher läuft die App mit Warnung im Arbeitsspeicher weiter. Schemaänderungen werden in `openPersistence` schrittweise über `oldVersion` ergänzt.
 
 ## Offline und Updates
 

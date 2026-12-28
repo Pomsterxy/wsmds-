@@ -14,8 +14,8 @@ test('T30 T43: offline neu laden und spielen', async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await begin(page);
-  await quickRound(page, true, false);
-  await expect(score(page, 'Mara')).toHaveText('4');
+  await quickRound(page, false, 'trust');
+  await expect(score(page, 'Mara')).toHaveText('1');
   await page.goto('./#/fragen');
   await expect(page.getByText(/spielbare Fragen/)).toBeVisible();
   expect(await page.evaluate(() => document.fonts.load('700 20px "Gabarito Variable"').then((f) => f.length))).toBeGreaterThan(0);
@@ -47,13 +47,13 @@ test('T31: Update wartet, bis die Partie verlassen ist', async ({ browser }) => 
 
 test('T33: zweiter Tab übernimmt nur ausdrücklich', async ({ page, context }) => {
   await begin(page);
-  await quickRound(page, true, false);
+  await quickRound(page, false, 'trust');
   const two = await context.newPage();
   await two.goto('./');
   await btn(two, 'Spiel fortsetzen').click();
   await expect(two.getByRole('heading', { name: 'Partie läuft in einem anderen Tab' })).toBeVisible();
   await btn(two, 'Hier weiterspielen').click();
-  await expect(score(two, 'Mara')).toHaveText('4');
+  await expect(score(two, 'Mara')).toHaveText('1');
   await expect(page.getByRole('heading', { name: 'In einem anderen Tab geöffnet' })).toBeVisible();
 });
 
@@ -61,8 +61,8 @@ test('T32: ohne Browserspeicher mit Warnung spielbar', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { get() { throw new Error('gesperrt'); } }); IDBFactory.prototype.open = () => { throw new Error('gesperrt'); }; });
   await begin(page);
   await expect(page.getByText('Speicherung nicht verfügbar')).toBeVisible();
-  await quickRound(page, true, false);
-  await expect(score(page, 'Mara')).toHaveText('4');
+  await quickRound(page, false, 'trust');
+  await expect(score(page, 'Mara')).toHaveText('1');
 });
 
 const fakeVoice = (mode: 'ok' | 'stumm') => `
@@ -75,7 +75,7 @@ const fakeVoice = (mode: 'ok' | 'stumm') => `
 test('T04 T17 T38: Sprache nie doppelt, Abbruch und Neuladen sicher, Stumm wirkt', async ({ page }) => {
   await page.addInitScript(fakeVoice('ok'));
   await begin(page);
-  await btn(page, 'Weiter').click(); await btn(page, 'Sicher spielen').click();
+  await btn(page, 'Weiter').click();
   const prompt = (await page.getByRole('heading', { level: 1 }).textContent())!;
   await expect.poll(() => page.evaluate(() => (window as never as { __said: string[] }).__said)).toContain(prompt);
   await page.reload();
@@ -88,14 +88,13 @@ test('T04 T17 T38: Sprache nie doppelt, Abbruch und Neuladen sicher, Stumm wirkt
   await btn(page, 'Weiterspielen').click();
   await btn(page, 'Ton ausschalten').click();
   const n = await page.evaluate(() => (window as never as { __said: string[] }).__said.length);
-  await note(page); await btn(page, 'Schnellwertung').click(); await btn(page, 'Sofort auflösen').click();
+  await note(page); await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click();
   const w = await page.evaluate(() => { const x = window as never as { __said: string[]; __max: number }; return [x.__said.length, x.__max]; });
   expect(w).toEqual([n, 1]);
 });
 test('T19: stumme Gerätestimme blockiert nichts', async ({ page }) => {
   await page.addInitScript(fakeVoice('stumm'));
   await begin(page, { pace: 'semi' });
-  await btn(page, 'Sicher spielen').click({ timeout: 12_000 });
   await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'THINKING', { timeout: 20_000 });
 });
 test('T21: verweigertes Mikrofon führt zur Texteingabe', async ({ page }) => {
@@ -103,13 +102,13 @@ test('T21: verweigertes Mikrofon führt zur Texteingabe', async ({ page }) => {
   await begin(page, { dictation: true });
   // Bis zu einer Frage mit Texteingabe spielen.
   for (let i = 0; i < 6; i++) {
-    await toThinking(page); await note(page); await btn(page, 'Antworten eintragen').click();
+    await toThinking(page); await note(page); await btn(page, 'Antwort eintragen').click();
     if (await page.locator('#answer').count()) break;
-    await page.locator('.pick label').first().click(); await btn(page, 'Eintragen').click(); await page.locator('.pick label').first().click(); await btn(page, 'Auswerten').click();
-    await btn(page, 'Sofort auflösen').click(); await btn(page, 'Wertung übernehmen').click(); await btn(page, 'Nächste Frage').click();
+    await page.locator('.pick label').first().click(); await btn(page, 'Auswerten').click();
+    await btn(page, 'Sofort auflösen').click(); await btn(page, 'Wertung übernehmen').click(); await btn(page, /^Glauben/).click(); await btn(page, 'Nächste Frage').click();
   }
   await btn(page, 'Antwort einsprechen').click();
   await expect(page.getByText('Das Mikrofon ist nicht freigegeben. Tippe die Antwort ein.')).toBeVisible();
   await page.locator('#answer').fill('Test');
-  await expect(btn(page, 'Eintragen')).toBeEnabled();
+  await expect(btn(page, 'Auswerten')).toBeEnabled();
 });

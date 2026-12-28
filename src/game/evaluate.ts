@@ -86,12 +86,6 @@ function unitMatches(rest: string, unit: string | undefined): boolean {
   return r === u || r === u.normalize('NFKC') || (UNIT_WORDS[u] ?? []).includes(r);
 }
 
-/** Deutet eine Schätzung. Unklare Eingaben liefern null und gelten als ungültig. */
-export function parseEstimate(question: Question, answer: string): number | null {
-  const p = parseGermanNumber(answer);
-  return p && unitMatches(p.rest, question.unit) ? p.value : null;
-}
-
 function evaluateNumber(question: Question, answer: string): Evaluation {
   const parsed = parseGermanNumber(answer);
   if (!parsed) return { verdict: 'unsure', reason: 'Darin ist keine eindeutige Zahl zu erkennen.' };
@@ -121,11 +115,7 @@ export function evaluateAnswer(question: Question, answer: string | null): Evalu
     if (question.options?.some((o) => o.id === raw)) return { verdict: 'wrong', reason: 'Es wurde eine andere Option gewählt.' };
     return { verdict: 'unsure', reason: 'Diese Option gehört nicht zur Frage.' };
   }
-  if (question.type === 'number') return evaluateNumber(question, raw);
-  if (question.type === 'estimate') {
-    const value = parseEstimate(question, raw);
-    return value === null ? { verdict: 'unsure', reason: 'Darin ist keine eindeutige Zahl zu erkennen.' } : { verdict: 'unsure', reason: 'Schätzungen werden über den Abstand entschieden.', value };
-  }
+  if (question.type === 'number' || question.type === 'estimate') return evaluateNumber(question, raw);
 
   const given = normalizeText(raw);
   const solution = normalizeText(String(question.correctAnswer));

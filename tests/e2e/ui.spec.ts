@@ -30,10 +30,13 @@ for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [844, 390], [1280, 72
     await check(page, 'Vorbereitung');
     await toThinking(page); await check(page, 'Bedenkzeit');
     await note(page); await check(page, 'Gesperrt');
-    await btn(page, 'Schnellwertung').click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung');
-    await page.getByRole('group', { name: 'Mara' }).getByLabel('Falsch').check(); await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check();
+    await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung');
+    await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check();
     await btn(page, 'Gemeinsam bestätigen').click(); await check(page, 'Auflösung');
-    await btn(page, 'Wertung übernehmen').click(); await check(page, 'Zwischenstand');
+    await btn(page, 'Wertung übernehmen').click(); await check(page, 'Entscheidung');
+    await btn(page, /^Anzweifeln/).click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung Showmaster');
+    await page.getByRole('group', { name: 'Mara' }).getByLabel('Falsch').check(); await btn(page, 'Gemeinsam bestätigen').click(); await btn(page, 'Wertung übernehmen').click(); await check(page, 'Zwischenstand');
+    await btn(page, 'Letzte Wertung korrigieren').click(); await check(page, 'Korrektur'); await btn(page, 'Abbrechen').click();
     await btn(page, 'Pause').click(); await check(page, 'Pause');
   });
 }
@@ -53,8 +56,8 @@ test('T36: eine Runde nur mit der Tastatur', async ({ page }) => {
     for (let i = 0; i < 70; i++) { await page.keyboard.press('Tab'); if (await btn(page, name).first().evaluate((e) => e === document.activeElement).catch(() => false)) { await page.keyboard.press(key); return; } }
     throw new Error(`${name} per Tastatur nicht erreichbar`);
   };
-  await press('Finale starten'); await press('Finale beginnen'); await press(/Überspringen|Erste/); await press('Weiter'); await press('Sicher spielen', 'Space'); await press(/Vorlesen|Bedenkzeit/);
-  await press(/^Spieler 1 Antwort/); await press(/^Spieler 2 Antwort/); await press('Schnellwertung'); await press('Sofort auflösen');
+  await press('Finale starten'); await press('Finale beginnen'); await press(/Überspringen|Erste/); await press('Weiter'); await press(/Vorlesen|Bedenkzeit/);
+  await press(/^Spieler 1 Antwort/); await press(/^Spieler 2 Antwort/); await press('Auflösen', 'Space'); await press('Sofort auflösen');
   await phase(page, 'CONFIRM');
   await press('Pause');
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -64,15 +67,16 @@ test('T36: axe findet keine schweren Verstöße', async ({ page }) => {
   await settings(page, { reduceMotion: true });
   for (const r of ['', 'vorbereitung', 'einstellungen', 'fragen', 'regeln']) { await page.goto(`./#/${r}`); await expect(page.locator('main')).toBeVisible(); await axe(r || 'start'); }
   await page.goto('./#/'); await begin(page);
-  await btn(page, 'Weiter').click(); await axe('Risiko'); await btn(page, 'Sicher spielen').click(); await btn(page, /Vorlesen|Bedenkzeit/).click(); await axe('Bedenkzeit');
-  await note(page); await btn(page, 'Schnellwertung').click(); await btn(page, 'Sofort auflösen').click(); await axe('Klärung');
-  await page.getByRole('group', { name: 'Mara' }).getByLabel('Falsch').check(); await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check(); await btn(page, 'Gemeinsam bestätigen').click(); await axe('Auflösung');
+  await btn(page, 'Weiter').click(); await btn(page, /Vorlesen|Bedenkzeit/).click(); await axe('Bedenkzeit');
+  await note(page); await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click(); await axe('Klärung');
+  await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check(); await btn(page, 'Gemeinsam bestätigen').click(); await axe('Auflösung');
+  await btn(page, 'Wertung übernehmen').click(); await axe('Entscheidung'); await btn(page, /^Glauben/).click(); await axe('Zwischenstand'); await btn(page, 'Letzte Wertung korrigieren').click(); await axe('Korrektur'); await btn(page, 'Abbrechen').click();
   await btn(page, 'Pause').click(); await axe('Pause');
 });
 test('T37: reduzierte Bewegung ohne Animationen bis zum Sieg', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await begin(page);
-  for (let i = 0; i < 8; i++) { await quickRound(page, true, false); expect(await page.evaluate(() => document.getAnimations().length)).toBe(0); await next(page); }
+  for (let i = 0; i < 5; i++) { await quickRound(page, false, 'trust'); expect(await page.evaluate(() => document.getAnimations().length)).toBe(0); await next(page); }
   await phase(page, 'FINISH');
   await expect(page.getByRole('heading', { name: 'Mara gewinnt' })).toBeVisible();
 });

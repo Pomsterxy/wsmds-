@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { other, type Player, type PlayerId, type Session } from './game/engine';
+import { type Player, type PlayerId, type Session } from './game/engine';
 import { GameScreen } from './screens/GameScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { HistoryScreen, RulesScreen } from './screens/InfoScreens';
@@ -39,7 +39,7 @@ export function App() {
 
   if (!ready) return <p className="loading" role="status">Lädt …</p>;
   const home = () => go('');
-  if (route === 'spiel' && session) return <GameScreen onLeave={home} onRematch={(s) => { setRematch(swapped(s)); go('vorbereitung'); }} />;
+  if (route === 'spiel' && session) return <GameScreen onLeave={home} onRematch={(s) => { setRematch(rematchOf(s)); go('vorbereitung'); }} />;
   switch (route) {
     case 'vorbereitung': return <SetupScreen key={rematch ? 'r' : 'n'} go={go} initial={rematch} />;
     case 'einstellungen': return <SettingsScreen onBack={home} />;
@@ -49,8 +49,9 @@ export function App() {
     default: return <HomeScreen go={go} />;
   }
 }
-/** Revanche: gleiche Personen, Rollen getauscht. In der Vorbereitung lässt sich das zurückdrehen. */
-function swapped(s: Session): Players {
-  const flip = (id: PlayerId): Player => ({ ...s.players[id], role: s.players[other(id)].role });
-  return { p1: flip('p1'), p2: flip('p2') };
+/** Revanche: Wer gewonnen hat, ist im nächsten Finale Showmaster. In der Vorbereitung lässt sich das ändern. */
+function rematchOf(s: Session): Players {
+  const w = s.outcome?.winner;
+  const role = (id: PlayerId): Player => ({ ...s.players[id], role: !w ? s.players[id].role : id === w ? 'champion' : 'challenger' });
+  return { p1: role('p1'), p2: role('p2') };
 }

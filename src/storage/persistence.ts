@@ -9,7 +9,8 @@ export interface HistoryEntry {
   players: Record<PlayerId, { name: string; avatar: string; color: string; role: Role }>;
   scores: Record<PlayerId, number>;
   winner: PlayerId | null;
-  reason: 'points' | 'tiebreak' | 'draw' | 'aborted';
+  /** 'tiebreak' stammt aus Partien nach dem früheren Regelwerk. */
+  reason: 'points' | 'coins' | 'tiebreak' | 'draw' | 'aborted';
   rounds: number;
 }
 interface Schema extends DBSchema {

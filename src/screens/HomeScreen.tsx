@@ -19,7 +19,7 @@ export function HomeScreen({ go }: { go: (r: Route) => void }) {
         <div className="home-actions">
           {stored ? <><Button kind="primary" icon="play" onClick={() => void resume()}>Spiel fortsetzen</Button><p className="muted">{describe(stored)}</p><Button onClick={() => setAsk('new')}>Neues Finale</Button></>
             : <Button kind="primary" onClick={() => go('vorbereitung')}>Finale starten</Button>}
-          {damaged && <p className="notice" role="alert">Die gespeicherte Partie ist beschädigt und kann nicht fortgesetzt werden. Ein neues Finale ersetzt sie.</p>}
+          {damaged && <p className="notice" role="alert">Die gespeicherte Partie lässt sich nicht fortsetzen. Sie ist beschädigt oder wurde nach den früheren Regeln begonnen. Ein neues Finale ersetzt sie.</p>}
           {save === 'unavailable' && <p className="notice" role="alert">Der Browser stellt keinen Speicher bereit. Ihr könnt spielen, aber nach dem Schließen des Tabs ist die Partie weg.</p>}
         </div>
         <nav aria-label="Weitere Bereiche"><a href="#/regeln">Spielregeln</a><a href="#/fragen">Fragen</a><a href="#/verlauf">Verlauf</a><a href="#/einstellungen">Einstellungen</a></nav>
@@ -36,4 +36,4 @@ export function HomeScreen({ go }: { go: (r: Route) => void }) {
     </div>
   );
 }
-const describe = (s: Session) => `${s.players.p1.name} ${s.scores.p1} : ${s.scores.p2} ${s.players.p2.name}, ${s.round ? (s.round.kind === 'tiebreak' ? 'Schätzfrage' : `Frage ${s.round.number} von ${s.rules.regularRounds}`) : 'vor der ersten Frage'}`;
+const describe = (s: Session) => `${s.players.p1.name} ${s.scores.p1} : ${s.scores.p2} ${s.players.p2.name}, ${s.round ? `Frage ${s.round.number}` : 'vor der ersten Frage'}`;

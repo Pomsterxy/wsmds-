@@ -3,26 +3,12 @@ export interface Ruleset {
   id: string;
   version: number;
   name: string;
-  regularRounds: number;
-  championStart: number;
-  challengerStart: number;
-  pointsCorrect: number;
-  riskUses: number;
-  riskPointsCorrect: number;
-  riskPointsWrong: number;
-  minimumScore: number;
+  /** Wer diese Punktzahl zuerst erreicht, gewinnt. */
+  targetPoints: number;
+  pointsPerRound: number;
+  /** Münzen des Herausforderers. Sind sie weg, gewinnt der Showmaster. */
+  coins: number;
 }
-
-export const STANDARD_RULES: Ruleset = {
-  id: 'final-duell-standard',
-  version: 1,
-  name: 'Final-Duell Standard',
-  regularRounds: 8,
-  championStart: 2,
-  challengerStart: 0,
-  pointsCorrect: 2,
-  riskUses: 2,
-  riskPointsCorrect: 3,
-  riskPointsWrong: -1,
-  minimumScore: 0,
-};
+export const COIN_CHOICES = [1, 2, 3] as const;
+export const STANDARD_RULES: Ruleset = { id: 'finale-muenzen', version: 2, name: 'Finale mit Münzen', targetPoints: 5, pointsPerRound: 1, coins: 3 };
+export const rulesWithCoins = (coins: number): Ruleset => ({ ...STANDARD_RULES, coins });

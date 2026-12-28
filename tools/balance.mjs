@@ -1,27 +1,21 @@
-// Exakte Berechnung der Siegchancen nach acht Fragen (keine Stichprobe).
-// Annahme: feste, unabhängige Trefferquoten; Risiko in den ersten bzw. letzten zwei Runden.
+// Exakte Siegchancen im Finale (keine Stichprobe). Annahme: feste, unabhängige Trefferquoten.
+// Der Herausforderer entscheidet nach der Auflösung bestmöglich, kennt aber nur die Trefferquote des Showmasters.
 import { STANDARD_RULES as R } from '../src/game/rules.ts';
-function odds(pT, pH, riskRounds) {
-  let dist = new Map([[`${R.championStart}|${R.challengerStart}`, 1]]);
-  for (let i = 0; i < R.regularRounds; i++) {
-    const next = new Map();
-    for (const [k, p] of dist) {
-      const [t, h] = k.split('|').map(Number);
-      for (const ct of [0, 1]) for (const ch of [0, 1]) {
-        const w = p * (ct ? pT : 1 - pT) * (ch ? pH : 1 - pH);
-        const risk = riskRounds.includes(i);
-        const key = `${t + (ct ? R.pointsCorrect : 0)}|${Math.max(R.minimumScore, h + (risk ? (ch ? R.riskPointsCorrect : R.riskPointsWrong) : ch ? R.pointsCorrect : 0))}`;
-        next.set(key, (next.get(key) ?? 0) + w);
-      }
-    }
-    dist = next;
-  }
-  const o = { T: 0, H: 0, Gleich: 0 };
-  for (const [k, p] of dist) { const [t, h] = k.split('|').map(Number); o[t > h ? 'T' : h > t ? 'H' : 'Gleich'] += p; }
-  return o;
+const T = R.targetPoints;
+function odds(pS, pH, coins, play) {
+  const memo = new Map();
+  const V = (s, h, c) => { // Wahrscheinlichkeit, dass der Herausforderer gewinnt
+    if (h >= T) return 1; if (s >= T || c === 0) return 0;
+    const k = `${s}|${h}|${c}`; if (memo.has(k)) return memo.get(k);
+    // x: Rückkehr zum selben Stand (falsch geantwortet, richtig gezweifelt). Danach zählt derselbe Wert erneut.
+    const right = h + 1 >= T ? 1 : (() => { const trust = V(s + 1, h + 1, c), doubt = pS * V(s + 1, h + 1, c - 1) + (1 - pS) * V(s, h + 1, c); return play === 'nie' ? trust : play === 'immer' ? doubt : Math.max(trust, doubt); })();
+    const trust = pH * right + (1 - pH) * V(s + 1, h, c);
+    const doubt = (pH * right + (1 - pH) * pS * V(s + 1, h, c - 1)) / (1 - (1 - pH) * (1 - pS));
+    const v = play === 'nie' ? trust : play === 'immer' ? doubt : Math.max(trust, doubt);
+    memo.set(k, v); return v;
+  };
+  return V(0, 0, coins);
 }
-const pc = (x) => (x * 100).toFixed(1).replace('.', ',') + ' %';
-console.log('| Trefferquote T | Trefferquote H | Risiko | Titelverteidiger | Herausforderer | Gleichstand |\n|---|---|---|---|---|---|');
-for (const [a, b] of [[0.4, 0.4], [0.5, 0.5], [0.6, 0.6], [0.7, 0.7], [0.5, 0.6], [0.6, 0.5]]) for (const [name, r] of [['keins', []], ['Runde 1 und 2', [0, 1]], ['Runde 7 und 8', [6, 7]]]) {
-  const o = odds(a, b, r); console.log(`| ${pc(a)} | ${pc(b)} | ${name} | ${pc(o.T)} | ${pc(o.H)} | ${pc(o.Gleich)} |`);
-}
+const pc = (x) => (x * 100).toFixed(0) + ' %';
+console.log('| Trefferquote Showmaster | Trefferquote Herausforderer | 1 Münze | 2 Münzen | 3 Münzen |\n|---|---|---|---|---|');
+for (const [a, b] of [[0.4, 0.4], [0.5, 0.5], [0.6, 0.6], [0.7, 0.7], [0.5, 0.6], [0.6, 0.5]]) console.log(`| ${pc(a)} | ${pc(b)} | ${[1, 2, 3].map((c) => pc(odds(a, b, c, 'best'))).join(' | ')} |`);

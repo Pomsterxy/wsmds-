@@ -1,19 +1,20 @@
-# Testbericht, Version 1.0.0
+# Testbericht, Version 2.0.0
 
-Ausgeführt am 27.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
+Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
 | Prüfung | Ergebnis |
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
-| Unit-Tests (`npm test`) | 76 von 76 bestanden |
-| Browsertests (`npm run e2e`) | 29 von 29 bestanden, gegen den Produktions-Build |
+| Unit-Tests (`npm test`) | 80 von 80 bestanden |
+| Browsertests (`npm run e2e`) | 31 von 31 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
-| Fragenbelege (`npm run questions:verify`) | 177 von 179 belegt. 2 Artikel ließen sich nicht laden, diese Fragen sind nicht enthalten |
+| Update von 1.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
+| Fragenbelege (`npm run questions:verify`), zuletzt für 1.0.0 ausgeführt, Fragen seither unverändert | 177 von 179 belegt. 2 Artikel ließen sich nicht laden, diese Fragen sind nicht enthalten |
 
 ## Abnahmetests
 
-U = Unit-Test, B = Browsertest, S = Sichtprüfung. „Teilweise“ heißt: Ein Teil der Erwartung ist nicht nachgewiesen.
+U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Version 2 die neuen Spielregeln statt der früheren. „Teilweise“ heißt: Ein Teil der Erwartung ist nicht nachgewiesen.
 
 | ID | Nachweis | Ergebnis |
 |---|---|---|
@@ -23,10 +24,12 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. „Teilweise“ heißt: Ein T
 | T04 | B mit nachgebildeter Sprachausgabe | teilweise, keine echte Stimme gehört |
 | T05, T06 | U, B | bestanden |
 | T07, T08 | U, B | bestanden |
-| T09 | U | bestanden |
-| T10 | U, B für Einsatz und Verbrauch | bestanden |
+| T09 | Untergrenze 0 Punkte: entfallen, Minuspunkte gibt es nicht mehr | nicht anwendbar |
+| T10 | U, B: Münze setzen, verlieren, behalten, zurückbekommen | bestanden |
 | T11 | U | bestanden |
-| T12, T13, T14 | U, B | bestanden |
+| T12 | U, B: Sieg mit 5 Punkten, sofort bei 4 : 4 | bestanden |
+| T13 | U, B: Sieg des Showmasters nach der letzten Münze | bestanden |
+| T14 | Gleiche Abweichung im Stechen: entfallen | nicht anwendbar |
 | T15, T16 | U, B | bestanden |
 | T17 | B mit nachgebildeter Sprachausgabe | teilweise, keine echte Stimme gehört |
 | T18 | U, B | bestanden |
@@ -49,7 +52,7 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. „Teilweise“ heißt: Ein T
 | T38 | B prüft Stummschaltung und keine doppelte Sprachausgabe | teilweise, Lautstärke nicht gehört |
 | T39 | B | bestanden |
 | T40, T41, T42 | U, B | bestanden |
-| T44 | B ganze Partie, U 200 Zufallspartien | bestanden |
+| T44 | B ganze Partie, U 300 Zufallspartien | bestanden |
 
 ## Sichtprüfung
 
@@ -59,6 +62,7 @@ Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu er
 - Auf kleinen und niedrigen Bildschirmen verdeckten Schaltflächen das Ergebnis. Sie stehen dort nun unter dem Inhalt.
 - Zweistellige Punktstände überlappten auf Smartphones die Rollenbezeichnung.
 - Die Siegerfigur erschien am Desktop doppelt.
+- Knöpfe zitterten, wenn der Mauszeiger genau auf ihrer Unterkante stand (gefunden für 2.0.0). Die Verschiebung beim Überfahren ist entfernt.
 - „Hat notiert“ und „Antwort notiert“ waren kaum unterscheidbar. Bestätigte Personen heißen jetzt „ist fertig“.
 
 Auf niedrigen Bildschirmen (Smartphone quer) muss man bei langen Fragen scrollen.

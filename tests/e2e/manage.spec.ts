@@ -52,7 +52,7 @@ test('Frage anlegen, bearbeiten, löschen; Grundfrage deaktivieren', async ({ pa
 });
 test('T29 T42: sichern, löschen, wiederherstellen', async ({ page }) => {
   await begin(page);
-  await quickRound(page, true, false);
+  await quickRound(page, false, 'trust');
   await btn(page, 'Pause').click(); await btn(page, /Zum Start/).click();
   await page.goto('./#/einstellungen');
   const dl = page.waitForEvent('download');
@@ -62,11 +62,11 @@ test('T29 T42: sichern, löschen, wiederherstellen', async ({ page }) => {
   await expect(btn(page, 'Ausgewählte löschen')).toBeDisabled();
   await page.getByLabel('Unterbrochene Partie').check(); await btn(page, 'Ausgewählte löschen').click();
   await expect(page.getByText('Gelöscht.')).toBeVisible();
-  await page.locator('input[type=file]').setInputFiles(file('x.json', text.replace(/"scores": \{\s*"p1": 4/, '"scores": {"p1": 40')));
+  await page.locator('input[type=file]').setInputFiles(file('x.json', text.replace(/"scores": \{\s*"p1": 1/, '"scores": {"p1": 40')));
   await expect(page.getByText(/Nicht wiederhergestellt/)).toBeVisible();
   await page.locator('input[type=file]').setInputFiles(file('x.json', text));
   await page.getByLabel(/Gespeicherte Partie ersetzen/).check(); await page.getByRole('button', { name: 'Einspielen', exact: true }).click();
   await expect(page.getByText(/Eingespielt/)).toBeVisible();
   await page.goto('./#/'); await btn(page, 'Spiel fortsetzen').click();
-  await expect(score(page, 'Mara')).toHaveText('4');
+  await expect(score(page, 'Mara')).toHaveText('1');
 });

@@ -1,8 +1,7 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { evaluateAnswer } from '../../src/game/evaluate';
-import { STANDARD_RULES } from '../../src/game/rules';
-import { buildPlan, nextEstimate, poolStatus } from '../../src/game/selection';
+import { buildPlan, isPlayable, nextQuestion, poolStatus } from '../../src/game/selection';
 import { checkRows, decode, exportCsv, exportJson, guessMapping, parseCsv, parseFile } from '../../src/questions/importExport';
 import { isQuestion, toQuestion } from '../../src/questions/validate';
 import { createBackup, readBackup, restoreBackup } from '../../src/storage/backup';
@@ -31,37 +30,38 @@ describe('Grundpool', () => {
 
 describe('Auswahl der Fragen', () => {
   it('gleicher Seed, gleicher Plan; keine Doppelten; breite Mischung', () => {
-    const a = buildPlan(POOL, 'x', {}, STANDARD_RULES);
-    expect(buildPlan(POOL, 'x', {}, STANDARD_RULES)).toEqual(a);
-    expect(new Set([...a.regular, ...a.reserve, ...a.estimates].map((q) => q.id)).size).toBe(17);
-    expect(new Set(a.regular.map((q) => q.category)).size).toBe(8);
-    expect(a.regular.every((q) => q.type !== 'estimate')).toBe(true);
+    const a = buildPlan(POOL, 'x', {});
+    expect(buildPlan(POOL, 'x', {})).toEqual(a);
+    expect(new Set(a.questions.map((q) => q.id)).size).toBe(30);
+    expect(new Set(a.questions.slice(0, 8).map((q) => q.category)).size).toBe(8);
+    expect(a.questions.every(isPlayable)).toBe(true);
   });
   it('T23: mehrere Partien ohne Wiederholung', () => {
     const usage: Record<string, number> = {};
     const seen = new Set<string>();
-    for (let g = 1; g <= 15; g++) {
-      const p = buildPlan(POOL, `g${g}`, usage, STANDARD_RULES);
+    for (let g = 1; g <= 11; g++) {
+      const p = buildPlan(POOL, `g${g}`, usage);
       expect(p.reused).toBe(0);
-      p.regular.forEach((q) => { expect(seen.has(q.id)).toBe(false); seen.add(q.id); usage[q.id] = g; });
+      p.questions.slice(0, 12).forEach((q) => { expect(seen.has(q.id)).toBe(false); seen.add(q.id); usage[q.id] = g; });
     }
   });
   it('T24: kleiner Pool meldet Wiederverwendung oder verweigert den Start', () => {
-    const small = [...POOL.filter((q) => q.type === 'text').slice(0, 8), POOL.find((q) => q.type === 'estimate')!];
+    const small = POOL.filter((q) => q.type === 'text').slice(0, 12);
     const usage = Object.fromEntries(small.map((q, i) => [q.id, i + 1]));
-    expect(poolStatus(small, usage, STANDARD_RULES)).toMatchObject({ enough: true, needsReuse: true });
-    expect(buildPlan(small, 'k', usage, STANDARD_RULES).reused).toBe(8);
-    expect(() => buildPlan(small.slice(1), 'k', {}, STANDARD_RULES)).toThrow();
-    expect(nextEstimate(small, new Set([small[8]!.id]), {})).toBeNull();
+    expect(poolStatus(small, usage)).toMatchObject({ enough: true, needsReuse: true });
+    expect(buildPlan(small, 'k', usage).reused).toBe(12);
+    const estimates = POOL.filter((q) => q.type === 'estimate');
+    expect(() => buildPlan([...small.slice(1), ...estimates], 'k', {})).toThrow();
+    expect(nextQuestion([...small, ...estimates], new Set(small.map((q) => q.id)), {})).toBeNull();
   });
   it('T28: Entwürfe und deaktivierte Fragen sind nie im Plan', () => {
     const pool = POOL.map((q, i) => (i % 2 ? { ...q, status: 'draft' as const } : q));
-    const p = buildPlan(pool, 'd', {}, STANDARD_RULES);
-    expect([...p.regular, ...p.reserve, ...p.estimates].every((q) => q.status === 'verified')).toBe(true);
+    const p = buildPlan(pool, 'd', {});
+    expect(p.questions.every((q) => q.status === 'verified')).toBe(true);
   });
   it('die richtige Option steht nicht immer an derselben Stelle', () => {
     const pos = [0, 0, 0, 0];
-    for (let i = 0; i < 80; i++) buildPlan(POOL, `p${i}`, {}, STANDARD_RULES).regular.filter((q) => q.options).forEach((q) => { pos[q.options!.findIndex((o) => o.id === 'a')]! += 1; });
+    for (let i = 0; i < 80; i++) buildPlan(POOL, `p${i}`, {}).questions.filter((q) => q.options).forEach((q) => { pos[q.options!.findIndex((o) => o.id === 'a')]! += 1; });
     const sum = pos.reduce((a, b) => a + b);
     pos.forEach((n) => expect(n / sum).toBeGreaterThan(0.15));
   });
@@ -111,7 +111,7 @@ describe('Speicher', () => {
   beforeEach(async () => { const db = await openPersistence(); await db.clear(['session', 'questions', 'overrides', 'usage', 'history']); });
   it('T16: Partie, Verbrauch und Verlauf in einer Transaktion', async () => {
     const db = await openPersistence();
-    let s = playRound(run(start(), { type: 'BEGIN' }), true, true, true);
+    let s = playRound(run(start(), { type: 'BEGIN' }), true, false);
     await db.saveSession(s);
     expect((await db.loadSession()).session).toEqual(s);
     expect(Object.keys(await db.usage())).toEqual([s.committed[0]!.question.id]);
@@ -140,6 +140,16 @@ describe('Speicher', () => {
     expect(() => readBackup(JSON.stringify(bad))).toThrow(/Punktestand/);
     expect(() => readBackup(JSON.stringify({ ...bad, version: 2 }))).toThrow(/Version/);
     expect(() => readBackup('[]')).toThrow();
+  });
+  it('Partien nach den früheren Regeln: Sicherung bleibt lesbar, gespeicherte Partie wird gemeldet', async () => {
+    const db = await openPersistence();
+    const s = run(start(), { type: 'BEGIN' });
+    const b = JSON.parse(JSON.stringify(await createBackup(db, DEFAULT_SETTINGS)));
+    b.session = { ...s, schema: 1 };
+    b.history = [{ id: 'alt', finishedAt: 1, players: s.players, scores: { p1: 8, p2: 8 }, winner: 'p1', reason: 'tiebreak', rounds: 9 }];
+    expect(readBackup(JSON.stringify(b))).toMatchObject({ session: null, history: [{ id: 'alt' }] });
+    await db.saveSession({ ...s, schema: 1 } as never);
+    expect(await db.loadSession()).toEqual({ session: null, damaged: true });
   });
   it('T42: löscht nur die gewählten Daten', async () => {
     const db = await openPersistence();

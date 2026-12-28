@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { Kegel } from '../components/Kegel';
+import { Host } from '../components/Host';
 import { Button, Dialog } from '../components/ui';
 import type { Session } from '../game/engine';
 import { applyUpdate, usePwa } from '../pwa/register';
@@ -15,7 +15,7 @@ export function HomeScreen({ go }: { go: (r: Route) => void }) {
   return (
     <div className="home" style={{ '--p1': stored?.players.p1.color ?? '#8db8f5', '--p2': stored?.players.p2.color ?? '#7fd1b0' } as CSSProperties}>
       <h1 className="wordmark"><span>Finale</span><small>Das Duell</small></h1>
-      <div className="home-host"><div className="beam" aria-hidden="true" /><Kegel mood="greet" speaking={false} /></div>
+      <div className="home-host"><div className="beam" aria-hidden="true" /><Host mood="greet" speaking={false} /></div>
       <main className="desk">
         <div className="home-actions">
           {stored ? <><Button kind="primary" icon="play" onClick={() => void resume()}>Spiel fortsetzen</Button><p>{describe(stored)}</p><Button onClick={() => setAsk('new')}>Neues Finale</Button></>

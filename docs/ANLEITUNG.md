@@ -4,9 +4,9 @@ Ihr braucht ein Gerät, zwei Stifte und zwei Zettel. Das Gerät steht so, dass b
 
 ## Eine Partie von Anfang bis Ende
 
-1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein. „Ändern“ öffnet die Auswahl von Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Unter „Bedenkzeit, Kegels Stil und Ton“ hört ihr mit „Ton testen“, ob euer Gerät eine deutsche Stimme hat.
-2. **Finale beginnen.** Kegel stellt euch vor. Das Intro ist jederzeit überspringbar.
-3. **Frage und Bedenkzeit.** Kegel liest vor. Schreibt eure Antwort verdeckt auf und tippt auf „Antwort notiert“. Wer nichts weiß, lässt den Zettel leer, bestätigt trotzdem und lässt sich nichts anmerken.
+1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein. „Ändern“ öffnet die Auswahl von Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Unter „Bedenkzeit, Margots Stil und Ton“ hört ihr mit „Ton testen“, ob euer Gerät eine deutsche Stimme hat.
+2. **Finale beginnen.** Margot stellt euch vor. Das Intro ist jederzeit überspringbar.
+3. **Frage und Bedenkzeit.** Margot liest vor. Schreibt eure Antwort verdeckt auf und tippt auf „Antwort notiert“. Wer nichts weiß, lässt den Zettel leer, bestätigt trotzdem und lässt sich nichts anmerken.
 4. **Herausforderer zuerst.** Zwei Wege:
    - *Auflösen:* Die Lösung erscheint, ihr vergleicht den Zettel damit und tippt auf „Richtig“ oder „Falsch“.
    - *Antwort eintragen:* Ihr tippt die Antwort ein. Die App schlägt eine Wertung vor, bei unklaren Antworten entscheidet ihr gemeinsam.
@@ -24,7 +24,7 @@ Ihr braucht ein Gerät, zwei Stifte und zwei Zettel. Das Gerät steht so, dass b
 - **Pause:** Knopf oben rechts. Die Uhr steht, bis ihr weiterspielt.
 - **Browser geschlossen oder neu geladen:** Die Startseite bietet an, die Partie fortzusetzen.
 - **Frage unklar oder fehlerhaft:** Bei der Klärung könnt ihr gemeinsam eine Ersatzfrage wählen. Es werden keine Punkte gebucht, eine gesetzte Münze bleibt erhalten.
-- **Kein Ton:** Alles, was Kegel sagt, steht auch als Text da.
+- **Kein Ton:** Alles, was Margot sagt, steht auch als Text da.
 
 ## Eigene Fragen
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Avatar, type AvatarMood } from '../components/Avatar';
 import { Confetti } from '../components/Confetti';
 import { Icon } from '../components/Icon';
-import { Kegel } from '../components/Kegel';
+import { Host } from '../components/Host';
 import { Button, Dialog, IconButton } from '../components/ui';
 import { canReplace, determineOutcome, lastDelta, liveScores, other, PLAYER_IDS, playerWithRole, winsAtOnce, type Action, type PlayerId, type RoundResult, type Session } from '../game/engine';
 import { dictate, dictationSupported } from '../moderator/dictation';
@@ -10,7 +10,7 @@ import { DIFFICULTY_LABEL, type Question } from '../questions/types';
 import { stepToken, store, useApp, useSpeech } from '../store';
 import { formatAnswer } from '../utils/format';
 import { SettingsPanel } from './SettingsScreen';
-import { coinText, deltaText, moodFor, phaseTitle, useDirector } from './useDirector';
+import { coinText, deltaText, lookFor, moodFor, phaseTitle, useDirector } from './useDirector';
 
 type Send = (a: Action) => void;
 type Pair<T> = Record<PlayerId, T>;
@@ -53,8 +53,8 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
       {PLAYER_IDS.map((id) => <PlayerPanel key={id} s={s} id={id} lit={turn === id} />)}
 
       <section className="host" aria-label="Moderation">
-        <Kegel mood={moodFor(s)} speaking={speech.speaking} />
-        <p className="bubble" role="status">{bubble ?? (speech.line ? 'Ich lese vor …' : '')}</p>
+        <Host mood={moodFor(s)} look={lookFor(turn)} speaking={speech.speaking} />
+        <p className="bubble" role="status">{bubble ?? ''}</p>
         <IconButton label={settings.soundOn || settings.speechOn ? 'Ton ausschalten' : 'Ton einschalten'} icon={settings.soundOn || settings.speechOn ? 'sound' : 'mute'} onClick={() => { const on = !(settings.soundOn || settings.speechOn); store.setSettings({ soundOn: on, speechOn: on }); if (!on) window.speechSynthesis?.cancel(); }} />
         {save === 'unavailable' && <span className="save-warn" role="status">Speicherung nicht verfügbar</span>}
       </section>
@@ -160,7 +160,7 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
         <Panel title="Beide Antworten stehen" sub={`${nm(chal)} wird zuerst geprüft. ${nm(champ)}, dein Zettel bleibt verdeckt.`}
           actions={<><Button kind="quiet" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'capture' })}>Antwort eintragen</Button><Button kind="primary" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'quick' })}>Auflösen</Button></>}>
           <div className="two-slips" aria-hidden="true">{PLAYER_IDS.map((id) => <Sealed key={id} s={s} id={id} />)}</div>
-          <p className="muted">Beim Auflösen vergleicht ihr den Zettel selbst. Tragt ihr die Antwort ein, prüft Kegel.</p>
+          <p className="muted">Beim Auflösen vergleicht ihr den Zettel selbst. Tragt ihr die Antwort ein, prüft Margot.</p>
         </Panel>
       );
     case 'CAPTURE': return <Capture key={r!.turn} s={s} send={send} />;

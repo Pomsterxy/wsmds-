@@ -28,7 +28,7 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
         <h2>Bluffen erlaubt</h2>
         <p>Als Showmaster darfst du dir nichts anmerken lassen, auch mit leerem Zettel. Antworten nachträglich ändern ist nicht erlaubt.</p>
         <h2>Streitfälle</h2>
-        <p>Nach der Auflösung könnt ihr jede Wertung sofort ändern. Später lässt sich die letzte Wertung korrigieren, wenn beide zustimmen. Werdet ihr euch nicht einig, stellt Kegel eine Ersatzfrage, ebenfalls nur mit Zustimmung von beiden.</p>
+        <p>Nach der Auflösung könnt ihr jede Wertung sofort ändern. Später lässt sich die letzte Wertung korrigieren, wenn beide zustimmen. Werdet ihr euch nicht einig, stellt Margot eine Ersatzfrage, ebenfalls nur mit Zustimmung von beiden.</p>
       </article>
     </Page>
   );

@@ -42,7 +42,7 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
             </section>
           ))}
         </div>
-        {same && <p className="notice" role="alert">Gebt euch verschiedene Namen, damit Kegel euch auseinanderhalten kann.</p>}
+        {same && <p className="notice" role="alert">Gebt euch verschiedene Namen, damit Margot euch auseinanderhalten kann.</p>}
         <div className="setup-rows">
           <div className="setup-row">
             <Choice label="Wer ist Showmaster?" value={p.p1.role === 'champion' ? 'p1' : 'p2'} options={[['p1', shown('p1')], ['p2', shown('p2')]]} onChange={(v) => { setChampion(v); setDrawn(''); }} />
@@ -55,10 +55,10 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
           </fieldset>
         </div>
         <details className="more"><summary>So läuft eine Runde</summary><RoundSteps /></details>
-        <details className="more"><summary>Bedenkzeit, Kegels Stil und Ton</summary>
+        <details className="more"><summary>Bedenkzeit, Margots Stil und Ton</summary>
           <div className="setup-block">
             <Choice label="Bedenkzeit" value={settings.thinkingSeconds} options={[[null, 'Ohne Limit'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']]} onChange={(v) => store.setSettings({ thinkingSeconds: v })} />
-            <Choice label="Kegels Stil" value={settings.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => store.setSettings({ persona: v })} />
+            <Choice label="Margots Stil" value={settings.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => store.setSettings({ persona: v })} />
             <TestVoice />
           </div>
         </details>

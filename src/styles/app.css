@@ -59,28 +59,27 @@ textarea { resize: vertical; }
 .dialog > header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s4) var(--s4) var(--s3) var(--s5); background: var(--paper); }
 .dialog-body { display: grid; gap: var(--s4); padding: 0 var(--s5) var(--s5); } .dialog-body > * { min-width: 0; }
 
-/* Kegel und Lichtkegel */
-.kegel { display: block; height: var(--k, 150px); width: auto; overflow: visible; }
-.k-head { transform-origin: 100px 160px; transition: transform var(--t-slow) var(--ease); }
-.k-flap { transition: transform var(--t) var(--ease); } .k-flap-t { transform-origin: 100px 40px; } .k-flap-l { transform-origin: 50px 86px; } .k-flap-r { transform-origin: 150px 86px; }
-.k-arm { transition: transform var(--t) var(--ease); } .k-arm-l { transform-origin: 60px 206px; } .k-arm-r { transform-origin: 140px 206px; }
-.k-eyes { transform-origin: 100px 79px; animation: blink 5.2s infinite; } .k-body { transform-origin: 100px 250px; animation: breathe 4.4s ease-in-out infinite; }
-.k-talk { opacity: 0; transform-origin: 100px 102px; } [data-speaking=true] .k-talk { opacity: 1; animation: talk .34s ease-in-out infinite alternate; } [data-speaking=true] .k-mouth { opacity: 0; }
-.kegel[data-mood=greet] .k-arm-r, .kegel[data-mood=farewell] .k-arm-r { transform: rotate(-118deg); } .kegel[data-mood=greet] .k-head { transform: rotate(4deg); }
-.kegel[data-mood=think] .k-head { transform: rotate(-7deg); } .kegel[data-mood=think] .k-flap-l { transform: rotate(8deg); }
-.kegel[data-mood=tension] .k-head { transform: translateY(6px); } .kegel[data-mood=tension] .k-flap-t { transform: translateY(5px) scaleY(.8); } .kegel[data-mood=tension] .k-flap-l { transform: scaleX(.7); } .kegel[data-mood=tension] .k-flap-r { transform: scaleX(.7); }
-.kegel:is([data-mood=surprise], [data-mood=cheer]) .k-flap-t { transform: translateY(-7px) scaleY(1.15); } .kegel:is([data-mood=surprise], [data-mood=cheer]) .k-flap-l { transform: scaleX(1.25); } .kegel:is([data-mood=surprise], [data-mood=cheer]) .k-flap-r { transform: scaleX(1.25); }
-.kegel[data-mood=cheer] .k-arm-l { transform: rotate(125deg); } .kegel[data-mood=cheer] .k-arm-r { transform: rotate(-125deg); }
-.kegel[data-mood=approve] .k-head { transform: rotate(5deg) translateY(2px); } .kegel[data-mood=comfort] .k-head { transform: rotate(-9deg); }
-.beam { position: absolute; pointer-events: none; clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #ffd166, #ffe39f 55%, rgb(255 233 176 / .55)); }
+/* Margot, die Moderatorin */
+.host-figure { display: block; height: var(--k, 150px); width: auto; overflow: hidden; }
+.h-head { transform-origin: 120px 160px; transition: transform var(--t-slow) var(--ease); } .h-face, .h-pupils { transition: transform var(--t) var(--ease); }
+.h-body { transform-origin: 120px 260px; animation: breathe 4.6s ease-in-out infinite; } .h-eyes { transform-origin: 120px 92px; animation: blink 5.4s infinite; }
+.h-arm { transform-origin: 168px 200px; animation: gesture var(--t-slow) var(--ease); }
+.h-talk { opacity: 0; transform-origin: 120px 122px; } [data-speaking=true] .h-talk { opacity: 1; animation: talk .3s ease-in-out infinite alternate; } [data-speaking=true] .h-mouth { opacity: 0; }
+[data-look=left] .h-head { transform: rotate(-3deg); } [data-look=right] .h-head { transform: rotate(3deg); }
+[data-look=left] .h-face, [data-look=left] .h-pupils { transform: translateX(-5px); } [data-look=right] .h-face, [data-look=right] .h-pupils { transform: translateX(5px); }
+[data-mood=think] .h-pupils { transform: translate(4px, -4px); } [data-mood=read] .h-pupils { transform: translate(-2px, 5px); } [data-mood=read] .h-head { transform: translateY(4px) rotate(2deg); }
+[data-mood=think][data-look=front] .h-head { transform: rotate(4deg); } [data-mood=cheer] .h-head { transform: translateY(-4px) rotate(-3deg); }
+@keyframes gesture { from { transform: rotate(26deg); } }
 @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
-@keyframes breathe { 50% { transform: scaleY(1.018); } }
-@keyframes talk { from { transform: scale(.75, .3); } to { transform: scale(1, 1); } }
+@keyframes breathe { 50% { transform: scaleY(1.012); } }
+@keyframes talk { from { transform: scaleY(.3); } to { transform: scaleY(1.05); } }
+.beam { position: absolute; pointer-events: none; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #ffd166, #fff1c4); }
+
+/* Spielfiguren */
 .avatar { display: block; } .avatar-body { transform-origin: 60px 110px; transition: transform var(--t) var(--ease); }
 .avatar[data-mood=sad] .avatar-body { transform: scaleY(.95); } .avatar[data-mood=focus] .avatar-body { transform: rotate(-3deg); }
 .avatar[data-mood=happy] .avatar-body { animation: hop .5s var(--ease) 1; } .avatar[data-mood=cheer] .avatar-body { animation: hop .62s ease-in-out 5; }
 @keyframes hop { 40% { transform: translateY(-9px) scaleY(1.04); } }
-
 
 /* Zettel und Münze: die beiden Gegenstände, um die es im Finale geht. Gelb steht nur für Münzen und Licht. */
 .slip { position: relative; justify-self: center; width: fit-content; min-width: min(100%, 290px); max-width: 100%; padding: var(--s5) var(--s6) var(--s5) var(--s5); background: linear-gradient(225deg, transparent 21px, #fff 22px); color: var(--ink); rotate: -1.4deg; filter: drop-shadow(0 7px 0 rgb(29 37 71 / .16)); animation: drop var(--t-slow) var(--ease); }
@@ -95,12 +94,12 @@ textarea { resize: vertical; }
 @keyframes drop { from { opacity: 0; transform: translateY(-26px) rotate(-5deg); } }
 @keyframes jitter { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg) translateY(-3px); } }
 
-/* Start: Die Farben der beiden Kontrahenten stoßen in Kegels Licht aufeinander. Er steht hinter seinem Pult. */
+/* Start: Die Farben der beiden Kontrahenten stoßen im Scheinwerferlicht aufeinander. Margot steht an ihrem Pult. */
 .home { position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: linear-gradient(97deg, var(--p1) 50%, var(--p2) 50.15%); }
 .wordmark { display: grid; justify-items: center; padding: max(var(--s5), env(safe-area-inset-top)) var(--s4) 0; font-size: clamp(6rem, min(33vw, 36dvh), 20rem); font-weight: 900; line-height: .8; letter-spacing: -.045em; } .wordmark small { font-size: max(.19em, 1.5rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; margin-top: 1em; }
 .home-host { position: relative; z-index: -1; align-self: end; justify-self: center; --k: clamp(120px, min(100dvh - 470px, 92vw), 540px); }
-.home-host .kegel { margin: var(--s4) 0 calc(var(--k) * -.09); }
-.home-host .beam { z-index: -1; left: 50%; bottom: 62%; width: max(150vw, 1100px); height: 100dvh; translate: -50% 0; rotate: 180deg; }
+.home-host .host-figure { margin-top: var(--s4); }
+.home-host .beam { z-index: -1; left: 50%; bottom: 0; width: 112vw; height: 104dvh; translate: -50% 0; }
 .desk { z-index: 1; display: grid; justify-items: center; gap: var(--s2); padding: var(--s4) max(var(--s4), env(safe-area-inset-right)) max(var(--s2), env(safe-area-inset-bottom)) max(var(--s4), env(safe-area-inset-left)); background: var(--ink); color: #fff; }
 .home-actions { display: grid; gap: var(--s2); width: min(100%, 460px); text-align: center; } .home-actions .btn { min-height: 62px; font-size: var(--fs-l); color: var(--ink); background: #fff; border-color: #fff; } .home-actions .btn:hover { background: var(--lavender); } .home-actions .btn-secondary { min-height: 50px; font-size: 1.05rem; color: #fff; background: none; } .home-actions .btn-secondary:hover { background: #323c6c; } .home-actions .notice { color: var(--ink); text-align: left; }
 .home nav { display: flex; flex-wrap: wrap; justify-content: center; } .home nav a { display: grid; align-items: center; min-height: 48px; padding: 0 var(--s3); font-weight: 600; text-decoration: none; } .home nav a:hover { text-decoration: underline; }

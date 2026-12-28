@@ -23,6 +23,12 @@ export const textProvider: SpeechProvider = {
 export function germanVoices(): SpeechSynthesisVoice[] {
   try { return window.speechSynthesis?.getVoices().filter((v) => /^de\b/i.test(v.lang.replace('_', '-'))) ?? []; } catch { return []; }
 }
+/** Margot klingt am besten mit einer Frauenstimme. Die Schnittstelle nennt kein Geschlecht, deshalb zählen bekannte Stimmnamen. */
+const FITTING = /anna|petra|helena|katja|hedda|marlene|vicki|amala|seraphina|google deutsch|female/i;
+export function defaultVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  const local = voices.filter((v) => v.localService);
+  return local.find((v) => FITTING.test(v.name)) ?? local[0] ?? voices.find((v) => FITTING.test(v.name)) ?? voices[0];
+}
 export const deviceProvider: SpeechProvider = {
   id: 'device',
   available: () => typeof SpeechSynthesisUtterance !== 'undefined' && germanVoices().length > 0,
@@ -32,7 +38,7 @@ export const deviceProvider: SpeechProvider = {
       const synth = window.speechSynthesis;
       const u = new SpeechSynthesisUtterance(text);
       const voices = germanVoices();
-      const voice = voices.find((v) => v.voiceURI === o.voiceURI) ?? voices.find((v) => v.localService) ?? voices[0];
+      const voice = voices.find((v) => v.voiceURI === o.voiceURI) ?? defaultVoice(voices);
       if (voice) u.voice = voice;
       u.lang = voice?.lang ?? 'de-DE';
       u.rate = o.rate;

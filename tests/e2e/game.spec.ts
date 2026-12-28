@@ -221,3 +221,21 @@ test('Halbautomatik: nach dem Zettelvergleich geht es ohne weiteren Tipp zur Ent
   await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'DOUBT', { timeout: 25_000 });
   await expect(score(page, 'Jonte')).toHaveText('1');
 });
+
+test('Margot wendet sich der Person zu, die dran ist, und die Punktestrecke stimmt', async ({ page }) => {
+  await begin(page);
+  const margot = page.getByRole('img', { name: 'Margot, die Moderatorin' });
+  await expect(margot).toHaveAttribute('data-look', 'front');
+  await toThinking(page); await note(page);
+  await btn(page, 'Auflösen').click();
+  await expect(margot).toHaveAttribute('data-look', 'right');
+  await judge(page, 'Jonte', true);
+  await btn(page, /^Anzweifeln/).click();
+  await expect(margot).toHaveAttribute('data-look', 'left');
+  await judge(page, 'Mara', true);
+  await expect(page.locator('.race')).toBeVisible();
+  await expect.poll(() => page.locator('.race > div').first().evaluate((d) => {
+    const mitte = (e: Element) => { const r = e.getBoundingClientRect(); return r.x + r.width / 2; };
+    return Math.abs(mitte(d.querySelector('.avatar')!) - d.querySelector('i')!.getBoundingClientRect().right);
+  })).toBeLessThan(6);
+});

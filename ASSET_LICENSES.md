@@ -4,7 +4,7 @@
 
 | Bestandteil | Herkunft | Lizenz |
 |---|---|---|
-| Kegel, 12 Spielfiguren, Symbole, App-Icon, Konfetti | für dieses Projekt gezeichnet (SVG und Code) | Teil des Projekts |
+| Margot, 12 Spielfiguren, Symbole, App-Icon, Konfetti | für dieses Projekt gezeichnet (SVG und Code) | Teil des Projekts |
 | Musik und Effekte | für dieses Projekt, live erzeugt | Teil des Projekts |
 | Moderationstexte und Fragetexte | für dieses Projekt formuliert | Teil des Projekts |
 | React, React DOM 19.3.1, Scheduler | npm | MIT |

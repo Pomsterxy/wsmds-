@@ -10,6 +10,14 @@
 - Gelb steht nur noch für Münzen und Licht.
 - Startseite, Vorbereitung, Regeln, Verlauf, Fragen und Einstellungen neu gestaltet
 
+**Neue Moderation**
+
+- Margot ersetzt Kegel. Sie blickt und zeigt zu der Person, die gerade dran ist.
+- Sie geht auf den Spielverlauf ein: Serien, aufgeflogene Bluffs, letzte Münze, Führungswechsel, Aufholjagden.
+- Füllsätze sind gestrichen, sie fasst sich deutlich kürzer.
+- Ohne eigene Auswahl bevorzugt die App bekannte deutsche Frauenstimmen.
+- Neues App-Symbol: gefalteter Zettel und Münze
+
 **Weniger Tipper**
 
 - „Richtig“ oder „Falsch“ genügt, die Bestätigung danach entfällt. Ändern bleibt möglich.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Kegel } from '../components/Kegel';
+import { Host } from '../components/Host';
 import { Button, Choice, Dialog, Page, Slider, Switch } from '../components/ui';
 import { dictationSupported } from '../moderator/dictation';
 import { germanVoices } from '../moderator/speech';
@@ -27,14 +27,14 @@ export function TestVoice() {
   useEffect(() => () => store.speech.cancel(), []);
   return (
     <div className="voice-test">
-      <Kegel mood="greet" speaking={on} />
+      <Host mood="idle" speaking={on} />
       <div>
         <Button icon={on ? 'close' : 'sound'} onClick={() => {
           if (on) { store.speech.cancel(); return; }
           store.audio.unlock(); store.audio.play('question'); store.speech.retry();
           void store.speech.run([{ text: store.dialogue.line('test', {}, { persona: settings.persona, humor: settings.humor, tense: false }) }], { enabled: settings.speechOn, rate: settings.rate, volume: settings.speechVolume, voiceURI: settings.voiceURI });
         }}>{on ? 'Test beenden' : 'Ton testen'}</Button>
-        <p role="status">{on ? speech.line?.text : speech.failed ? 'Die Gerätestimme antwortet nicht. Kegel spricht im Textmodus.' : !settings.speechOn ? 'Die Stimme ist ausgeschaltet. Kegel spricht im Textmodus.' : voices.length ? '' : 'Auf diesem Gerät ist keine deutsche Stimme verfügbar. Kegel spricht im Textmodus.'}</p>
+        <p role="status">{on ? speech.line?.text : speech.failed ? 'Die Gerätestimme antwortet nicht. Margot spricht im Textmodus.' : !settings.speechOn ? 'Die Stimme ist ausgeschaltet. Margot spricht im Textmodus.' : voices.length ? '' : 'Auf diesem Gerät ist keine deutsche Stimme verfügbar. Margot spricht im Textmodus.'}</p>
       </div>
     </div>
   );
@@ -50,7 +50,7 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
   return (
     <div className="settings">
       <section><h2>Stimme</h2>
-        <Switch label="Kegel spricht" hint="Alles Gesagte erscheint immer auch als Text." checked={s.speechOn} onChange={(v) => set({ speechOn: v })} />
+        <Switch label="Margot spricht" hint="Alles Gesagte erscheint immer auch als Text." checked={s.speechOn} onChange={(v) => set({ speechOn: v })} />
         {voices.length > 0 && <label className="row field-row"><span>Stimme</span><select value={s.voiceURI ?? ''} onChange={(e) => set({ voiceURI: e.target.value || null })}><option value="">Automatisch</option>{voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}{v.localService ? '' : ' (braucht Internet)'}</option>)}</select></label>}
         <Slider label="Tempo" value={s.rate} min={0.6} max={1.5} onChange={(v) => set({ rate: v })} format={(v) => `${v.toFixed(2).replace('.', ',')}×`} />
         <Slider label="Lautstärke der Stimme" value={s.speechVolume} min={0} max={1} onChange={(v) => set({ speechVolume: v })} format={percent} />
@@ -64,7 +64,7 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
         <Slider label="Musik" value={s.music} min={0} max={1} onChange={(v) => set({ music: v })} format={percent} />
       </section>
       <section><h2>Moderation</h2>
-        <Choice label="Kegels Stil" value={s.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => set({ persona: v })} hint="„Passend“ bleibt bei Routinefragen ruhig und wird spannender, wenn es eng wird." />
+        <Choice label="Margots Stil" value={s.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => set({ persona: v })} hint="„Passend“ bleibt bei Routinefragen ruhig und wird spannender, wenn es eng wird." />
         <Choice label="Menge an Humor" value={s.humor} options={[['low', 'Wenig'], ['medium', 'Mittel'], ['high', 'Viel']]} onChange={(v) => set({ humor: v })} />
         <Choice label="Ablauf" value={s.pace} options={[['manual', 'Alles antippen'], ['semi', 'Halbautomatisch'], ['swift', 'Zügig']]} onChange={(v) => set({ pace: v })} hint="Halbautomatisch: Ansagen laufen von selbst weiter. Ihr wertet, entscheidet und startet die nächste Frage." />
       </section>
@@ -75,7 +75,7 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
         <Switch label="Hoher Kontrast" checked={s.highContrast} onChange={(v) => set({ highContrast: v })} />
       </section>
       <section><h2>Antworten</h2>
-        <Choice label="Bedenkzeit" value={s.thinkingSeconds} disabled={inGame} options={[[null, 'Ohne Limit'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']]} onChange={(v) => set({ thinkingSeconds: v })} hint={inGame ? 'Die Bedenkzeit steht für die laufende Partie fest.' : 'Nach Ablauf fragt Kegel nach, bevor die Abgabe endet.'} />
+        <Choice label="Bedenkzeit" value={s.thinkingSeconds} disabled={inGame} options={[[null, 'Ohne Limit'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']]} onChange={(v) => set({ thinkingSeconds: v })} hint={inGame ? 'Die Bedenkzeit steht für die laufende Partie fest.' : 'Nach Ablauf fragt Margot nach, bevor die Abgabe endet.'} />
         {dictationSupported() ? <Switch label="Antworten einsprechen" hint="Online-Funktion: Der Browser schickt die Aufnahme meist an seinen Anbieter. Das Mikrofon läuft nur, wenn du es beim Eintragen antippst." checked={s.dictation} onChange={(v) => set({ dictation: v })} />
           : <p className="muted">Dieser Browser unterstützt keine Spracheingabe. Antworten werden getippt.</p>}
       </section>

@@ -5,8 +5,8 @@ Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chr
 | Prüfung | Ergebnis |
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
-| Unit-Tests (`npm test`) | 80 von 80 bestanden |
-| Browsertests (`npm run e2e`) | 33 von 33 bestanden, gegen den Produktions-Build |
+| Unit-Tests (`npm test`) | 87 von 87 bestanden |
+| Browsertests (`npm run e2e`) | 34 von 34 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
 | Update von 1.0.0 auf 2.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
@@ -58,6 +58,7 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 
 Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
 
+- Beim Austausch der Moderationsfigur gingen Regeln für die Spielfiguren verloren, die Punktestrecke zeigte falsche Positionen. Behoben, ein Browsertest prüft die Position.
 - Neue Oberfläche in 2.1.0: Figuren verschwanden auf ihrer eigenen Farbe, Punktzahl und Rolle überlappten am Smartphone, ein Zettel wurde abgeschnitten, im Querformat war der Pause-Knopf verdeckt. Alles behoben. Der Test für verdeckte Knöpfe prüft jetzt auch Kopfzeile und Moderation.
 - Bei vier Antwortoptionen stand eine allein in der letzten Zeile. Jetzt gibt es 1, 2 oder 4 Spalten.
 - Auf kleinen und niedrigen Bildschirmen verdeckten Schaltflächen das Ergebnis. Sie stehen dort nun unter dem Inhalt.

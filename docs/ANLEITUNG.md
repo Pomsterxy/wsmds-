@@ -4,11 +4,11 @@ Ihr braucht ein Gerät, zwei Stifte und zwei Zettel. Das Gerät steht so, dass b
 
 ## Eine Partie von Anfang bis Ende
 
-1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein und wählen Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Mit „Ton testen“ hört ihr, ob euer Gerät eine deutsche Stimme hat.
+1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein. „Ändern“ öffnet die Auswahl von Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Unter „Bedenkzeit, Kegels Stil und Ton“ hört ihr mit „Ton testen“, ob euer Gerät eine deutsche Stimme hat.
 2. **Finale beginnen.** Kegel stellt euch vor. Das Intro ist jederzeit überspringbar.
 3. **Frage und Bedenkzeit.** Kegel liest vor. Schreibt eure Antwort verdeckt auf und tippt auf „Antwort notiert“. Wer nichts weiß, lässt den Zettel leer, bestätigt trotzdem und lässt sich nichts anmerken.
 4. **Herausforderer zuerst.** Zwei Wege:
-   - *Auflösen:* Die Lösung erscheint, ihr vergleicht den Zettel damit und markiert richtig oder falsch.
+   - *Auflösen:* Die Lösung erscheint, ihr vergleicht den Zettel damit und tippt auf „Richtig“ oder „Falsch“.
    - *Antwort eintragen:* Ihr tippt die Antwort ein. Die App schlägt eine Wertung vor, bei unklaren Antworten entscheidet ihr gemeinsam.
 
    Richtig bringt 1 Punkt. Der Showmaster zeigt seinen Zettel noch nicht.

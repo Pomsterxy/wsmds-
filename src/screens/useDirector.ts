@@ -64,12 +64,14 @@ function cueFor(s: Session): Cue {
     case 'CONFIRM': return { lines: [say('unsure')], bed: 'calm' };
     case 'QUESTION_REPLACEMENT': return { lines: [say('replacement')], bed: null };
     case 'REVEAL': {
+      // Von Hand gewertete Antworten sind schon bestätigt. Vorschläge der App bleiben stehen, bis jemand zustimmt.
+      const next = semi && r!.mode === 'quick' ? { auto: { type: 'ACCEPT_RESULT' } as const, delay: 1400 } : {};
       if (r!.turn === 'champion') {
         const good = r!.results[champ];
-        return { lines: [say(good ? 'hostRight' : 'hostWrong')], effect: good ? 'correct' : 'wrong', bed: null };
+        return { lines: [say(good ? 'hostRight' : 'hostWrong')], effect: good ? 'correct' : 'wrong', bed: null, ...next };
       }
       const good = r!.results[chal];
-      return { lines: [say('solution', { solution: formatAnswer(r!.question) }), say(good ? 'chalRight' : 'chalWrong'), ...(r!.question.explanation ? [{ text: r!.question.explanation }] : [])], effect: good ? 'correct' : 'wrong', bed: null };
+      return { lines: [say('solution', { solution: formatAnswer(r!.question) }), say(good ? 'chalRight' : 'chalWrong'), ...(r!.question.explanation ? [{ text: r!.question.explanation }] : [])], effect: good ? 'correct' : 'wrong', bed: null, ...next };
     }
     case 'DOUBT': return { lines: [say('doubt'), ...(s.coins === 1 ? [say('lastCoin')] : [])], bed: 'tension' };
     case 'ROUND_SUMMARY': {

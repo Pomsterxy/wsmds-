@@ -1,4 +1,4 @@
-# Testbericht, Version 2.0.0
+# Testbericht, Version 2.1.0
 
 Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
@@ -6,10 +6,10 @@ Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chr
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
 | Unit-Tests (`npm test`) | 80 von 80 bestanden |
-| Browsertests (`npm run e2e`) | 31 von 31 bestanden, gegen den Produktions-Build |
+| Browsertests (`npm run e2e`) | 33 von 33 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
-| Update von 1.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
+| Update von 1.0.0 auf 2.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
 | Fragenbelege (`npm run questions:verify`), zuletzt für 1.0.0 ausgeführt, Fragen seither unverändert | 177 von 179 belegt. 2 Artikel ließen sich nicht laden, diese Fragen sind nicht enthalten |
 
 ## Abnahmetests
@@ -19,7 +19,7 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 | ID | Nachweis | Ergebnis |
 |---|---|---|
 | T01 | B | bestanden |
-| T02 | B legt Personen an, S für Farben und Figuren | bestanden |
+| T02 | B legt Personen an, wählt Figur und Farbe | bestanden |
 | T03 | B | bestanden |
 | T04 | B mit nachgebildeter Sprachausgabe | teilweise, keine echte Stimme gehört |
 | T05, T06 | U, B | bestanden |
@@ -58,6 +58,7 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 
 Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
 
+- Neue Oberfläche in 2.1.0: Figuren verschwanden auf ihrer eigenen Farbe, Punktzahl und Rolle überlappten am Smartphone, ein Zettel wurde abgeschnitten, im Querformat war der Pause-Knopf verdeckt. Alles behoben. Der Test für verdeckte Knöpfe prüft jetzt auch Kopfzeile und Moderation.
 - Bei vier Antwortoptionen stand eine allein in der letzten Zeile. Jetzt gibt es 1, 2 oder 4 Spalten.
 - Auf kleinen und niedrigen Bildschirmen verdeckten Schaltflächen das Ergebnis. Sie stehen dort nun unter dem Inhalt.
 - Zweistellige Punktstände überlappten auf Smartphones die Rollenbezeichnung.

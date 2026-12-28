@@ -29,9 +29,9 @@ export async function note(p: Page) {
 /** Bestätigt die Wertung einer Person. Die Auflösung davor wird übersprungen. */
 export async function judge(p: Page, name: string, right: boolean) {
   await btn(p, 'Sofort auflösen').click();
-  await p.getByRole('group', { name }).getByLabel(right ? 'Richtig' : 'Falsch').check();
-  await btn(p, 'Gemeinsam bestätigen').click();
-  await btn(p, 'Wertung übernehmen').click();
+  await expect(p.getByRole('heading', { name: `Zettel von ${name}` })).toBeVisible();
+  await btn(p, right ? 'Richtig' : 'Falsch').click();
+  await btn(p, 'Weiter').click();
 }
 /** Mara ist Showmaster, Jonte fordert heraus. `mara`: 'trust' = geglaubt, sonst angezweifelt mit Ergebnis, null = Jonte gewinnt vorher. */
 export async function quickRound(p: Page, jonte: boolean, mara: 'trust' | boolean | null) {

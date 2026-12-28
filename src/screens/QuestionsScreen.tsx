@@ -31,10 +31,12 @@ export default function QuestionsScreen({ onBack }: { onBack: () => void }) {
       <p>{ready.filter(isPlayable).length} spielbare Fragen. {ready.some((q) => q.type === 'estimate') ? `Dazu ${ready.filter((q) => q.type === 'estimate').length} Schätzfragen, die im Finale nicht vorkommen.` : ''} {own.length ? `${own.length} eigene.` : ''}</p>
       <div className="filters" onChange={reset}>
         <label className="field grow"><span>Suche</span><input type="search" value={text} onChange={(e) => setText(e.target.value)} /></label>
+        <details className="more"><summary>Filter{[cat, type, status, origin].filter(Boolean).length ? ` (${[cat, type, status, origin].filter(Boolean).length} aktiv)` : ''}</summary><div>
         <Pick label="Kategorie" value={cat} onChange={setCat} options={cats.map((c) => [c, c])} />
         <Pick label="Typ" value={type} onChange={setType} options={Object.entries(TYPE_LABEL)} />
         <Pick label="Status" value={status} onChange={setStatus} options={Object.entries(STATUS_LABEL)} />
         <Pick label="Herkunft" value={origin} onChange={setOrigin} options={[['base', 'Grundpool'], ['own', 'Eigene']]} />
+        </div></details>
       </div>
       <p role="status">{msg || (hits.length === pool.length ? '' : `${hits.length} Treffer`)}</p>
       {!hits.length && <p>Keine Frage passt zu dieser Suche.</p>}

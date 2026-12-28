@@ -1,5 +1,21 @@
 # Versionshinweise
 
+## 2.1.0
+
+**Neue Oberfläche**
+
+- Die Bühne nimmt die Farbe der Person an, die gerade dran ist. Auf breiten Bildschirmen stehen beide an durchgehenden Pulten.
+- Gefaltete Zettel, Münzen und eine Punktestrecke bis 5 zeigen den Spielstand als Bild.
+- Schaltflächen liegen unten in Daumennähe. In der Bedenkzeit hat jede Person ihre eigene Hälfte.
+- Gelb steht nur noch für Münzen und Licht.
+- Startseite, Vorbereitung, Regeln, Verlauf, Fragen und Einstellungen neu gestaltet
+
+**Weniger Tipper**
+
+- „Richtig“ oder „Falsch“ genügt, die Bestätigung danach entfällt. Ändern bleibt möglich.
+- Bei halbautomatischem und zügigem Ablauf geht es nach dem Zettelvergleich von selbst weiter.
+- Vorbereitung gekürzt: Figur und Farbe liegen in einem eigenen Fenster, Bedenkzeit, Stil und Regeln sind einklappbar.
+
 ## 2.0.0
 
 **Neues Spielprinzip:** ein Finale mit Münzen, siehe [RULES.md](RULES.md).

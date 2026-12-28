@@ -8,7 +8,8 @@ async function check(p: Page, where: string) {
   const bad = await p.evaluate(() => {
     const out: string[] = [];
     const root = document.querySelector('dialog[open]') ?? document.querySelector('.scene') ?? document.body;
-    for (const e of root.querySelectorAll<HTMLElement>('button, .segments label, .options label')) {
+    const bars = root.matches('.scene') ? [...document.querySelectorAll<HTMLElement>('.topbar button, .host button')] : [];
+    for (const e of [...bars, ...root.querySelectorAll<HTMLElement>('button, .segments label, .options label')]) {
       e.scrollIntoView({ block: 'center' });
       const r = e.getBoundingClientRect();
       if (!r.width) continue;
@@ -31,11 +32,10 @@ for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [844, 390], [1280, 72
     await toThinking(page); await check(page, 'Bedenkzeit');
     await note(page); await check(page, 'Gesperrt');
     await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung');
-    await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check();
-    await btn(page, 'Gemeinsam bestätigen').click(); await check(page, 'Auflösung');
-    await btn(page, 'Wertung übernehmen').click(); await check(page, 'Entscheidung');
+    await btn(page, 'Richtig').click(); await check(page, 'Auflösung');
+    await btn(page, 'Weiter').click(); await check(page, 'Entscheidung');
     await btn(page, /^Anzweifeln/).click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung Showmaster');
-    await page.getByRole('group', { name: 'Mara' }).getByLabel('Falsch').check(); await btn(page, 'Gemeinsam bestätigen').click(); await btn(page, 'Wertung übernehmen').click(); await check(page, 'Zwischenstand');
+    await btn(page, 'Falsch').click(); await btn(page, 'Weiter').click(); await check(page, 'Zwischenstand');
     await btn(page, 'Letzte Wertung korrigieren').click(); await check(page, 'Korrektur'); await btn(page, 'Abbrechen').click();
     await btn(page, 'Pause').click(); await check(page, 'Pause');
   });
@@ -69,8 +69,8 @@ test('T36: axe findet keine schweren Verstöße', async ({ page }) => {
   await page.goto('./#/'); await begin(page);
   await btn(page, 'Weiter').click(); await btn(page, /Vorlesen|Bedenkzeit/).click(); await axe('Bedenkzeit');
   await note(page); await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click(); await axe('Klärung');
-  await page.getByRole('group', { name: 'Jonte' }).getByLabel('Richtig').check(); await btn(page, 'Gemeinsam bestätigen').click(); await axe('Auflösung');
-  await btn(page, 'Wertung übernehmen').click(); await axe('Entscheidung'); await btn(page, /^Glauben/).click(); await axe('Zwischenstand'); await btn(page, 'Letzte Wertung korrigieren').click(); await axe('Korrektur'); await btn(page, 'Abbrechen').click();
+  await btn(page, 'Richtig').click(); await axe('Auflösung');
+  await btn(page, 'Weiter').click(); await axe('Entscheidung'); await btn(page, /^Glauben/).click(); await axe('Zwischenstand'); await btn(page, 'Letzte Wertung korrigieren').click(); await axe('Korrektur'); await btn(page, 'Abbrechen').click();
   await btn(page, 'Pause').click(); await axe('Pause');
 });
 test('T37: reduzierte Bewegung ohne Animationen bis zum Sieg', async ({ page }) => {

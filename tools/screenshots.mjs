@@ -13,9 +13,10 @@ await Promise.all([['smartphone', 390, 844], ['desktop', 1280, 800], ['tablet', 
   await p.goto('http://localhost:4173/'); await p.getByText('Offline bereit').waitFor(); await s('01-start');
   await p.goto('http://localhost:4173/#/einstellungen'); await s('09-einstellungen');
   await p.goto('http://localhost:4173/#/fragen'); await s('10-fragen');
+  await p.goto('http://localhost:4173/#/regeln'); await s('11-regeln');
   await p.goto('http://localhost:4173/#/'); await c('Finale starten'); await p.getByLabel('Name').nth(0).fill('Mara'); await p.getByLabel('Name').nth(1).fill('Jonte'); await s('02-vorbereitung');
   await c('Finale beginnen'); await s('03-intro'); await c(/Überspringen|Erste/);
-  const judge = async (name, right, shot) => { await c('Sofort'); await p.getByRole('group', { name }).getByLabel(right ? 'Richtig' : 'Falsch').check(); if (shot) await s('07a-klaerung'); await c('Gemeinsam'); if (shot) await s('07-aufloesung'); await c('Wertung übernehmen'); };
+  const judge = async (_name, right, shot) => { await c('Sofort'); if (shot) await s('07a-klaerung'); await c(right ? 'Richtig' : 'Falsch'); if (shot) await s('07-aufloesung'); await c('Weiter'); };
   for (const [i, [jonte, mara]] of [[true, true], [true, 'trust'], [false, 'trust'], [true, false], [true, 'trust'], [true, null]].entries()) {
     if (i === 0) await s('04-runde'); await c('Weiter'); if (i === 0) await s('05-frage'); await c(/Vorlesen|Bedenkzeit/); await c('Mara Antwort'); if (i === 0) await s('06-bedenkzeit'); await c('Jonte Antwort');
     if (i === 0) await s('06b-antworten'); await c(/^Auflösen/); await judge('Jonte', jonte, i === 0);

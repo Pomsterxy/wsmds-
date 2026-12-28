@@ -5,6 +5,8 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Thema | Entscheidung | Grund |
 |---|---|---|
 | Moderationsfigur | „Kegel“, ein Bühnenscheinwerfer im Jackett | Eigenständige Figur. Sein Lichtkegel lenkt den Blick auf das Geschehen |
+| Gestaltung | Die Fläche gehört farblich der Person, die dran ist. Gelb nur für Münzen und Licht, Hauptknöpfe dunkelblau und unten | Aus der Entfernung erkennbar, wer handeln muss. Pastellfarben wie im Master-Prompt verlangt |
+| Wertung mit einem Tipp | „Richtig“ oder „Falsch“ gilt sofort, Ändern bleibt in der Auflösung und im Zwischenstand möglich | Zwei Bestätigungen hintereinander hielten nur auf |
 | Schriften | Gabarito und Atkinson Hyperlegible Next, lokal gebündelt | Gut lesbar auf Distanz, freie Lizenz, keine Fremdanfragen |
 | Ton | Alles mit WebAudio erzeugt | Keine Lizenzfragen, keine Dateien, offline |
 | Spielprinzip | Ab Version 2 das Finale mit Münzen statt des Punkteduells aus dem Master-Prompt | Ausdrücklicher Wunsch, siehe [RULES.md](RULES.md) |

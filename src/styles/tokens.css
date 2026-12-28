@@ -1,18 +1,18 @@
 :root {
   /* Farben */
-  --ink: #1d2547; --ink-2: #4a5378; --paper: #fdfcff; --surface: #ffffff; --line: #cfcbe6; --line-strong: #7f86ab;
+  --ink: #1d2547; --ink-2: #434c70; --paper: #f4f1ff; --surface: #ffffff; --line: #cfcbe6; --line-strong: #7f86ab;
   --lavender: #e4ddfb; --mint: #d5f1e6; --sky: #dae8fc; --lamp: #ffd166; --lamp-soft: #ffefc4; --focus: #2f49c9;
   --good: #14694b; --good-bg: #d5f1e2; --bad: #a3303a; --bad-bg: #fbe0e0; --warn-bg: #ffefc4;
   /* Schrift */
   --display: 'Gabarito Variable', system-ui, sans-serif;
   --body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --text-scale: 1;
-  --fs-s: .9rem; --fs-m: 1.0625rem; --fs-l: 1.3rem; --fs-xl: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem); --fs-2xl: clamp(1.7rem, 1.1rem + 2.6vw, 2.9rem);
+  --fs-s: .9rem; --fs-m: 1.0625rem; --fs-l: 1.3rem; --fs-xl: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem); --fs-2xl: clamp(1.9rem, 1.2rem + 2.9vw, 3.5rem);
   /* Abstände */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
   /* Radien und Tiefe */
-  --r-s: 10px; --r-m: 16px; --r-l: 28px; --r-full: 999px;
-  --lift: 0 1px 0 #fff inset, 0 14px 34px -18px rgb(58 50 120 / .45);
+  --r-s: 8px; --r-m: 14px; --r-l: 22px; --r-full: 999px;
+  --lift: 0 10px 0 -4px rgb(29 37 71 / .12);
   /* Bewegung */
   --t-fast: .14s; --t: .32s; --t-slow: .6s; --ease: cubic-bezier(.2, .8, .3, 1);
 }

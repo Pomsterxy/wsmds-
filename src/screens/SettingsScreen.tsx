@@ -66,7 +66,7 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
       <section><h2>Moderation</h2>
         <Choice label="Kegels Stil" value={s.persona} options={[['adaptive', 'Passend'], ['professional', 'Sachlich'], ['humorous', 'Humorvoll'], ['dramatic', 'Dramatisch']]} onChange={(v) => set({ persona: v })} hint="„Passend“ bleibt bei Routinefragen ruhig und wird spannender, wenn es eng wird." />
         <Choice label="Menge an Humor" value={s.humor} options={[['low', 'Wenig'], ['medium', 'Mittel'], ['high', 'Viel']]} onChange={(v) => set({ humor: v })} />
-        <Choice label="Ablauf" value={s.pace} options={[['manual', 'Alles antippen'], ['semi', 'Halbautomatisch'], ['swift', 'Zügig']]} onChange={(v) => set({ pace: v })} hint="Halbautomatisch: Ansagen laufen von selbst, Wertungen und die nächste Frage bestätigt ihr." />
+        <Choice label="Ablauf" value={s.pace} options={[['manual', 'Alles antippen'], ['semi', 'Halbautomatisch'], ['swift', 'Zügig']]} onChange={(v) => set({ pace: v })} hint="Halbautomatisch: Ansagen laufen von selbst weiter. Ihr wertet, entscheidet und startet die nächste Frage." />
       </section>
       <section><h2>Darstellung</h2>
         <Choice label="Animationen" value={s.motion} options={[['adaptive', 'Passend'], ['subtle', 'Dezent'], ['dynamic', 'Dynamisch'], ['spectacular', 'Spektakulär']]} onChange={(v) => set({ motion: v })} />

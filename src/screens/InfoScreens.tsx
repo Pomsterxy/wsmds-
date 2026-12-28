@@ -1,26 +1,34 @@
 import type { CSSProperties } from 'react';
 import { Avatar } from '../components/Avatar';
+import { Icon } from '../components/Icon';
 import { Page } from '../components/ui';
 import { STANDARD_RULES as R } from '../game/rules';
 import { useApp } from '../store';
 import { formatDate } from '../utils/format';
 
+/** Der Ablauf einer Runde in Bildern. */
+export function RoundSteps() {
+  return (
+    <ol className="steps">
+      <li><div className="step-art" aria-hidden="true"><i className="mini-slip" /><i className="mini-slip" /></div><div><b>Beide schreiben verdeckt auf</b><p>Jede Person hat einen Stift und einen eigenen Zettel.</p></div></li>
+      <li><div className="step-art" aria-hidden="true"><i className="mini-slip open"><Icon name="check" size={26} /></i></div><div><b>Der Herausforderer zeigt zuerst</b><p>Richtig bringt 1 Punkt. Der Showmaster hält seinen Zettel verdeckt.</p></div></li>
+      <li><div className="step-art" aria-hidden="true"><i className="mini-slip">?</i></div><div><b>Glauben?</b><p>Dann bekommt der Showmaster 1 Punkt, auch wenn alles geblufft war.</p></div></li>
+      <li><div className="step-art" aria-hidden="true"><i className="coin" /></div><div><b>Oder anzweifeln?</b><p>Der Herausforderer setzt eine Münze, der Showmaster zeigt den Zettel. Lag er richtig: 1 Punkt für ihn, Münze weg. Lag er falsch: kein Punkt, Münze bleibt.</p></div></li>
+    </ol>
+  );
+}
 export function RulesScreen({ onBack }: { onBack: () => void }) {
   return (
     <Page title="Spielregeln" onBack={onBack}>
       <article className="prose">
-        <p>„{R.name}“, Version {R.version}. Beim Start einer Partie werden die Regeln festgeschrieben.</p>
-        <h2>Rollen</h2>
-        <p>Eine Person ist Showmaster und verteidigt die Show. Die andere fordert heraus und bekommt je nach Einstellung 1 bis 3 Münzen.</p>
-        <h2>Eine Runde</h2>
-        <ol><li>Kegel stellt eine Frage. Beide schreiben ihre Antwort verdeckt auf.</li><li>Zuerst wird der Zettel des Herausforderers geprüft und die Frage aufgelöst. Richtig bringt 1 Punkt.</li><li>Danach entscheidet der Herausforderer, ob der Showmaster richtig liegt. Dessen Zettel bleibt dabei verdeckt.</li><li><b>Glauben:</b> Der Showmaster bekommt 1 Punkt, auch wenn er nur geblufft hat.</li><li><b>Anzweifeln:</b> Der Herausforderer setzt eine Münze, und der Showmaster muss den Zettel zeigen.</li></ol>
-        <table><thead><tr><th>Nach dem Zweifel</th><th>Showmaster</th><th>Münze</th></tr></thead><tbody><tr><td>Showmaster lag richtig</td><td>+1</td><td>verloren</td></tr><tr><td>Showmaster lag falsch</td><td>0</td><td>bleibt</td></tr></tbody></table>
-        <h2>Sieg</h2>
-        <p>Wer zuerst {R.targetPoints} Punkte hat, gewinnt. Weil der Herausforderer zuerst geprüft wird, gewinnt er mit seinem {R.targetPoints}. Punkt sofort. Verliert er seine letzte Münze, gewinnt der Showmaster.</p>
+        <p>Eine Person ist Showmaster und verteidigt die Show. Die andere fordert heraus und bekommt 1 bis 3 Münzen. Wer zuerst {R.targetPoints} Punkte hat, gewinnt. Ohne Münzen gewinnt der Showmaster.</p>
+        <RoundSteps />
+        <h2>Matchpunkt</h2>
+        <p>Der Herausforderer wird immer zuerst geprüft. Mit seinem {R.targetPoints}. Punkt gewinnt er deshalb sofort, auch bei {R.targetPoints - 1} : {R.targetPoints - 1}.</p>
         <h2>Bluffen erlaubt</h2>
         <p>Als Showmaster darfst du dir nichts anmerken lassen, auch mit leerem Zettel. Antworten nachträglich ändern ist nicht erlaubt.</p>
         <h2>Streitfälle</h2>
-        <p>Vor dem Übernehmen könnt ihr jede Wertung ändern. Danach lässt sich die letzte Wertung korrigieren, wenn beide zustimmen. Werdet ihr euch nicht einig, stellt Kegel eine Ersatzfrage, ebenfalls nur mit Zustimmung von beiden.</p>
+        <p>Nach der Auflösung könnt ihr jede Wertung sofort ändern. Später lässt sich die letzte Wertung korrigieren, wenn beide zustimmen. Werdet ihr euch nicht einig, stellt Kegel eine Ersatzfrage, ebenfalls nur mit Zustimmung von beiden.</p>
       </article>
     </Page>
   );

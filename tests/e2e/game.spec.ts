@@ -68,7 +68,6 @@ test('T05 T06 T08: Bestätigung, Klärung, Ersatzfrage gibt die Münze zurück',
   await expect(score(page, 'Jonte')).toHaveText('1');
   await btn(page, /^Anzweifeln/).click();
   await btn(page, 'Sofort auflösen').click();
-  await expect(btn(page, 'Gemeinsam bestätigen')).toBeDisabled();
   await btn(page, 'Wir werden uns nicht einig').click();
   await page.getByLabel('Mara stimmt zu').check();
   await expect(btn(page, 'Frage ersetzen')).toBeDisabled();
@@ -88,12 +87,12 @@ test('T07 T41: Antworten eintragen, anzweifeln, buchen, gemeinsam korrigieren', 
   await expect(page.getByText('Mara, dein Zettel bleibt verdeckt.')).toBeVisible();
   await enter(page, prompt, false);
   await phase(page, 'REVEAL');
-  await btn(page, 'Wertung übernehmen').click();
+  await btn(page, 'Weiter').click();
   await btn(page, /^Anzweifeln/).click();
   await expect(page.getByRole('heading', { name: 'Was steht auf dem Zettel von Mara?' })).toBeVisible();
   await enter(page, prompt, true);
   await expect(page.getByText('Jonte verliert eine Münze.')).toBeVisible();
-  await btn(page, 'Wertung übernehmen').dblclick();
+  await btn(page, 'Weiter').dblclick();
   await phase(page, 'ROUND_SUMMARY');
   await expect(score(page, 'Mara')).toHaveText('1');
   await expect(page.getByLabel('2 von 3 Münzen übrig')).toBeVisible();
@@ -197,4 +196,28 @@ test('T24: ohne genug Fragen kein Start', async ({ page }) => {
   await btn(page, 'Finale starten').click();
   await expect(page.getByText('Vorhanden sind')).toBeVisible();
   await expect(btn(page, 'Finale beginnen')).toBeDisabled();
+});
+
+test('T02: Figur und Farbe wählen, vergebene sind gesperrt', async ({ page }) => {
+  await settings(page);
+  await page.goto('./#/vorbereitung');
+  await btn(page, 'Figur und Farbe von Spieler 1 ändern').click();
+  const d = page.getByRole('dialog');
+  await expect(d.getByLabel('Kaktus')).toBeDisabled();
+  await expect(d.getByLabel('Mint')).toBeDisabled();
+  await d.getByLabel('Eule').check();
+  await d.getByLabel('Koralle').check();
+  await d.getByRole('button', { name: 'Fertig' }).click();
+  await expect(page.locator('.setup-player').first()).toHaveAttribute('style', /#f29480/);
+});
+
+test('Halbautomatik: nach dem Zettelvergleich geht es ohne weiteren Tipp zur Entscheidung', async ({ page }) => {
+  await begin(page, { pace: 'semi', speechOn: false });
+  await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'THINKING', { timeout: 15_000 });
+  await note(page);
+  await btn(page, 'Auflösen').click();
+  await btn(page, 'Sofort auflösen').click();
+  await btn(page, 'Richtig').click();
+  await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'DOUBT', { timeout: 25_000 });
+  await expect(score(page, 'Jonte')).toHaveText('1');
 });

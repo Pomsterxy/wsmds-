@@ -105,7 +105,7 @@ test('T21: verweigertes Mikrofon führt zur Texteingabe', async ({ page }) => {
     await toThinking(page); await note(page); await btn(page, 'Antwort eintragen').click();
     if (await page.locator('#answer').count()) break;
     await page.locator('.pick label').first().click(); await btn(page, 'Auswerten').click();
-    await btn(page, 'Sofort auflösen').click(); await btn(page, 'Wertung übernehmen').click(); await btn(page, /^Glauben/).click(); await btn(page, 'Nächste Frage').click();
+    await btn(page, 'Sofort auflösen').click(); await btn(page, 'Weiter').click(); await btn(page, /^Glauben/).click(); await btn(page, 'Nächste Frage').click();
   }
   await btn(page, 'Antwort einsprechen').click();
   await expect(page.getByText('Das Mikrofon ist nicht freigegeben. Tippe die Antwort ein.')).toBeVisible();

@@ -4,7 +4,7 @@ import { Confetti } from '../components/Confetti';
 import { Icon } from '../components/Icon';
 import { Kegel } from '../components/Kegel';
 import { Button, Dialog, IconButton } from '../components/ui';
-import { canReplace, determineOutcome, liveScores, other, PLAYER_IDS, playerWithRole, winsAtOnce, type Action, type PlayerId, type RoundResult, type Session } from '../game/engine';
+import { canReplace, determineOutcome, lastDelta, liveScores, other, PLAYER_IDS, playerWithRole, winsAtOnce, type Action, type PlayerId, type RoundResult, type Session } from '../game/engine';
 import { dictate, dictationSupported } from '../moderator/dictation';
 import { DIFFICULTY_LABEL, type Question } from '../questions/types';
 import { stepToken, store, useApp, useSpeech } from '../store';
@@ -40,26 +40,23 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
   // Fokus bei jedem Schritt an den Anfang der neuen Szene setzen, damit Tastatur und Screenreader folgen.
   useEffect(() => { main.current?.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, [token]);
 
-  const leadChange = s.phase === 'DOUBT' ? playerWithRole(s, 'challenger') : s.phase === 'FINISH' ? s.outcome?.winner ?? null : null;
+  const turn = whoseTurn(s);
   const big = s.phase === 'INTRO' || over;
   const bubble = speech.line?.kind === 'question' ? null : speech.line?.text;
   return (
-    <div className="stage" data-phase={s.phase} data-focus-player={leadChange ?? 'none'} data-big={big}>
+    <div className="stage" data-phase={s.phase} data-turn={turn ? 'one' : 'both'} data-big={big} style={{ '--p1': s.players.p1.color, '--p2': s.players.p2.color, '--turn': turn ? s.players[turn].color : undefined } as CSSProperties}>
       <header className="topbar">
-        <div className="progress">
-          <strong>{s.round ? `Frage ${s.round.number}` : 'Finale'}</strong>
-          <span>Ziel: {s.rules.targetPoints} Punkte</span>
-        </div>
-        {save === 'unavailable' && <span className="save-warn" role="status">Speicherung nicht verfügbar</span>}
-        <IconButton label={settings.soundOn || settings.speechOn ? 'Ton ausschalten' : 'Ton einschalten'} icon={settings.soundOn || settings.speechOn ? 'sound' : 'mute'} onClick={() => { const on = !(settings.soundOn || settings.speechOn); store.setSettings({ soundOn: on, speechOn: on }); if (!on) window.speechSynthesis?.cancel(); }} />
+        <strong>{s.round ? `Frage ${s.round.number}` : 'Finale'}</strong>
         {!over && <IconButton label="Pause" icon="pause" onClick={() => store.pause()} />}
       </header>
 
-      {PLAYER_IDS.map((id) => <PlayerPanel key={id} s={s} id={id} lit={leadChange === id} />)}
+      {PLAYER_IDS.map((id) => <PlayerPanel key={id} s={s} id={id} lit={turn === id} />)}
 
       <section className="host" aria-label="Moderation">
-        <div className="spot"><div className="beam" aria-hidden="true" /><Kegel mood={moodFor(s)} speaking={speech.speaking} /></div>
-        <p className="bubble" role="status" data-empty={!bubble}>{bubble ?? (speech.line ? 'Ich lese vor …' : '')}</p>
+        <Kegel mood={moodFor(s)} speaking={speech.speaking} />
+        <p className="bubble" role="status">{bubble ?? (speech.line ? 'Ich lese vor …' : '')}</p>
+        <IconButton label={settings.soundOn || settings.speechOn ? 'Ton ausschalten' : 'Ton einschalten'} icon={settings.soundOn || settings.speechOn ? 'sound' : 'mute'} onClick={() => { const on = !(settings.soundOn || settings.speechOn); store.setSettings({ soundOn: on, speechOn: on }); if (!on) window.speechSynthesis?.cancel(); }} />
+        {save === 'unavailable' && <span className="save-warn" role="status">Speicherung nicht verfügbar</span>}
       </section>
 
       <main className="scene" ref={main} key={token} aria-label={phaseTitle(s)}>
@@ -95,6 +92,12 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
     </div>
   );
 }
+/** Wem die Bühne gerade gehört. Danach richtet sich ihre Farbe. */
+function whoseTurn(s: Session): PlayerId | null {
+  if (s.phase === 'FINISH') return s.outcome?.winner ?? null;
+  if (s.phase === 'DOUBT') return playerWithRole(s, 'challenger');
+  return s.round && ['CAPTURE', 'EVALUATE', 'CONFIRM', 'REVEAL', 'QUESTION_REPLACEMENT'].includes(s.phase) ? playerWithRole(s, s.round.turn) : null;
+}
 function confettiAmount() {
   const m = document.documentElement.dataset.motion;
   return m === 'none' || m === 'subtle' ? 0 : m === 'spectacular' ? 260 : 130;
@@ -129,6 +132,7 @@ function PlayerPanel({ s, id, lit }: { s: Session; id: PlayerId; lit: boolean })
         {p.role === 'challenger' && <Coins s={s} />}
       </div>
       <p className="score"><span className="sr">Punkte: </span><b key={points}>{points}</b>{summary && <em>{deltaText(s, id)}</em>}</p>
+      <p className="pips" aria-hidden="true">{Array.from({ length: s.rules.targetPoints }, (_, i) => <i key={i} data-on={i < points} />)}</p>
       {noted && <p className="noted"><Icon name="check" size={18} />Notiert</p>}
     </section>
   );
@@ -145,21 +149,22 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
   const chal = playerWithRole(s, 'challenger'), champ = other(chal);
   switch (s.phase) {
     case 'INTRO':
-      return <Panel title={`${nm(playerWithRole(s, 'champion'))} gegen ${nm(chal)}`} actions={<Button kind="primary" onClick={() => send({ type: 'BEGIN' })}>{speech.speaking ? 'Überspringen und starten' : 'Erste Frage'}</Button>}><Versus s={s} /></Panel>;
+      return <Panel title={`${nm(playerWithRole(s, 'champion'))} gegen ${nm(chal)}`} sub={`${nm(champ)} verteidigt die Show. ${nm(chal)} will sie haben und bringt ${coinText(s.rules.coins)} mit.`} actions={<Button kind="primary" onClick={() => send({ type: 'BEGIN' })}>{speech.speaking ? 'Überspringen und starten' : 'Erste Frage'}</Button>}><Versus s={s} /></Panel>;
     case 'ROUND_PREPARE':
-      return <Panel title={r!.question.category} sub={`Schwierigkeit ${DIFFICULTY_LABEL[r!.question.difficulty]}`} actions={<Button kind="primary" onClick={() => send({ type: 'ROUND_READY' })}>Weiter</Button>} />;
+      return <Panel className="topic" title={r!.question.category} sub={`Schwierigkeit ${DIFFICULTY_LABEL[r!.question.difficulty]}`} actions={<Button kind="primary" onClick={() => send({ type: 'ROUND_READY' })}>Weiter</Button>} />;
     case 'QUESTION_PRESENT':
       return <QuestionView q={r!.question} actions={<Button kind="primary" onClick={() => send({ type: 'QUESTION_READ' })}>{speech.speaking ? 'Vorlesen überspringen' : 'Bedenkzeit starten'}</Button>} />;
     case 'THINKING': return <Thinking s={s} send={send} />;
     case 'ANSWERS_LOCKED':
       return (
         <Panel title="Beide Antworten stehen" sub={`${nm(chal)} wird zuerst geprüft. ${nm(champ)}, dein Zettel bleibt verdeckt.`}
-          actions={<><Button icon="pen" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'capture' })}>Antwort eintragen</Button><Button kind="primary" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'quick' })}>Auflösen</Button></>}>
-          <p className="muted">Beim Auflösen vergleicht ihr die Zettel selbst mit der Lösung. Oder ihr tragt die Antworten ein, und Kegel prüft sie.</p>
+          actions={<><Button kind="quiet" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'capture' })}>Antwort eintragen</Button><Button kind="primary" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'quick' })}>Auflösen</Button></>}>
+          <div className="two-slips" aria-hidden="true">{PLAYER_IDS.map((id) => <Sealed key={id} s={s} id={id} />)}</div>
+          <p className="muted">Beim Auflösen vergleicht ihr den Zettel selbst. Tragt ihr die Antwort ein, prüft Kegel.</p>
         </Panel>
       );
     case 'CAPTURE': return <Capture key={r!.turn} s={s} send={send} />;
-    case 'EVALUATE': return <Panel title={r!.turn === 'champion' ? `${nm(champ)}, dreh deinen Zettel um` : `Liegt ${nm(chal)} richtig?`} className="suspense" actions={<Button onClick={() => send({ type: 'EVALUATION_SHOWN' })}>Sofort auflösen</Button>}><div className="scan" aria-hidden="true"><i /><i /><i /></div></Panel>;
+    case 'EVALUATE': return <Panel title={r!.turn === 'champion' ? `${nm(champ)}, dreh deinen Zettel um` : `Liegt ${nm(chal)} richtig?`} className="suspense" actions={<Button onClick={() => send({ type: 'EVALUATION_SHOWN' })}>Sofort auflösen</Button>}><Sealed s={s} id={playerWithRole(s, r!.turn)} shaking /></Panel>;
     case 'CONFIRM': return <Confirm key={r!.turn} s={s} send={send} />;
     case 'QUESTION_REPLACEMENT': return <Replacement s={s} send={send} />;
     case 'REVEAL': return <Reveal s={s} send={send} />;
@@ -168,6 +173,24 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
     case 'QUESTIONS_EXHAUSTED': return <Exhausted send={send} />;
     case 'FINISH': case 'ABORTED': return <Finish s={s} onLeave={onLeave} onRematch={onRematch} />;
   }
+}
+
+/** Gefalteter Zettel. Was darauf steht, weiß nur, wer ihn geschrieben hat. */
+function Sealed({ s, id, shaking = false }: { s: Session; id: PlayerId; shaking?: boolean }) {
+  const p = s.players[id];
+  return <div className="sealed-slip" data-shaking={shaking} style={{ '--c': p.color } as CSSProperties} aria-hidden="true"><Avatar id={p.avatar} color={p.color} mood={shaking ? 'focus' : 'neutral'} /><i>?</i></div>;
+}
+/** Beide Wege bis zum Zielpunkt. Die Figuren rücken vom alten auf den neuen Stand vor. */
+function Race({ s }: { s: Session }) {
+  const d = lastDelta(s), max = s.rules.targetPoints;
+  return (
+    <div className="race" aria-hidden="true">{PLAYER_IDS.map((id) => (
+      <div key={id} style={{ '--c': s.players[id].color, '--to': s.scores[id] / max, '--from': (s.scores[id] - d[id]) / max } as CSSProperties}>
+        {Array.from({ length: max }, (_, i) => <i key={i} data-on={i < s.scores[id]}>{i + 1}</i>)}
+        <span><Avatar id={s.players[id].avatar} color={s.players[id].color} mood={d[id] > 0 ? 'happy' : 'neutral'} /></span>
+      </div>
+    ))}</div>
+  );
 }
 
 /** Vorstellung auf schmalen Bildschirmen. Auf breiten stehen beide ohnehin groß an ihren Pulten. */
@@ -204,17 +227,17 @@ function Thinking({ s, send }: { s: Session; send: Send }) {
   const r = s.round!;
   const again = () => { const { settings: x } = store.state; void store.speech.run([{ text: r.question.prompt, kind: 'question' }], { enabled: x.speechOn, rate: x.rate, volume: x.speechVolume, voiceURI: x.voiceURI }); };
   return (
-    <QuestionView q={r.question}>
-      {r.remainingMs !== null && <Timer s={s} send={send} />}
+    <QuestionView q={r.question} actions={
       <div className="ready-grid">
         {PLAYER_IDS.map((id) => (
           <button key={id} type="button" className="ready-main" style={{ '--c': s.players[id].color } as CSSProperties} data-done={r.ready[id]} aria-pressed={r.ready[id]} onClick={() => { store.audio.play('ready'); send({ type: 'MARK_READY', player: id }); }}>
-            <Icon name={r.ready[id] ? 'check' : 'pen'} /><span><b>{s.players[id].name}</b>{r.ready[id] ? 'ist fertig' : 'Antwort notiert'}</span>
+            <Icon name={r.ready[id] ? 'check' : 'pen'} size={26} /><span><b>{s.players[id].name}</b>{r.ready[id] ? 'ist fertig' : 'Antwort notiert'}</span>
           </button>
         ))}
-      </div>
-      <p className="muted bluff">Keine Ahnung? Zettel leer lassen, trotzdem bestätigen und nichts anmerken lassen.</p>
-      <Button kind="quiet" icon="replay" onClick={again}>Frage noch einmal vorlesen</Button>
+      </div>}>
+      {r.remainingMs !== null && <Timer s={s} send={send} />}
+      <div className="think-help"><p className="muted">Keine Ahnung? Leeren Zettel falten, bestätigen, nichts anmerken lassen.</p>
+        <Button kind="quiet" icon="replay" onClick={again}>Noch einmal vorlesen</Button></div>
     </QuestionView>
   );
 }
@@ -294,8 +317,13 @@ function Capture({ s, send }: { s: Session; send: Send }) {
 const letter = (q: Question, id: string | undefined) => { const i = q.options?.findIndex((o) => o.id === id) ?? -1; return i < 0 ? '' : `${'ABCDEF'[i]}: `; };
 const shownAnswer = (q: Question, a: string | null) => (a === null ? 'Keine Antwort' : letter(q, a) + (q.options?.find((o) => o.id === a)?.text ?? a));
 
-function Solution({ q }: { q: Question }) {
-  return <div className="solution"><p>{q.prompt}</p><h1 data-focus tabIndex={-1}>{letter(q, q.acceptedOptionIds?.[0])}{formatAnswer(q)}</h1></div>;
+function Solution({ q, stamp }: { q: Question; stamp?: boolean }) {
+  return (
+    <div className="solution"><p>{q.prompt}</p>
+      <div className="slip"><small>Lösung</small><h1 data-focus tabIndex={-1}>{letter(q, q.acceptedOptionIds?.[0])}{formatAnswer(q)}</h1>
+        {stamp !== undefined && <b className="stamp" data-good={stamp} aria-hidden="true"><Icon name={stamp ? 'check' : 'close'} size={34} /></b>}</div>
+    </div>
+  );
 }
 function Segments({ s, id, legend, note, value, options, onChange }: { s: Session; id: PlayerId; legend: string; note?: string; value: boolean | null; options: readonly [string, string]; onChange: (v: boolean) => void }) {
   return (
@@ -309,22 +337,26 @@ function Segments({ s, id, legend, note, value, options, onChange }: { s: Sessio
   );
 }
 const RIGHT_WRONG = ['Richtig', 'Falsch'] as const;
+/** Ein Tipp genügt: Danach folgt die Auflösung, dort lässt sich die Wertung noch ändern. */
 function Confirm({ s, send }: { s: Session; send: Send }) {
-  const r = s.round!, id = playerWithRole(s, r.turn);
-  const [v, setV] = useState<boolean | null>(r.results[id]);
-  const note = r.mode === 'quick' ? (r.turn === 'champion' ? 'Zettel umdrehen und mit der Lösung vergleichen.' : r.evaluation!.reason) : `„${shownAnswer(r.question, r.answers[id])}“. ${r.evaluation!.reason}`;
+  const r = s.round!, id = playerWithRole(s, r.turn), name = s.players[id].name;
+  const decide = (correct: boolean) => send({ type: 'CONFIRM_RESULT', correct });
   return (
-    <div className="panel">
+    <div className="panel confirm">
       <div className="panel-body">
         <Solution q={r.question} />
         {r.question.acceptedVariants.length > 0 && r.question.type === 'text' && <p className="muted">Gilt auch: {r.question.acceptedVariants.slice(0, 5).join(', ')}</p>}
-        <div className="verdicts"><Segments s={s} id={id} legend={s.players[id].name} note={note} value={v} options={RIGHT_WRONG} onChange={setV} /></div>
+        {r.mode === 'capture' && <p>{name} schrieb „{shownAnswer(r.question, r.answers[id])}“. {r.evaluation!.reason}</p>}
+        <h2>Steht das auf dem Zettel von {name}?</h2>
         {r.turn === 'challenger' && <p className="muted">{s.players[other(id)].name}, dein Zettel bleibt verdeckt.</p>}
+        <div className="inline">
+          {canReplace(s) && <Button kind="quiet" onClick={() => send({ type: 'REQUEST_REPLACEMENT' })}>Wir werden uns nicht einig</Button>}
+          {r.mode === 'capture' && <Button kind="quiet" onClick={() => send({ type: 'EDIT_ANSWER' })}>Eingabe ändern</Button>}
+        </div>
       </div>
-      <div className="actions">
-        {canReplace(s) && <Button kind="quiet" onClick={() => send({ type: 'REQUEST_REPLACEMENT' })}>Wir werden uns nicht einig</Button>}
-        {r.mode === 'capture' && <Button onClick={() => send({ type: 'EDIT_ANSWER' })}>Eingabe ändern</Button>}
-        <Button kind="primary" disabled={v === null} onClick={() => send({ type: 'CONFIRM_RESULT', correct: v! })}>Gemeinsam bestätigen</Button>
+      <div className="actions duo">
+        <button type="button" className="pick-big" data-kind="wrong" onClick={() => decide(false)}><Icon name="close" size={30} /><b>Falsch</b></button>
+        <button type="button" className="pick-big" data-kind="right" onClick={() => decide(true)}><Icon name="check" size={30} /><b>Richtig</b></button>
       </div>
     </div>
   );
@@ -336,12 +368,13 @@ function Doubt({ s, send }: { s: Session; send: Send }) {
   return (
     <div className="panel doubt">
       <div className="panel-body">
-        <p className="sub">{a}, du entscheidest. Die Lösung war „{formatAnswer(r.question)}“.</p>
         <h1 data-focus tabIndex={-1}>{r.results[chal] ? `Wusste ${b} das auch?` : `Wusste ${b} es besser?`}</h1>
-        <div className="doubt-grid">
-          <button type="button" className="doubt-pick" data-kind="trust" onClick={() => send({ type: 'DECIDE', doubt: false })}><Icon name="check" size={30} /><b>Glauben</b><span>{atStake ? `${b} bekommt den Punkt und gewinnt.` : `${b} bekommt den Punkt. Der Zettel bleibt verdeckt.`}</span></button>
-          <button type="button" className="doubt-pick" data-kind="doubt" onClick={() => send({ type: 'DECIDE', doubt: true })}><i className="coin" aria-hidden="true" /><b>Anzweifeln</b><span>{s.coins === 1 ? `Letzte Münze! Liegt ${b} richtig, ist das Finale verloren.` : `Du setzt eine Münze. Weg ist sie nur, wenn ${b} richtig liegt.`}</span></button>
-        </div>
+        <Sealed s={s} id={champ} />
+        <p className="sub">{a}, du entscheidest. Die Lösung war „{formatAnswer(r.question)}“.</p>
+      </div>
+      <div className="actions duo">
+        <button type="button" className="pick-big" data-kind="trust" onClick={() => send({ type: 'DECIDE', doubt: false })}><b>Glauben</b><span>{atStake ? `${b} bekommt den Punkt und gewinnt.` : `Punkt für ${b}, der Zettel bleibt zu.`}</span></button>
+        <button type="button" className="pick-big" data-kind="doubt" onClick={() => send({ type: 'DECIDE', doubt: true })}><i className="coin" aria-hidden="true" /><b>Anzweifeln</b><span>{s.coins === 1 ? `Letzte Münze! Liegt ${b} richtig, ist alles verloren.` : `Kostet eine Münze, falls ${b} richtig liegt.`}</span></button>
       </div>
     </div>
   );
@@ -365,14 +398,14 @@ function Reveal({ s, send }: { s: Session; send: Send }) {
   return (
     <div className="panel reveal">
       <div className="panel-body">
-        <Solution q={r.question} />
-        <ul className="results"><li data-good={good} style={{ '--c': s.players[id].color } as CSSProperties}><Icon name={good ? 'check' : 'close'} /><b>{a}</b>{r.mode === 'capture' && r.answers[id] !== null && <span className="given">{shownAnswer(r.question, r.answers[id])}</span>}<span>{effect}</span></li></ul>
-        {r.turn === 'champion' && <p className="explain">{good ? `${b} verliert eine Münze.` : `${b} behält die Münze.`}</p>}
+        <Solution q={r.question} stamp={good} />
+        <p className="verdict-line"><b>{a}</b> {r.mode === 'capture' && r.answers[id] !== null && <>schrieb „{shownAnswer(r.question, r.answers[id])}“: </>}{effect}</p>
+        {r.turn === 'champion' && <p>{good ? `${b} verliert eine Münze.` : `${b} behält die Münze.`}</p>}
         {r.turn === 'challenger' && r.question.explanation && <p className="explain">{r.question.explanation}</p>}
       </div>
       <div className="actions">
-        <Button onClick={() => send({ type: 'DISPUTE' })}>Wertung ändern</Button>
-        <Button kind="primary" onClick={() => send({ type: 'ACCEPT_RESULT' })}>Wertung übernehmen</Button>
+        <Button kind="quiet" onClick={() => send({ type: 'DISPUTE' })}>Wertung ändern</Button>
+        <Button kind="primary" onClick={() => send({ type: 'ACCEPT_RESULT' })}>Weiter</Button>
       </div>
     </div>
   );
@@ -384,9 +417,9 @@ function Summary({ s, send, onCorrect }: { s: Session; send: Send; onCorrect: ()
   const over = determineOutcome(s);
   const story = last.doubt === null ? `${a} holt den entscheidenden Punkt.` : last.doubt === false ? `${a} hat ${b} geglaubt. Der Zettel bleibt verdeckt.` : last.champion ? `${a} hat gezweifelt, aber ${b} lag richtig. Eine Münze ist weg.` : `${a} hat zu Recht gezweifelt und behält die Münze.`;
   return (
-    <Panel title={over ? 'Die Entscheidung ist gefallen' : p1 === p2 ? 'Gleichstand' : `${s.players[p1 > p2 ? 'p1' : 'p2'].name} führt`} sub={`${story}${last.corrected ? ' Diese Wertung wurde gemeinsam korrigiert.' : ''}`}
+    <Panel className="summary" title={over ? 'Die Entscheidung ist gefallen' : p1 === p2 ? 'Gleichstand' : `${s.players[p1 > p2 ? 'p1' : 'p2'].name} führt`} sub={`${story}${last.corrected ? ' Diese Wertung wurde gemeinsam korrigiert.' : ''}`}
       actions={<><Button kind="quiet" onClick={onCorrect}>Letzte Wertung korrigieren</Button><Button kind="primary" onClick={() => send({ type: 'CONTINUE' })}>{over ? 'Ergebnis verkünden' : 'Nächste Frage'}</Button></>}>
-      <p className="big-score" aria-hidden="true"><span style={{ '--c': s.players.p1.color } as CSSProperties}>{p1}</span><i>:</i><span style={{ '--c': s.players.p2.color } as CSSProperties}>{p2}</span></p>
+      <Race s={s} />
     </Panel>
   );
 }
@@ -424,8 +457,8 @@ function Finish({ s, onLeave, onRematch }: { s: Session; onLeave: () => void; on
   const title = w ? `${s.players[w].name} gewinnt` : s.outcome!.reason === 'draw' ? 'Unentschieden' : 'Partie abgebrochen';
   return (
     <Panel className="finish" title={title} sub={s.outcome!.reason === 'aborted' ? 'Es gibt keinen Sieger.' : `${w ? (s.players[w].role === 'champion' ? 'Die Show ist verteidigt. ' : `${s.players[w].name} übernimmt die Show. `) : ''}Endstand ${s.scores.p1} : ${s.scores.p2}${s.outcome!.reason === 'coins' ? ', alle Münzen verloren' : ''}`}
-      actions={<><Button onClick={onLeave}>Zum Start</Button>{s.committed.length > 0 && <Button onClick={() => setDetail(true)}>Spielübersicht</Button>}<Button kind="primary" icon="swap" onClick={onRematch}>Revanche</Button></>}>
-      {w && <div className="winner" style={{ '--c': s.players[w].color } as CSSProperties}><Avatar id={s.players[w].avatar} color={s.players[w].color} mood="cheer" /></div>}
+      actions={<><Button kind="quiet" onClick={onLeave}>Zum Start</Button>{s.committed.length > 0 && <Button kind="quiet" onClick={() => setDetail(true)}>Spielübersicht</Button>}<Button kind="primary" icon="swap" onClick={onRematch}>Revanche</Button></>}>
+      {w && <div className="winner"><Avatar id={s.players[w].avatar} color={s.players[w].color} mood="cheer" /></div>}
       <Moments s={s} />
       {detail && <Dialog title="Spielübersicht" wide onClose={() => setDetail(false)}><Overview s={s} /></Dialog>}
     </Panel>

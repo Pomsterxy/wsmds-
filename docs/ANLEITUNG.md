@@ -30,6 +30,10 @@ Ihr braucht ein Gerät, zwei Stifte und zwei Zettel. Das Gerät steht so, dass b
 
 Schätzfragen könnt ihr speichern, im Finale kommen sie aber nicht vor. Unter „Fragen“ könnt ihr Fragen anlegen oder als CSV oder JSON importieren. Vorlagen liegen in `examples/`. Aus Excel: „Speichern unter“, dann „CSV UTF-8“. Vor dem Import zeigt die App eine Vorschau mit Fehlern und Duplikaten. Fragen, die als KI-Entwurf gekennzeichnet sind, werden erst nach eurer Prüfung und Freigabe gespielt. Mitgelieferte Fragen lassen sich deaktivieren, aber nicht bearbeiten.
 
+## Darstellung
+
+Das helle oder dunkle Design folgt eurem Gerät. Festlegen könnt ihr es unter „Einstellungen“, „Darstellung“, „Helligkeit“. Dort schaltet ihr auch die Vibration ab. Während der Partie bleibt der Bildschirm an, wenn Browser und Gerät das zulassen, in der Pause nicht.
+
 ## Daten
 
 Alles bleibt in diesem Browser auf diesem Gerät. Unter „Einstellungen“, „Daten“ könnt ihr eine Sicherung speichern, einspielen oder Daten löschen. Wer die Browserdaten löscht, löscht auch Partie, Verlauf und eigene Fragen.

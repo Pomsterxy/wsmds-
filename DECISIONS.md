@@ -8,6 +8,9 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Moderationstexte | Jeder Satz sagt, was passiert ist oder wer handelt. Serien, Bluffs, letzte Münze und Führungswechsel kommen aus dem verbuchten Rundenverlauf (`src/moderator/remarks.ts`) | Keine Füllsätze, keine erfundenen Tatsachen, kein Spott über falsche Antworten |
 | Gestaltung | Die Fläche gehört farblich der Person, die dran ist. Gelb nur für Münzen und Licht, Hauptknöpfe dunkelblau und unten | Aus der Entfernung erkennbar, wer handeln muss. Pastellfarben wie im Master-Prompt verlangt |
 | Moderationskarte | Thema und Frage sind zwei Seiten derselben Karte, dazu elf eigene Themenbilder | Füllt die Fläche mit Inhalt statt Leere und trennt Thema, Frage und Auflösung (Zettel) klar |
+| Aufbau der Bühne | Ein Studio als Hintergrund, davor ein Blatt mit Inhalt und Tasten | Ersetzt gestapelte Farbbalken, hält Handlungen in Daumennähe |
+| Dunkles Design | Folgt dem Gerät, abendliches Indigo statt Schwarz. Zettel, Münzen und Spielerfarben bleiben hell | Blendet abends nicht. Hell bleibt die pastellfarbene Grundgestaltung aus dem Master-Prompt |
+| Bildschirm und Vibration | Wake Lock und Vibration API, beide ohne Meldung übergangen, wenn sie fehlen | Beim Schreiben auf Papier berührt niemand das Gerät, der Bildschirm ginge sonst aus |
 | Wertung mit einem Tipp | „Richtig“ oder „Falsch“ gilt sofort, Ändern bleibt in der Auflösung und im Zwischenstand möglich | Zwei Bestätigungen hintereinander hielten nur auf |
 | Schriften | Gabarito und Atkinson Hyperlegible Next, lokal gebündelt | Gut lesbar auf Distanz, freie Lizenz, keine Fremdanfragen |
 | Ton | Alles mit WebAudio erzeugt | Keine Lizenzfragen, keine Dateien, offline |

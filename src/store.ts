@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { buzz, feel } from './device';
 import { AudioManager } from './audio/audioManager';
 import { applyAction, initSession, safeResume, validateAction, type Action, type Player, type PlayerId, type Session } from './game/engine';
 import { rulesWithCoins } from './game/rules';
@@ -109,6 +110,8 @@ class Store {
     const next = applyAction(s, action, Date.now());
     this.set({ session: next });
     this.persist(next);
+    const pattern = feel(action, next);
+    if (pattern) buzz(this.state.settings.haptics, pattern);
     return true;
   }
   pause() {

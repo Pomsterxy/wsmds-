@@ -5,6 +5,8 @@ import { begin, btn, next, note, overflow, phase, quickRound, settings, toThinki
 /** Alle sichtbaren Bedienelemente der Szene müssen erreichbar und mindestens 44 px hoch sein. */
 async function check(p: Page, where: string) {
   expect(await overflow(p), `${where}: Querscrollen`).toBeLessThanOrEqual(0);
+  // Dialoge fahren als Blatt herein. Gemessen wird erst, wenn sie stehen.
+  await p.evaluate(async () => { await Promise.all((document.querySelector('dialog[open]')?.getAnimations() ?? []).map((a) => a.finished)); });
   const bad = await p.evaluate(() => {
     const out: string[] = [];
     const root = document.querySelector('dialog[open]') ?? document.querySelector('.scene') ?? document.body;
@@ -74,9 +76,9 @@ test('T36: eine Runde nur mit der Tastatur', async ({ page }) => {
   await press('Pause');
   await expect(page.getByRole('dialog')).toBeVisible();
 });
-test('T36: axe findet keine schweren Verstöße', async ({ page }) => {
+for (const theme of ['light', 'dark'] as const) test(`T36: axe findet keine schweren Verstöße (${theme})`, async ({ page }) => {
   const axe = async (where: string) => { const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze(); expect(r.violations.map((v) => `${where}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]); };
-  await settings(page, { reduceMotion: true });
+  await settings(page, { reduceMotion: true, theme });
   for (const r of ['', 'vorbereitung', 'einstellungen', 'fragen', 'regeln']) { await page.goto(`./#/${r}`); await expect(page.locator('main')).toBeVisible(); await axe(r || 'start'); }
   await page.goto('./#/'); await begin(page);
   await btn(page, 'Weiter').click(); await btn(page, /Vorlesen|Bedenkzeit/).click(); await axe('Bedenkzeit');
@@ -91,4 +93,34 @@ test('T37: reduzierte Bewegung ohne Animationen bis zum Sieg', async ({ page }) 
   for (let i = 0; i < 5; i++) { await quickRound(page, false, 'trust'); expect(await page.evaluate(() => document.getAnimations().length)).toBe(0); await next(page); }
   await phase(page, 'FINISH');
   await expect(page.getByRole('heading', { name: 'Mara gewinnt' })).toBeVisible();
+});
+test('Helligkeit folgt dem Gerät und lässt sich festlegen', async ({ page }) => {
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await settings(page); await page.goto('./#/einstellungen');
+  await expect(page.locator('main')).toBeVisible();
+  expect(await theme()).toBe('dark');
+  await page.emulateMedia({ colorScheme: 'light' }); await expect.poll(theme).toBe('light');
+  await page.getByRole('radio', { name: 'Dunkel' }).check(); expect(await theme()).toBe('dark');
+  await page.reload(); await expect(page.locator('main')).toBeVisible(); expect(await theme()).toBe('dark');
+});
+test('Dialog lässt sich am Telefon wegwischen und durch Tippen daneben schließen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await settings(page, { reduceMotion: true }); await page.goto('./#/vorbereitung');
+  const dialog = page.getByRole('dialog'), open = () => btn(page, /^Figur und Farbe/).first().click();
+  const drag = async (dy: number) => { const b = (await dialog.locator('header').boundingBox())!; await page.mouse.move(b.x + 120, b.y + 16); await page.mouse.down(); await page.mouse.move(b.x + 120, b.y + 16 + dy, { steps: 4 }); await page.mouse.up(); };
+  await open(); await drag(40); await expect(dialog).toBeVisible();
+  await drag(180); await expect(dialog).toBeHidden();
+  await open(); await page.mouse.click(195, 12); await expect(dialog).toBeHidden();
+  await begin(page); await btn(page, 'Pause').click(); await drag(180); await page.mouse.click(195, 12); await expect(dialog).toBeVisible();
+});
+test('Bildschirm bleibt beim Spielen an und wird in der Pause freigegeben', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { held: number }; w.held = 0;
+    Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { w.held++; return { released: false, release: async () => { w.held--; } }; } } });
+  });
+  const held = () => page.evaluate(() => (window as unknown as { held: number }).held);
+  await begin(page); await expect.poll(held).toBe(1);
+  await btn(page, 'Pause').click(); await expect.poll(held).toBe(0);
+  await btn(page, 'Weiterspielen').click(); await expect.poll(held).toBe(1);
 });

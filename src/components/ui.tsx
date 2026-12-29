@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { kind?: 'primary' | 'secondary' | 'quiet' | 'danger'; icon?: IconName };
@@ -14,19 +14,29 @@ export function IconButton({ label, icon, ...rest }: { label: string; icon: Icon
   return <button type="button" className="icon-btn" aria-label={label} title={label} {...rest}><Icon name={icon} /></button>;
 }
 
+const SHEET = matchMedia('(max-width: 599px) and (orientation: portrait)');
+/** Tippen neben den Dialog. Der Rand des <dialog> selbst zählt nicht. */
+const isOutside = (e: { clientX: number; clientY: number }, d: HTMLElement) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
 /** Natives <dialog>: Der Browser hält den Fokus im Dialog und gibt ihn danach zurück. */
 export function Dialog({ title, onClose, children, wide, closable = true }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; closable?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const outside = useRef(false);
   useEffect(() => {
     const d = ref.current;
     const before = document.activeElement as HTMLElement | null;
     if (d && !d.open) d.showModal();
     return () => { d?.close(); if (before?.isConnected) before.focus(); };
   }, []);
+  // Am Telefon liegt der Dialog als Blatt unten. Wer den Kopf weit genug nach unten zieht, schließt ihn.
+  const from = useRef<number | null>(null);
+  const pull = (y: number) => ref.current?.style.setProperty('--pull', `${y}px`);
+  const drop = (e: PointerEvent<HTMLElement>) => { if (from.current === null) return; const y = e.clientY - from.current; from.current = null; pull(0); if (e.type === 'pointerup' && y > 90) onClose(); };
   return (
-    <dialog ref={ref} className={wide ? 'dialog wide' : 'dialog'} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); if (closable) onClose(); }}>
-      <header><h2 id={id} tabIndex={-1}>{title}</h2>{closable && <IconButton label="Schließen" icon="close" onClick={onClose} />}</header>
+    <dialog ref={ref} className={wide ? 'dialog wide' : 'dialog'} data-fixed={!closable} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); if (closable) onClose(); }}
+      onPointerDown={(e) => { outside.current = e.target === ref.current && isOutside(e, ref.current); }} onClick={(e) => { if (closable && outside.current && e.target === ref.current && isOutside(e, ref.current)) onClose(); }}>
+      <header onPointerDown={(e) => { if (!closable || !SHEET.matches || (e.target as Element).closest('button')) return; from.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerMove={(e) => { if (from.current !== null) pull(Math.max(0, e.clientY - from.current)); }} onPointerUp={drop} onPointerCancel={drop}><h2 id={id} tabIndex={-1}>{title}</h2>{closable && <IconButton label="Schließen" icon="close" onClick={onClose} />}</header>
       <div className="dialog-body">{children}</div>
     </dialog>
   );

@@ -4,7 +4,9 @@ import { Confetti } from '../components/Confetti';
 import { Icon } from '../components/Icon';
 import { Host } from '../components/Host';
 import { TopicArt } from '../components/TopicArt';
+import { ScoreLine } from '../components/ScoreLine';
 import { Button, Dialog, IconButton } from '../components/ui';
+import { buzz, useAwake } from '../device';
 import { canReplace, determineOutcome, lastDelta, liveScores, other, PLAYER_IDS, playerWithRole, winsAtOnce, type Action, type PlayerId, type RoundResult, type Session } from '../game/engine';
 import { dictate, dictationSupported } from '../moderator/dictation';
 import { DIFFICULTY_LABEL, type Question } from '../questions/types';
@@ -31,6 +33,7 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
   const send: Send = (a) => { store.audio.unlock(); store.dispatch(a, token); };
   const over = s.phase === 'FINISH' || s.phase === 'ABORTED';
   const main = useRef<HTMLElement>(null);
+  useAwake(!over && !s.paused && !lockLost);
 
   // Tab im Hintergrund oder Sperrbildschirm: Partie anhalten.
   useEffect(() => {
@@ -60,8 +63,8 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
         {save === 'unavailable' && <span className="save-warn" role="status">Speicherung nicht verfügbar</span>}
       </section>
 
-      <main className="scene" ref={main} key={token} aria-label={phaseTitle(s)}>
-        <Scene s={s} send={send} onCorrect={() => setDialog('correct')} onLeave={onLeave} onRematch={() => onRematch(s)} />
+      <main className="scene" ref={main} aria-label={phaseTitle(s)}>
+        <div className="step" key={token}><Scene s={s} send={send} onCorrect={() => setDialog('correct')} onLeave={onLeave} onRematch={() => onRematch(s)} /></div>
       </main>
 
       {s.phase === 'FINISH' && s.outcome?.winner && <Confetti colors={['#ffd166', '#ef7b6c', '#7fd1b0', s.players[s.outcome.winner].color, '#5a63b8']} amount={confettiAmount()} />}
@@ -93,6 +96,7 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
     </div>
   );
 }
+const colors = (c: string) => ({ '--c': c }) as CSSProperties;
 /** Wem die Bühne gerade gehört. Danach richtet sich ihre Farbe. */
 function whoseTurn(s: Session): PlayerId | null {
   if (s.phase === 'FINISH') return s.outcome?.winner ?? null;
@@ -108,8 +112,8 @@ function PauseInfo({ s }: { s: Session }) {
   const { save } = useApp();
   return (
     <>
-      <p>{s.round ? <>Frage {s.round.number}, {phaseTitle(s)}. </> : null}
-        {s.players.p1.name} {liveScores(s).p1}, {s.players.p2.name} {liveScores(s).p2}. {s.players[playerWithRole(s, 'challenger')].name} hat {coinText(s.coins)}.</p>
+      <ScoreLine s={s} scores={liveScores(s)} note={s.round ? `Frage ${s.round.number}` : 'vor der ersten Frage'} />
+      <p>{s.players[playerWithRole(s, 'challenger')].name} hat noch {coinText(s.coins)}.</p>
       {s.phase === 'THINKING' && s.round?.remainingMs != null && <p>Restliche Bedenkzeit: {Math.ceil(s.round.remainingMs / 1000)} Sekunden. Die Uhr steht.</p>}
       <p className="muted">{save === 'saved' ? 'Lokal gesichert.' : save === 'pending' ? 'Speicherung ausstehend …' : 'Speicherung nicht verfügbar. Lass diesen Tab offen.'}</p>
     </>
@@ -125,7 +129,7 @@ function PlayerPanel({ s, id, lit }: { s: Session; id: PlayerId; lit: boolean })
   const noted = s.phase === 'THINKING' && r?.ready[id];
   const summary = s.phase === 'ROUND_SUMMARY';
   return (
-    <section className={`player player-${id}`} style={{ '--c': p.color } as CSSProperties} data-lit={lit} aria-label={p.name}>
+    <section className={`player player-${id}`} style={colors(p.color)} data-lit={lit} aria-label={p.name}>
       <Avatar id={p.avatar} color={p.color} mood={mood} />
       <div className="player-text">
         <h2>{p.name}</h2>
@@ -243,7 +247,7 @@ function Thinking({ s, send }: { s: Session; send: Send }) {
       {r.remainingMs !== null && <Timer s={s} send={send} />}
       <div className="ready-grid">
         {PLAYER_IDS.map((id) => (
-          <button key={id} type="button" className="ready-main" style={{ '--c': s.players[id].color } as CSSProperties} data-done={r.ready[id]} aria-pressed={r.ready[id]} onClick={() => { store.audio.play('ready'); send({ type: 'MARK_READY', player: id }); }}>
+          <button key={id} type="button" className="ready-main" style={colors(s.players[id].color)} data-done={r.ready[id]} aria-pressed={r.ready[id]} onClick={() => { store.audio.play('ready'); send({ type: 'MARK_READY', player: id }); }}>
             <Icon name={r.ready[id] ? 'check' : 'pen'} size={26} /><span><b>{s.players[id].name}</b>{r.ready[id] ? 'ist fertig' : 'Antwort notiert'}</span>
           </button>
         ))}
@@ -267,7 +271,7 @@ function Timer({ s, send }: { s: Session; send: Send }) {
     const t = setInterval(() => {
       const x = now(); setLeft(x);
       const sec = Math.ceil(x / 1000);
-      if (sec !== lastTick) { lastTick = sec; if (sec <= 5 && sec > 0) store.audio.play('tick'); }
+      if (sec !== lastTick) { lastTick = sec; if (sec <= 5 && sec > 0) { store.audio.play('tick'); buzz(store.state.settings.haptics, 10); } }
       if (x === 0 || lastSync - x >= 5000) { lastSync = x; store.dispatch({ type: 'SYNC_TIMER', remainingMs: x }); }
     }, 200);
     return () => { clearInterval(t); store.timerProbe = null; };
@@ -468,7 +472,7 @@ function Finish({ s, onLeave, onRematch }: { s: Session; onLeave: () => void; on
   return (
     <Panel className="finish" title={title} sub={s.outcome!.reason === 'aborted' ? 'Es gibt keinen Sieger.' : `${w ? (s.players[w].role === 'champion' ? 'Die Show ist verteidigt. ' : `${s.players[w].name} übernimmt die Show. `) : ''}Endstand ${s.scores.p1} : ${s.scores.p2}${s.outcome!.reason === 'coins' ? ', alle Münzen verloren' : ''}`}
       actions={<><Button kind="quiet" onClick={onLeave}>Zum Start</Button>{s.committed.length > 0 && <Button kind="quiet" onClick={() => setDetail(true)}>Spielübersicht</Button>}<Button kind="primary" icon="swap" onClick={onRematch}>Revanche</Button></>}>
-      {w && <div className="winner"><Avatar id={s.players[w].avatar} color={s.players[w].color} mood="cheer" /></div>}
+      {w && <div className="winner" style={colors(s.players[w].color)}><Avatar id={s.players[w].avatar} color={s.players[w].color} mood="cheer" /></div>}
       <Moments s={s} />
       {detail && <Dialog title="Spielübersicht" wide onClose={() => setDetail(false)}><Overview s={s} /></Dialog>}
     </Panel>

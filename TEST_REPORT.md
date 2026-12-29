@@ -1,12 +1,12 @@
-# Testbericht, Version 2.2.0
+# Testbericht, Version 2.3.0
 
-Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
+Ausgeführt am 29.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
 | Prüfung | Ergebnis |
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
 | Unit-Tests (`npm test`) | 87 von 87 bestanden |
-| Browsertests (`npm run e2e`) | 35 von 35 bestanden, gegen den Produktions-Build |
+| Browsertests (`npm run e2e`) | 39 von 39 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
 | Update von 1.0.0 auf 2.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
@@ -58,7 +58,8 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 
 Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
 
-- `node tools/fit-questions.mjs` misst alle 177 Fragen auf neun Größen: Fragetext nie verdeckt. Antwortmöglichkeiten brauchen nur auf sehr kleinen Handys vereinzelt Scrollen (667×375 und 320×568).
+- `node tools/fit-questions.mjs` misst alle 177 Fragen auf neun Größen: Frage und Antwortmöglichkeiten sind ohne Scrollen ganz zu sehen (Textgröße „Normal“).
+- Neu in 2.3.0: axe in Hell und Dunkel sowie Browsertests für Helligkeit, Wegwischen von Dialogen und den wachen Bildschirm. Letzterer ist nur mit nachgebildeter Schnittstelle geprüft. Die Vibration ist nicht automatisch geprüft und auf keinem echten Gerät ausprobiert.
 - Moderationskarte in 2.2.0: Antwortflächen zu schmal, Margot im Querformat verdeckt, Punktleiste über den Rollen. Behoben, der Browsertest prüft jetzt auch Breite und Sichtbarkeit.
 - Beim Austausch der Moderationsfigur gingen Regeln für die Spielfiguren verloren, die Punktestrecke zeigte falsche Positionen. Behoben, ein Browsertest prüft die Position.
 - Neue Oberfläche in 2.1.0: Figuren verschwanden auf ihrer eigenen Farbe, Punktzahl und Rolle überlappten am Smartphone, ein Zettel wurde abgeschnitten, im Querformat war der Pause-Knopf verdeckt. Alles behoben. Der Test für verdeckte Knöpfe prüft jetzt auch Kopfzeile und Moderation.
@@ -69,7 +70,7 @@ Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu er
 - Knöpfe zitterten, wenn der Mauszeiger genau auf ihrer Unterkante stand (gefunden für 2.0.0). Die Verschiebung beim Überfahren ist entfernt.
 - „Hat notiert“ und „Antwort notiert“ waren kaum unterscheidbar. Bestätigte Personen heißen jetzt „ist fertig“.
 
-Auf niedrigen Bildschirmen (Smartphone quer) muss man bei langen Fragen scrollen.
+Mit größerer Textgröße kann auf kleinen Bildschirmen Scrollen nötig sein, das ist nicht für alle Fragen gemessen. Bilder im dunklen Design entstehen mit `node tools/screenshots.mjs <Ordner> dunkel`, vier davon liegen als `dunkel-*.jpg` bei.
 
 ## Nicht geprüft
 

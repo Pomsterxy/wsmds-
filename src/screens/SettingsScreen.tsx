@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Host } from '../components/Host';
 import { Button, Choice, Dialog, Page, Slider, Switch } from '../components/ui';
+import { buzz } from '../device';
 import { dictationSupported } from '../moderator/dictation';
 import { germanVoices } from '../moderator/speech';
 import { createBackup, readBackup, restoreBackup, type Backup } from '../storage/backup';
@@ -69,9 +70,11 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
         <Choice label="Ablauf" value={s.pace} options={[['manual', 'Alles antippen'], ['semi', 'Halbautomatisch'], ['swift', 'Zügig']]} onChange={(v) => set({ pace: v })} hint="Halbautomatisch: Ansagen laufen von selbst weiter. Ihr wertet, entscheidet und startet die nächste Frage." />
       </section>
       <section><h2>Darstellung</h2>
+        <Choice label="Helligkeit" value={s.theme} options={[['auto', 'Wie das Gerät'], ['light', 'Hell'], ['dark', 'Dunkel']]} onChange={(v) => set({ theme: v })} />
         <Choice label="Animationen" value={s.motion} options={[['adaptive', 'Passend'], ['subtle', 'Dezent'], ['dynamic', 'Dynamisch'], ['spectacular', 'Spektakulär']]} onChange={(v) => set({ motion: v })} />
         <Switch label="Bewegung reduzieren" hint="Die Systemeinstellung deines Geräts gilt zusätzlich." checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} />
         <Choice label="Textgröße" value={s.textScale} options={[[1, 'Normal'], [1.15, 'Groß'], [1.3, 'Sehr groß']]} onChange={(v) => set({ textScale: v })} />
+        {'vibrate' in navigator && <Switch label="Vibration" hint="Kurzes Tastgefühl bei Entscheidungen, sofern das Gerät es kann." checked={s.haptics} onChange={(v) => { set({ haptics: v }); buzz(v, 22); }} />}
         <Switch label="Hoher Kontrast" checked={s.highContrast} onChange={(v) => set({ highContrast: v })} />
       </section>
       <section><h2>Antworten</h2>

@@ -1,5 +1,17 @@
 # Versionshinweise
 
+## 2.3.0
+
+- Neuer Aufbau: Margot steht in einem durchgehenden Studio hinter dem Spielblatt, der Punktestand schwebt darüber. Im Querformat sind Pulte und Blatt eigene Flächen.
+- Dunkles Design, das der Einstellung des Geräts folgt. Unter „Einstellungen“, „Darstellung“ lässt es sich festlegen.
+- Dialoge kommen am Telefon als Blatt von unten. Sie schließen durch Wegwischen oder Tippen daneben, die Pause nur über ihre Tasten.
+- Der Bildschirm bleibt während der Partie an, sofern Browser und Gerät das zulassen.
+- Kurze Vibration bei Entscheidungen, abschaltbar. iPhones unterstützen das im Browser nicht.
+- Weiche Seitenwechsel, bei denen Margot und die Figuren an ihren neuen Platz wandern
+- Echte Tasten statt unterstrichener Textlinks, Symbole im Startmenü, Einstellungen in Gruppen
+- Spielstand mit Figuren auf der Startseite und in der Pause
+- Frage und alle Antworten passen auf den neun geprüften Größen ohne Scrollen auf den Bildschirm.
+
 ## 2.2.0
 
 - Fragen stehen auf einer Moderationskarte: Die Rückseite zeigt das Thema mit eigener Illustration, dann dreht sie sich zur Frage um.

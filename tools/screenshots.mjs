@@ -1,11 +1,12 @@
-// Erzeugt die Bilder für die visuelle Abnahme. Voraussetzung: npm run build && npm run preview
+// Erzeugt die Bilder für die visuelle Abnahme, mit „dunkel“ als zweitem Argument im dunklen Design. Voraussetzung: npm run build && npm run preview
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 const out = process.argv[2] ?? 'docs/screenshots';
 mkdirSync(out, { recursive: true });
+const colorScheme = process.argv[3] === 'dunkel' ? 'dark' : 'light';
 const b = await chromium.launch();
 await Promise.all([['smartphone', 390, 844], ['desktop', 1280, 800], ['tablet', 820, 1180], ['quer', 844, 390], ['klein', 320, 568]].map(async ([n, width, height]) => {
-  const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: 2, locale: 'de-DE' });
+  const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: 2, locale: 'de-DE', colorScheme });
   p.setDefaultTimeout(8000);
   await p.addInitScript(() => localStorage.getItem('finale.settings.v1') ?? localStorage.setItem('finale.settings.v1', JSON.stringify({ pace: 'manual', thinkingSeconds: 60 })));
   const s = async (x) => { await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${n}-${x}.jpg`, type: 'jpeg', quality: 78 }); };

@@ -4,7 +4,7 @@ Ihr braucht ein Gerät, zwei Stifte und zwei Zettel. Das Gerät steht so, dass b
 
 ## Eine Partie von Anfang bis Ende
 
-1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein. „Ändern“ öffnet die Auswahl von Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Unter „Bedenkzeit, Margots Stil und Ton“ hört ihr mit „Ton testen“, ob euer Gerät eine deutsche Stimme hat.
+1. **Vorbereiten.** „Finale starten“ antippen. Beide geben ihren Namen ein. „Ändern“ öffnet die Auswahl von Farbe und Figur. Legt fest, wer Showmaster ist, oder lasst die Rollen auslosen. Wählt, ob die andere Person 1, 2 oder 3 Münzen bekommt. Unter „Bedenkzeit, Margots Stil und Ton“ hört ihr mit „Ton testen“, ob Margot gut zu hören ist.
 2. **Finale beginnen.** Margot stellt euch vor. Das Intro ist jederzeit überspringbar.
 3. **Frage und Bedenkzeit.** Margot liest vor. Schreibt eure Antwort verdeckt auf und tippt auf „Antwort notiert“. Wer nichts weiß, lässt den Zettel leer, bestätigt trotzdem und lässt sich nichts anmerken.
 4. **Herausforderer zuerst.** Zwei Wege:
@@ -33,6 +33,10 @@ Schätzfragen könnt ihr speichern, im Finale kommen sie aber nicht vor. Unter �
 ## Darstellung
 
 Das helle oder dunkle Design folgt eurem Gerät. Festlegen könnt ihr es unter „Einstellungen“, „Darstellung“, „Helligkeit“. Dort schaltet ihr auch die Vibration ab. Während der Partie bleibt der Bildschirm an, wenn Browser und Gerät das zulassen, in der Pause nicht.
+
+## Margots Stimme
+
+Margot spricht mit einer KI-Stimme, die fest aufgenommen ist. Beim ersten Besuch mit Internet speichert das Gerät die Aufnahmen im Hintergrund, danach geht es ohne. Den Stand seht ihr unter „Einstellungen“, „Stimme“. Dort stellt ihr auch das Tempo ein oder wählt stattdessen die Stimme eures Geräts. Eure Namen stehen in der Sprechblase, gesprochen heißt ihr „Showmaster“ und „Herausforderer“. Eigene Fragen liest immer die Gerätestimme vor.
 
 ## Daten
 

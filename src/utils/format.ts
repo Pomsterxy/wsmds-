@@ -6,6 +6,9 @@ export function formatAnswer(q: Question): string {
   const base = typeof q.correctAnswer === 'number' ? formatNumber(q.correctAnswer, isYear(q)) : q.correctAnswer;
   return q.unit ? `${base} ${q.unit}` : base;
 }
+export const optionText = (q: Question) => (q.options ?? []).map((o, i) => `${'ABCDEF'[i]}: ${o.text}.`).join(' ');
+/** Die Reihenfolge wird je Partie gemischt, deshalb sind Buchstabe und Antwort eigene Aufnahmen. */
+export const optionParts = (q: Question) => (q.options ?? []).flatMap((o, i) => [`${'ABCDEF'[i]}.`, `${o.text}.`]);
 export const formatDate = (t: number) => new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' }).format(t);
 export function download(name: string, text: string, type = 'application/json') {
   const url = URL.createObjectURL(new Blob([text], { type }));

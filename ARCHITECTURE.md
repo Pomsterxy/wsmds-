@@ -8,13 +8,13 @@ React und TypeScript, gebaut mit Vite. Es gibt keinen Server. Die Spiellogik ist
 |---|---|
 | `src/game` | Regelwerk, Zustandsmaschine (`engine.ts`), Antwortprüfung, Fragenauswahl. Reine Funktionen ohne Browserzugriff |
 | `src/questions` | Grundfragen, Prüfung, Import und Export |
-| `src/moderator` | Textvarianten, Sprachausgabe, optionale Spracheingabe |
-| `src/audio` | Musik und Effekte, live mit WebAudio erzeugt |
+| `src/moderator` | Textvarianten, Sprachausgabe (`recorded.ts`: Aufnahmen, `speech.ts`: Ablauf und Gerätestimme), optionale Spracheingabe |
+| `src/audio` | Musik und Effekte, live mit WebAudio erzeugt, Tempo der Aufnahmen |
 | `src/storage` | IndexedDB, Einstellungen, Sicherung, Tab-Sperre |
 | `src/pwa` | Service Worker und Update-Ablauf |
 | `src/store.ts` | Verbindet Logik, Speicher und Ausgabe |
 | `src/screens`, `src/components`, `src/styles` | Oberfläche |
-| `tools` | Fragenprüfung, Balance-Rechnung, Symbole, Bilder |
+| `tools` | Fragenprüfung, Balance-Rechnung, Symbole, Bilder, Stimmaufnahmen (`tools/voice/build.sh`) |
 
 ## Datenfluss
 

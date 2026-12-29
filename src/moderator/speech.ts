@@ -2,9 +2,9 @@
 export interface SpeechOptions { rate: number; volume: number; voiceURI: string | null }
 export interface SpeechProvider {
   readonly id: string;
-  available(o: SpeechOptions): boolean;
+  available(o: SpeechOptions, parts?: string[]): boolean;
   /** Löst nach dem Sprechen auf, wirft bei Fehlern, endet sofort bei Abbruch. */
-  speak(text: string, o: SpeechOptions, signal: AbortSignal): Promise<void>;
+  speak(text: string, o: SpeechOptions, signal: AbortSignal, parts?: string[]): Promise<void>;
 }
 
 const wait = (ms: number, signal: AbortSignal) => new Promise<void>((resolve) => {
@@ -61,7 +61,20 @@ export const deviceProvider: SpeechProvider = {
   },
 };
 
-export interface Line { text: string; kind?: 'say' | 'question' }
+/** Nimmt den zweiten Provider, wenn der erste diesen Satz nicht hat oder scheitert. */
+export const chain = (first: SpeechProvider, second: SpeechProvider): SpeechProvider => ({
+  id: `${first.id}+${second.id}`,
+  available: (o, parts) => first.available(o, parts) || second.available(o, parts),
+  async speak(text, o, signal, parts) {
+    if (first.available(o, parts)) {
+      try { return await first.speak(text, o, signal, parts); } catch (e) { if (signal.aborted) return; if (!second.available(o, parts)) throw e; }
+    }
+    return second.speak(text, o, signal, parts);
+  },
+});
+
+/** `spoken` sind die Sätze ohne Namen, für die es Aufnahmen gibt. Fehlt es, gilt der Text selbst. */
+export interface Line { text: string; spoken?: string[]; kind?: 'say' | 'question' }
 export interface SpeechState { speaking: boolean; line: Line | null; failed: boolean }
 
 /** Höchstens eine Sequenz gleichzeitig. Eine neue Sequenz bricht die alte ab, späte Rückrufe laufen ins Leere. */
@@ -81,7 +94,8 @@ export class SpeechController {
     this.abort = ctrl;
     const { signal } = ctrl;
     for (const line of lines) {
-      const audible = o.enabled && !this.state.failed && this.provider.available(o);
+      const parts = line.spoken ?? [line.text];
+      const audible = o.enabled && !this.state.failed && this.provider.available(o, parts);
       this.set({ line, speaking: true });
       if (audible) this.onDuck(true);
       const limit = new AbortController();
@@ -90,7 +104,7 @@ export class SpeechController {
       let timedOut = false;
       const timer = setTimeout(() => { timedOut = true; stop(); }, this.timeout(line.text, o.rate));
       try {
-        await (audible ? this.provider : this.fallback).speak(line.text, o, limit.signal);
+        await (audible ? this.provider : this.fallback).speak(line.text, o, limit.signal, parts);
         if (timedOut && audible) throw new Error('Zeitüberschreitung');
       } catch {
         if (!signal.aborted) {

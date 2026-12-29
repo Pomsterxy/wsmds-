@@ -1,8 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AudioManager } from '../../src/audio/audioManager';
+import { existsSync, readFileSync } from 'node:fs';
+import { stretchSamples } from '../../src/audio/stretch';
+import { STANDARD_RULES } from '../../src/game/rules';
+import { allClips } from '../../src/moderator/clips';
+import index from '../../src/moderator/clips.json';
+import { hasClips } from '../../src/moderator/recorded';
+import base from '../../src/questions/base-questions.json';
+import type { Question } from '../../src/questions/types';
+import { formatAnswer, optionParts } from '../../src/utils/format';
 import { Dialogue, SCRIPT, type ModEvent } from '../../src/moderator/dialogue';
 import { remarkChallenger, remarkChampion, remarkDoubt, remarkFinish, remarkRound, remarkSummary } from '../../src/moderator/remarks';
-import { defaultVoice, SpeechController, type SpeechProvider } from '../../src/moderator/speech';
+import { chain, defaultVoice, SpeechController, type SpeechProvider } from '../../src/moderator/speech';
 import { checkChallenger, nextRound, playRound, run, start, toLocked } from './helpers';
 
 const vars = Object.fromEntries(['champion', 'challenger', 'coins', 'target', 'who', 'n', 'category', 'solution', 'high', 'low', 'leader', 'trailer', 'gap'].map((k) => [k, k]));
@@ -11,7 +20,7 @@ describe('Moderationstexte', () => {
     expect(Object.values(SCRIPT).filter((l) => l.plain.length > 1).length).toBeGreaterThanOrEqual(12);
     for (const persona of ['adaptive', 'professional', 'humorous', 'dramatic'] as const) for (const e of Object.keys(SCRIPT) as ModEvent[]) {
       const d = new Dialogue(); let prev = '';
-      for (let i = 0; i < 30; i++) { const l = d.line(e, vars, { persona, humor: 'high', tense: i % 2 === 0 }); expect(l).not.toBe(prev); expect(l).not.toMatch(/[{}]/); prev = l; }
+      for (let i = 0; i < 30; i++) { const l = d.line(e, vars, { persona, humor: 'high', tense: i % 2 === 0 }).text; expect(l).not.toBe(prev); expect(l).not.toMatch(/[{}]/); prev = l; }
     }
   });
   it('fehlende Werte fallen auf, statt etwas zu erfinden', () => expect(() => new Dialogue().line('winnerChampion', {}, { persona: 'professional', humor: 'low', tense: false })).toThrow());
@@ -57,6 +66,59 @@ it('T22: defekter Audio-Kontext wirft nie', () => {
   const a = new AudioManager();
   expect(() => { a.unlock(); a.play('win'); a.setBed('calm'); a.duck(true); a.silence(); a.setLevels({ on: false, master: 1, effects: 1, music: 1 }); }).not.toThrow();
   vi.unstubAllGlobals();
+});
+describe('Margots aufgenommene Stimme', () => {
+  const questions = base as unknown as Question[];
+  const mara = { name: 'Mara', role: 'champion' as const }, jonte = { name: 'Jonte', role: 'challenger' as const };
+  it('für jeden gesprochenen Satz gibt es eine Aufnahme', () => {
+    expect(allClips(questions, STANDARD_RULES.targetPoints).filter((c) => !hasClips([c.text])).map((c) => c.text)).toEqual([]);
+  });
+  it('jede Zeile, die Margot im Spiel sagen kann, ist aufgenommen, unabhängig von den Namen', () => {
+    const d = new Dialogue(), missing = new Set<string>();
+    for (const q of questions.filter((x) => x.type !== 'estimate')) {
+      const v = { champion: mara, challenger: jonte, who: jonte, leader: jonte, trailer: mara, high: 4, low: 1, gap: 3, n: 3, target: 5, coins: 'drei Münzen', category: q.category, solution: formatAnswer(q) };
+      for (const e of Object.keys(SCRIPT) as ModEvent[]) for (const persona of ['professional', 'humorous', 'dramatic'] as const) {
+        const l = d.line(e, v, { persona, humor: 'high', tense: false });
+        if (!hasClips(l.spoken)) missing.add(l.text);
+        expect(l.spoken.join(' ')).not.toMatch(/Mara|Jonte|[{}]/);
+      }
+      // Antworten werden je Partie gemischt, jede Reihenfolge muss sprechbar sein.
+      for (const part of [optionParts(q), optionParts({ ...q, options: [...(q.options ?? [])].reverse() })]) if (part.length && !hasClips(part)) missing.add(part.join(' '));
+    }
+    expect([...missing]).toEqual([]);
+  });
+  it('zeigt Namen, spricht Rollen mit richtigem Artikel', () => {
+    const d = new Dialogue(() => 0);
+    expect(d.line('trusted', { champion: mara, challenger: jonte }, { persona: 'professional', humor: 'low', tense: false })).toEqual({ text: 'Geglaubt. Punkt für Mara.', spoken: ['Geglaubt.', 'Punkt für den Showmaster.'] });
+    expect(d.line('winnerChampion', { champion: mara, challenger: jonte }, { persona: 'professional', humor: 'low', tense: false }).spoken[0]).toBe('Die Show bleibt beim Showmaster.');
+  });
+  it('die Pakete passen zum Verzeichnis', () => {
+    const files = index.packs.map((p) => { expect(existsSync(`public/stimme/${p}`)).toBe(true); return readFileSync(`public/stimme/${p}`); });
+    expect(files.reduce((n, f) => n + f.length, 0)).toBe(index.bytes);
+    for (const [pack, offset, length] of Object.values(index.clips) as [number, number, number][]) {
+      expect(files[pack]!.readUInt16BE(offset) & 0xffe0).toBe(0xffe0);
+      expect(offset + length).toBeLessThanOrEqual(files[pack]!.length);
+    }
+  });
+  it('übergibt an die Gerätestimme, wenn eine Aufnahme fehlt oder scheitert', async () => {
+    const said: string[] = [];
+    const device: SpeechProvider = { id: 'd', available: () => true, speak: async (t) => { said.push(t); } };
+    const broken: SpeechProvider = { id: 'r', available: (_o, parts) => parts![0] !== 'eigene Frage', speak: async () => { throw new Error('kaputt'); } };
+    const c = new SpeechController(chain(broken, device), instant);
+    await c.run([{ text: 'eigene Frage' }, { text: 'Hallo Mara.', spoken: ['Hallo.'] }], opts);
+    expect(said).toEqual(['eigene Frage', 'Hallo Mara.']);
+    expect(c.state.failed).toBe(false);
+  });
+  it('ändert das Tempo, aber nicht die Tonhöhe', () => {
+    const rate = 32000, x = Float32Array.from({ length: rate }, (_, i) => Math.sin((2 * Math.PI * 200 * i) / rate));
+    for (const speed of [0.7, 1.4]) {
+      const y = stretchSamples(x, speed, rate);
+      expect(y.length).toBeCloseTo(rate / speed, -1);
+      const mid = y.slice(3200, y.length - 3200);
+      let up = 0; for (let i = 1; i < mid.length; i++) if (mid[i - 1]! < 0 && mid[i]! >= 0) up += 1;
+      expect(Math.abs((up * rate) / mid.length - 200)).toBeLessThan(6);
+    }
+  });
 });
 describe('Spracheingabe', () => {
   it('T21: stumme Erkennung endet von selbst, späte Ergebnisse zählen nicht', async () => {

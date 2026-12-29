@@ -14,10 +14,12 @@ function serviceWorker(): Plugin {
     closeBundle() {
       if (!existsSync(dir)) return;
       const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && f.name !== 'sw.js').map((f) => relative(dir, join(f.parentPath, f.name)).replaceAll('\\', '/')).sort();
+      // Die Aufnahmen tragen ihren Inhalts-Hash im Namen und liegen in einem eigenen Cache, der Updates übersteht.
+      const isVoice = (f: string) => f.startsWith('stimme/'), core = files.filter((f) => !isVoice(f));
       const template = readFileSync('src/pwa/sw.template.js', 'utf8');
       const hash = createHash('sha256').update(template);
-      for (const f of files) hash.update(f).update(readFileSync(join(dir, f)));
-      writeFileSync(join(dir, 'sw.js'), template.replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(files)));
+      for (const f of files) { hash.update(f); if (!isVoice(f)) hash.update(readFileSync(join(dir, f))); }
+      writeFileSync(join(dir, 'sw.js'), template.replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(core)).replace('__VOICE__', JSON.stringify(files.filter(isVoice))));
     },
   };
 }

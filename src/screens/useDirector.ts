@@ -3,10 +3,11 @@ import type { Bed, Effect } from '../audio/audioManager';
 import type { HostLook, HostMood } from '../components/Host';
 import { lastDelta, liveScores, playerWithRole, type Action, type Phase, type PlayerId, type Session } from '../game/engine';
 import type { ModEvent, Vars } from '../moderator/dialogue';
-import { remarkChallenger, remarkChampion, remarkDoubt, remarkFinish, remarkRound, remarkSummary, type Remark } from '../moderator/remarks';
+import { person, remarkChallenger, remarkChampion, remarkDoubt, remarkFinish, remarkRound, remarkSummary, type Remark } from '../moderator/remarks';
+import { recordedProvider } from '../moderator/recorded';
 import type { Line } from '../moderator/speech';
 import { stepToken, store } from '../store';
-import { formatAnswer } from '../utils/format';
+import { formatAnswer, optionParts, optionText } from '../utils/format';
 
 /*
  * Die Regie verbindet Spielzustand mit Moderation und Ton. Sie liest nur geprüfte Werte aus
@@ -37,12 +38,11 @@ interface Cue { lines: Line[]; effect?: Effect; bed: Bed; auto?: Action; delay?:
 function cueFor(s: Session): Cue {
   const { settings } = store.state;
   const champ = playerWithRole(s, 'champion'), chal = playerWithRole(s, 'challenger');
-  const name = (id: 'p1' | 'p2') => s.players[id].name;
   const vars: Vars = {
-    champion: name(champ), challenger: name(chal), coins: coinText(s.rules.coins), target: s.rules.targetPoints, n: s.round?.number ?? 1, category: s.round?.question.category ?? '',
+    champion: person(s, champ), challenger: person(s, chal), coins: coinText(s.rules.coins), target: s.rules.targetPoints, n: s.round?.number ?? 1, category: s.round?.question.category ?? '',
   };
   const ctx = { persona: settings.persona, humor: settings.humor, tense: isTense(s) };
-  const say = (e: ModEvent, extra: Vars = {}): Line => ({ text: store.dialogue.line(e, { ...vars, ...extra }, ctx) });
+  const say = (e: ModEvent, extra: Vars = {}): Line => store.dialogue.line(e, { ...vars, ...extra }, ctx);
   const tell = (x: Remark): Line => say(x.event, x.vars);
   const semi = settings.pace !== 'manual', swift = settings.pace === 'swift';
   const bed: Bed = isTense(s) ? 'tension' : 'calm';
@@ -52,14 +52,14 @@ function cueFor(s: Session): Cue {
     case 'ROUND_PREPARE': return { lines: [tell(remarkRound(s))], effect: 'next', bed, ...(semi ? { auto: { type: 'ROUND_READY' }, delay: 250 } : {}) };
     case 'QUESTION_PRESENT': {
       const q = r!.question;
-      const options = q.options && settings.readOptions ? [{ text: q.options.map((o, i) => `${'ABCDEF'[i]}: ${o.text}.`).join(' '), kind: 'question' as const }] : [];
+      const options = q.options && settings.readOptions ? [{ text: optionText(q), spoken: optionParts(q), kind: 'question' as const }] : [];
       return { lines: [{ text: q.prompt, kind: 'question' }, ...options], effect: 'question', bed: null, ...(semi ? { auto: { type: 'QUESTION_READ' }, delay: 200 } : {}) };
     }
     case 'THINKING': return { lines: [say(r!.number === 1 ? 'thinkFirst' : 'think')], bed };
     case 'ANSWERS_LOCKED': return { lines: [say('locked')], effect: 'locked', bed: 'calm' };
-    case 'CAPTURE': return r!.turn === 'champion' ? { lines: [say('coinPlayed')], effect: 'risk', bed: 'tension' } : { lines: [say('capture', { who: name(chal) })], bed: 'calm' };
-    case 'EVALUATE': return { lines: [r!.mode === 'capture' ? say('checking') : r!.turn === 'champion' ? say('coinPlayed') : say('showSlip', { who: name(chal) })], effect: r!.turn === 'champion' && r!.mode === 'quick' ? 'risk' : 'reveal', bed: 'tension', auto: { type: 'EVALUATION_SHOWN' }, delay: 500 };
-    case 'CONFIRM': return { lines: [r!.mode === 'capture' ? say('unsure') : say(r!.turn === 'champion' ? 'compareHost' : 'compare', { who: name(playerWithRole(s, r!.turn)), solution: formatAnswer(r!.question) })], bed: 'calm' };
+    case 'CAPTURE': return r!.turn === 'champion' ? { lines: [say('coinPlayed')], effect: 'risk', bed: 'tension' } : { lines: [say('capture', { who: person(s, chal) })], bed: 'calm' };
+    case 'EVALUATE': return { lines: [r!.mode === 'capture' ? say('checking') : r!.turn === 'champion' ? say('coinPlayed') : say('showSlip', { who: person(s, chal) })], effect: r!.turn === 'champion' && r!.mode === 'quick' ? 'risk' : 'reveal', bed: 'tension', auto: { type: 'EVALUATION_SHOWN' }, delay: 500 };
+    case 'CONFIRM': return { lines: [r!.mode === 'capture' ? say('unsure') : say(r!.turn === 'champion' ? 'compareHost' : 'compare', { who: person(s, playerWithRole(s, r!.turn)), solution: formatAnswer(r!.question) })], bed: 'calm' };
     case 'QUESTION_REPLACEMENT': return { lines: [say('replacement')], bed: null };
     case 'REVEAL': {
       // Von Hand gewertete Antworten sind schon bestätigt. Vorschläge der App bleiben stehen, bis jemand zustimmt.
@@ -87,6 +87,8 @@ export function useDirector(session: Session, blocked: boolean) {
     if (halted) return;
     const cue = cueFor(session);
     const { settings } = store.state;
+    // Die Aufnahmen zur Frage laden, während das Thema angesagt wird.
+    if (session.round) recordedProvider.preload([session.round.question.prompt]);
     let live = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let applause: ReturnType<typeof setTimeout> | undefined;

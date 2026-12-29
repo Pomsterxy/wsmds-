@@ -1,5 +1,6 @@
 /*
- * Alle Klänge entstehen zur Laufzeit aus Oszillatoren und Rauschen. Es gibt keine Audiodateien.
+ * Musik und Effekte entstehen zur Laufzeit aus Oszillatoren und Rauschen. Aufgenommen ist nur Margots
+ * Stimme, siehe moderator/recorded.ts.
  * Jeder Fehler wird abgefangen: Ohne Ton bleibt das Spiel vollständig bedienbar.
  */
 export type Effect = 'intro' | 'question' | 'tick' | 'ready' | 'locked' | 'reveal' | 'correct' | 'wrong' | 'risk' | 'next' | 'win' | 'applause';
@@ -14,6 +15,7 @@ const BEDS: Record<'calm' | 'tension', { chords: number[][]; step: number; type:
 
 export class AudioManager {
   private ctx: AudioContext | null = null;
+  private limiter!: DynamicsCompressorNode;
   private master!: GainNode;
   private fx!: GainNode;
   private music!: GainNode;
@@ -32,7 +34,7 @@ export class AudioManager {
     try {
       if (!this.ctx) {
         const c = new AudioContext();
-        const limiter = c.createDynamicsCompressor();
+        const limiter = this.limiter = c.createDynamicsCompressor();
         limiter.threshold.value = -14; limiter.ratio.value = 12; limiter.attack.value = 0.003;
         this.master = c.createGain(); this.fx = c.createGain(); this.music = c.createGain(); this.duckNode = c.createGain();
         this.fx.connect(this.master); this.music.connect(this.duckNode); this.duckNode.connect(this.master);
@@ -42,6 +44,11 @@ export class AudioManager {
       }
       if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => undefined);
     } catch { this.broken = true; }
+  }
+  /** Ausgang für Margots Stimme. Sie hängt nicht an der Lautstärke von Musik und Effekten. */
+  voice(): { ctx: AudioContext; out: AudioNode } | null {
+    this.unlock();
+    return this.ctx && !this.broken ? { ctx: this.ctx, out: this.limiter } : null;
   }
   private safely(f: (c: AudioContext) => void) {
     if (!this.ctx || this.broken) return;

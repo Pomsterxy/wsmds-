@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { begin, btn, note, phase, quickRound, score, settings, toThinking } from './helpers';
 
 test('T30 T43: offline neu laden und spielen', async ({ page, context }) => {
@@ -41,7 +41,7 @@ test('T31: Update wartet, bis die Partie verlassen ist', async ({ browser }) => 
   await page.getByRole('button', { name: 'Jetzt aktualisieren' }).click();
   await expect.poll(() => loads).toBeGreaterThan(0);
   await expect(btn(page, 'Spiel fortsetzen')).toBeVisible();
-  expect(await page.evaluate(() => caches.keys())).toEqual(['finale-neu']);
+  expect((await page.evaluate(() => caches.keys())).filter((k) => k !== 'margot-stimme')).toEqual(['finale-neu']);
   await ctx.close(); server.close();
 });
 
@@ -74,7 +74,7 @@ const fakeVoice = (mode: 'ok' | 'stumm') => `
   Object.defineProperty(window, 'speechSynthesis', { value: synth }); window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };`;
 test('T04 T17 T38: Sprache nie doppelt, Abbruch und Neuladen sicher, Stumm wirkt', async ({ page }) => {
   await page.addInitScript(fakeVoice('ok'));
-  await begin(page);
+  await begin(page, { voiceURI: 'device' });
   await btn(page, 'Weiter').click();
   const prompt = (await page.getByRole('heading', { level: 1 }).textContent())!;
   await expect.poll(() => page.evaluate(() => (window as never as { __said: string[] }).__said)).toContain(prompt);
@@ -94,8 +94,57 @@ test('T04 T17 T38: Sprache nie doppelt, Abbruch und Neuladen sicher, Stumm wirkt
 });
 test('T19: stumme Gerätestimme blockiert nichts', async ({ page }) => {
   await page.addInitScript(fakeVoice('stumm'));
-  await begin(page, { pace: 'semi' });
+  await begin(page, { pace: 'semi', voiceURI: 'device' });
   await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'THINKING', { timeout: 20_000 });
+});
+/** Zählt, was über WebAudio als Aufnahme startet, und misst, ob wirklich etwas klingt. */
+const watchClips = () => {
+  const w = window as never as { __clips: { seconds: number; peak: number }[]; __stops: number }; w.__clips = []; w.__stops = 0;
+  const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
+  AudioBufferSourceNode.prototype.start = function (...a: number[]) { const b = this.buffer!; if (b.duration > 0.2) w.__clips.push({ seconds: b.duration, peak: b.getChannelData(0).reduce((m, x) => Math.max(m, Math.abs(x)), 0) }); start.apply(this, a as [number]); };
+  AudioBufferSourceNode.prototype.stop = function (...a: number[]) { if ((this.buffer?.duration ?? 0) > 0.2) w.__stops += 1; stop.apply(this, a as [number]); };
+};
+const clips = (page: Page) => page.evaluate(() => (window as never as { __clips: { seconds: number; peak: number }[] }).__clips);
+test('Margot spricht mit ihrer Aufnahme, zeigt Namen und lässt sich unterbrechen', async ({ page }) => {
+  await page.addInitScript(fakeVoice('ok')); await page.addInitScript(watchClips);
+  await begin(page);
+  await btn(page, 'Weiter').click(); await phase(page, 'QUESTION_PRESENT');
+  const before = (await clips(page)).length;
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
+  for (const c of await clips(page)) { expect(c.seconds).toBeLessThan(15); expect(c.peak).toBeGreaterThan(0.1); }
+  await btn(page, /Vorlesen überspringen|Bedenkzeit starten/).click(); await phase(page, 'THINKING');
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(before);
+  await btn(page, 'Pause').click();
+  expect(await page.evaluate(() => (window as never as { __stops: number }).__stops)).toBeGreaterThan(0);
+  await btn(page, 'Weiterspielen').click();
+  await note(page); await expect(page.locator('.bubble')).toContainText('Jonte');
+  // Die Gerätestimme kommt bei mitgelieferten Fragen nie dazu.
+  expect(await page.evaluate(() => (window as never as { __said: string[] }).__said)).toEqual([]);
+});
+test('Halbautomatik wartet, bis die Aufnahme zu Ende gesprochen ist', async ({ page }) => {
+  await page.addInitScript(watchClips);
+  await begin(page, { pace: 'semi', readOptions: false });
+  await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'QUESTION_PRESENT', { timeout: 15_000 });
+  const from = Date.now();
+  await expect(page.locator('.stage')).toHaveAttribute('data-phase', 'THINKING', { timeout: 20_000 });
+  expect(Date.now() - from).toBeGreaterThan(1200);
+});
+test('Aufnahmen werden gespeichert und klingen auch ohne Netz', async ({ page, context }) => {
+  await page.addInitScript(watchClips);
+  await settings(page); await page.goto('./#/einstellungen');
+  await expect(page.getByText('auf diesem Gerät gespeichert')).toBeVisible({ timeout: 20_000 });
+  await context.setOffline(true); await page.reload();
+  await btn(page, 'Ton testen').click();
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
+});
+test('fehlen die Aufnahmen, spricht die Gerätestimme', async ({ page }) => {
+  await page.route('**/stimme/**', (r) => r.abort());
+  await page.addInitScript(() => Object.defineProperty(navigator, 'serviceWorker', { value: undefined }));
+  await page.addInitScript(fakeVoice('ok'));
+  await begin(page);
+  await btn(page, 'Weiter').click();
+  const prompt = (await page.getByRole('heading', { level: 1 }).textContent())!;
+  await expect.poll(() => page.evaluate(() => (window as never as { __said: string[] }).__said)).toContain(prompt);
 });
 test('T21: verweigertes Mikrofon führt zur Texteingabe', async ({ page }) => {
   await page.addInitScript(() => { const w = window as never as { SpeechRecognition: unknown; webkitSpeechRecognition: unknown }; w.SpeechRecognition = w.webkitSpeechRecognition = class { onerror?: (e: { error: string }) => void; onend?: () => void; start() { setTimeout(() => { this.onerror?.({ error: 'not-allowed' }); this.onend?.(); }, 50); } stop() {} abort() {} }; });

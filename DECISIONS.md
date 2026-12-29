@@ -11,6 +11,9 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Aufbau der Bühne | Ein Studio als Hintergrund, davor ein Blatt mit Inhalt und Tasten | Ersetzt gestapelte Farbbalken, hält Handlungen in Daumennähe |
 | Dunkles Design | Folgt dem Gerät, abendliches Indigo statt Schwarz. Zettel, Münzen und Spielerfarben bleiben hell | Blendet abends nicht. Hell bleibt die pastellfarbene Grundgestaltung aus dem Master-Prompt |
 | Bildschirm und Vibration | Wake Lock und Vibration API, beide ohne Meldung übergangen, wenn sie fehlen | Beim Schreiben auf Papier berührt niemand das Gerät, der Bildschirm ginge sonst aus |
+| Stimme | Vorab mit Supertonic 3 erzeugt (Stimme F4), als MP3 beigelegt. Gerätestimme nur für eigene Fragen und als Ersatz | Gerätestimmen klingen je nach Gerät blechern oder fehlen. Ein Online-Dienst bräuchte einen Schlüssel und Internet, das Modell im Browser über 100 MB |
+| Namen in der Sprache | Gesprochen „Showmaster“ und „Herausforderer“, sichtbar der Name | Zwei verschiedene Stimmen in einem Satz klängen schlechter als eine Rolle |
+| Aufnahmen offline | Eigener Cache, lädt nach der App und übersteht Updates | Die App ist schnell startbereit, ein Update lädt die Stimme nicht neu |
 | Wertung mit einem Tipp | „Richtig“ oder „Falsch“ gilt sofort, Ändern bleibt in der Auflösung und im Zwischenstand möglich | Zwei Bestätigungen hintereinander hielten nur auf |
 | Schriften | Gabarito und Atkinson Hyperlegible Next, lokal gebündelt | Gut lesbar auf Distanz, freie Lizenz, keine Fremdanfragen |
 | Ton | Alles mit WebAudio erzeugt | Keine Lizenzfragen, keine Dateien, offline |
@@ -31,7 +34,7 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Punkt | Stand |
 |---|---|
 | Online-KI-Stimme, KI-Fragengenerator | Nicht enthalten. Es war kein Anbieter vorgegeben, und es wird keine Anbindung vorgetäuscht. Ein sicherer Schlüssel bräuchte zudem einen eigenen Server |
-| Eigene Sprachaufnahmen | Nicht enthalten, nur erzeugte Effekte |
+| Eigene Sprachaufnahmen | Vorab mit einer KI-Stimme erzeugt, keine Aufnahmen echter Menschen |
 | XLSX-Import | Nicht enthalten. CSV UTF-8 aus Excel funktioniert |
 | Sprachpause | Pause bricht den Satz ab, beim Fortsetzen folgt eine neue Ansage |
 | Mundbewegung | Ungefähr im Sprechrhythmus, keine echte Lippensynchronität |

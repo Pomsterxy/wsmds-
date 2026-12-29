@@ -3,7 +3,9 @@ import { Host } from '../components/Host';
 import { Button, Choice, Dialog, Page, Slider, Switch } from '../components/ui';
 import { buzz } from '../device';
 import { dictationSupported } from '../moderator/dictation';
+import { VOICE_BYTES } from '../moderator/recorded';
 import { germanVoices } from '../moderator/speech';
+import { fetchVoice, usePwa } from '../pwa/register';
 import { createBackup, readBackup, restoreBackup, type Backup } from '../storage/backup';
 import type { DataKind } from '../storage/persistence';
 import { store, useApp, useSpeech } from '../store';
@@ -33,10 +35,21 @@ export function TestVoice() {
         <Button icon={on ? 'close' : 'sound'} onClick={() => {
           if (on) { store.speech.cancel(); return; }
           store.audio.unlock(); store.audio.play('question'); store.speech.retry();
-          void store.speech.run([{ text: store.dialogue.line('test', {}, { persona: settings.persona, humor: settings.humor, tense: false }) }], { enabled: settings.speechOn, rate: settings.rate, volume: settings.speechVolume, voiceURI: settings.voiceURI });
+          void store.speech.run([store.dialogue.line('test', {}, { persona: settings.persona, humor: settings.humor, tense: false })], { enabled: settings.speechOn, rate: settings.rate, volume: settings.speechVolume, voiceURI: settings.voiceURI });
         }}>{on ? 'Test beenden' : 'Ton testen'}</Button>
-        <p role="status">{on ? speech.line?.text : speech.failed ? 'Die Gerätestimme antwortet nicht. Margot spricht im Textmodus.' : !settings.speechOn ? 'Die Stimme ist ausgeschaltet. Margot spricht im Textmodus.' : voices.length ? '' : 'Auf diesem Gerät ist keine deutsche Stimme verfügbar. Margot spricht im Textmodus.'}</p>
+        <p role="status">{on ? speech.line?.text : speech.failed ? 'Der Ton antwortet nicht. Margot spricht im Textmodus.' : !settings.speechOn ? 'Die Stimme ist ausgeschaltet. Margot spricht im Textmodus.' : voices.length || settings.voiceURI === null ? '' : 'Auf diesem Gerät ist keine deutsche Stimme verfügbar. Margot spricht im Textmodus.'}</p>
       </div>
+    </div>
+  );
+}
+
+function VoiceStatus() {
+  const { voice } = usePwa();
+  const size = `${Math.round(VOICE_BYTES / 1e6)} MB`;
+  return (
+    <div className="voice-status">
+      <p className="muted" role="status">Margots Stimme ist mit einer KI erzeugt und fest aufgenommen. {voice === 'ready' ? 'Sie ist auf diesem Gerät gespeichert und spricht auch ohne Internet.' : voice === 'loading' ? `Die Aufnahmen werden gespeichert (${size}).` : 'Eigene Fragen liest die Stimme des Geräts vor.'}</p>
+      {(voice === 'idle' || voice === 'failed') && 'serviceWorker' in navigator && navigator.serviceWorker.controller && <Button kind="quiet" onClick={() => fetchVoice(true)}>{voice === 'failed' ? 'Speichern erneut versuchen' : `Für offline speichern (${size})`}</Button>}
     </div>
   );
 }
@@ -52,10 +65,11 @@ export function SettingsPanel({ inGame = false }: { inGame?: boolean }) {
     <div className="settings">
       <section><h2>Stimme</h2>
         <Switch label="Margot spricht" hint="Alles Gesagte erscheint immer auch als Text." checked={s.speechOn} onChange={(v) => set({ speechOn: v })} />
-        {voices.length > 0 && <label className="row field-row"><span>Stimme</span><select value={s.voiceURI ?? ''} onChange={(e) => set({ voiceURI: e.target.value || null })}><option value="">Automatisch</option>{voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}{v.localService ? '' : ' (braucht Internet)'}</option>)}</select></label>}
+        {voices.length > 0 && <label className="row field-row"><span>Stimme</span><select value={s.voiceURI ?? ''} onChange={(e) => set({ voiceURI: e.target.value || null })}><option value="">Margot (aufgenommen)</option><option value="device">Stimme des Geräts</option>{voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}{v.localService ? '' : ' (braucht Internet)'}</option>)}</select></label>}
         <Slider label="Tempo" value={s.rate} min={0.6} max={1.5} onChange={(v) => set({ rate: v })} format={(v) => `${v.toFixed(2).replace('.', ',')}×`} />
         <Slider label="Lautstärke der Stimme" value={s.speechVolume} min={0} max={1} onChange={(v) => set({ speechVolume: v })} format={percent} />
         <Switch label="Antwortoptionen vorlesen" checked={s.readOptions} onChange={(v) => set({ readOptions: v })} />
+        <VoiceStatus />
         <TestVoice />
       </section>
       <section><h2>Klang</h2>

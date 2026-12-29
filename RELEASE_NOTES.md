@@ -1,5 +1,14 @@
 # Versionshinweise
 
+## 2.4.0
+
+- Margot hat eine eigene, natürlich klingende Stimme. Moderation, mitgelieferte Fragen, Antworten, Lösungen und Erklärungen sind vorab aufgenommen und klingen auf jedem Gerät gleich.
+- Die Stimme ist mit einer KI erzeugt. Beim Spielen werden keine Texte ins Internet geschickt.
+- Die Aufnahmen werden im Hintergrund gespeichert und funktionieren dann auch ohne Internet.
+- Namen erscheinen in der Sprechblase. Gesprochen sagt Margot „Showmaster“ und „Herausforderer“, weil sich Namen nicht vorab aufnehmen lassen.
+- Eigene Fragen liest weiterhin die Stimme des Geräts vor. Unter „Einstellungen“, „Stimme“ lässt sie sich auch für alles auswählen.
+- Das Sprechtempo lässt sich ändern, ohne dass die Stimme höher oder tiefer wird.
+
 ## 2.3.0
 
 - Neuer Aufbau: Margot steht in einem durchgehenden Studio hinter dem Spielblatt, der Punktestand schwebt darüber. Im Querformat sind Pulte und Blatt eigene Flächen.

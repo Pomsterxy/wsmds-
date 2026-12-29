@@ -5,7 +5,8 @@ import { applyAction, initSession, safeResume, validateAction, type Action, type
 import { rulesWithCoins } from './game/rules';
 import { buildPlan, nextQuestion } from './game/selection';
 import { Dialogue } from './moderator/dialogue';
-import { deviceProvider, SpeechController, textProvider } from './moderator/speech';
+import { recordedProvider } from './moderator/recorded';
+import { chain, deviceProvider, SpeechController, textProvider } from './moderator/speech';
 import base from './questions/base-questions.json';
 import type { Question, QuestionStatus } from './questions/types';
 import { ConflictError, memoryPersistence, openPersistence, type DataKind, type HistoryEntry, type Persistence } from './storage/persistence';
@@ -40,7 +41,8 @@ class Store {
   db: Persistence = memoryPersistence();
   audio = new AudioManager();
   dialogue = new Dialogue();
-  speech = new SpeechController(deviceProvider, textProvider, (d) => this.audio.duck(d));
+  constructor() { recordedProvider.output = () => this.audio.voice(); }
+  speech = new SpeechController(chain(recordedProvider, deviceProvider), textProvider, (d) => this.audio.duck(d));
   /** Liefert die aktuelle Restzeit der sichtbaren Uhr. */
   timerProbe: (() => number) | null = null;
   private listeners = new Set<() => void>();
@@ -85,6 +87,7 @@ class Store {
   async start(players: Record<PlayerId, Player>, takeOver = false): Promise<'ok' | 'locked'> {
     if (!(await this.lock.acquire(takeOver))) return 'locked';
     this.audio.unlock();
+    recordedProvider.preload(['Geografie.']);
     const id = newId('finale');
     const { settings, pool, usage } = this.state;
     const session = initSession({ id, seed: id, now: Date.now(), rules: rulesWithCoins(settings.coins), players, plan: buildPlan(pool, id, usage), thinkingSeconds: settings.thinkingSeconds });

@@ -1,5 +1,5 @@
-import { computeScores, determineOutcome, liveScores, other, playerWithRole, type CommittedRound, type Session } from '../game/engine';
-import type { ModEvent, Vars } from './dialogue';
+import { computeScores, determineOutcome, liveScores, other, playerWithRole, type CommittedRound, type PlayerId, type Session } from '../game/engine';
+import type { ModEvent, Person, Vars } from './dialogue';
 
 /*
  * Margots Gedächtnis: liest aus den verbuchten Runden, was gerade bemerkenswert ist.
@@ -7,6 +7,7 @@ import type { ModEvent, Vars } from './dialogue';
  */
 export interface Remark { event: ModEvent; vars?: Vars }
 
+export const person = (s: Session, id: PlayerId): Person => ({ name: s.players[id].name, role: playerWithRole(s, 'champion') === id ? 'champion' : 'challenger' });
 /** Wie viele Runden am Ende der Liste die Bedingung ohne Unterbrechung erfüllen. */
 const run = (rounds: CommittedRound[], test: (r: CommittedRound) => boolean) => { let n = 0; while (n < rounds.length && test(rounds[rounds.length - 1 - n]!)) n++; return n; };
 const roles = (s: Session) => { const champ = playerWithRole(s, 'champion'); return { champ, chal: other(champ) }; };
@@ -54,7 +55,7 @@ export function remarkSummary(s: Session): Remark[] {
   if (p1 === p2) out.push(high === 0 ? { event: 'scoreNone' } : { event: high === point ? 'matchBoth' : 'scoreTied', vars: { high } });
   else {
     const leader = p1 > p2 ? 'p1' : 'p2', trailer = other(leader);
-    const vars = { leader: s.players[leader].name, trailer: s.players[trailer].name, high, low, gap: high - low };
+    const vars = { leader: person(s, leader), trailer: person(s, trailer), high, low, gap: high - low };
     out.push({ event: high === point ? 'matchPoint' : tookLead(s, leader) ? 'scoreLead' : high - low >= 3 ? 'scoreFar' : 'score', vars });
   }
   return out;
@@ -74,7 +75,7 @@ export function remarkFinish(s: Session): Remark[] {
   const l = other(w), out: Remark[] = [];
   const behind = Math.max(0, ...history(s).map((x) => x[l] - x[w]));
   if (s.outcome!.reason === 'coins') out.push({ event: 'noCoins' });
-  else if (behind >= 2) out.push({ event: 'finalComeback', vars: { leader: s.players[w].name, gap: behind } });
+  else if (behind >= 2) out.push({ event: 'finalComeback', vars: { leader: person(s, w), gap: behind } });
   else if (s.scores[w] - s.scores[l] === 1) out.push({ event: 'finalClose', vars: { high: s.scores[w], low: s.scores[l] } });
   return [...out, { event: w === roles(s).champ ? 'winnerChampion' : 'winnerChallenger' }];
 }

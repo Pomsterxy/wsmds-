@@ -1,12 +1,12 @@
-# Testbericht, Version 2.3.0
+# Testbericht, Version 2.4.0
 
 Ausgeführt am 29.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
 | Prüfung | Ergebnis |
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
-| Unit-Tests (`npm test`) | 87 von 87 bestanden |
-| Browsertests (`npm run e2e`) | 39 von 39 bestanden, gegen den Produktions-Build |
+| Unit-Tests (`npm test`) | 93 von 93 bestanden |
+| Browsertests (`npm run e2e`) | 43 von 43 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
 | Update von 1.0.0 auf 2.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
@@ -59,6 +59,8 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
 
 - `node tools/fit-questions.mjs` misst alle 177 Fragen auf neun Größen: Frage und Antwortmöglichkeiten sind ohne Scrollen ganz zu sehen (Textgröße „Normal“).
+- Neu in 2.4.0: Eine Spracherkennung hat alle 1.053 Aufnahmen der Moderation gegengehört. Auffällige Sätze wurden neu aufgenommen, darunter „1.440 Minuten“, das falsch gelesen wurde. Einzelne kurze Wörter und fremdsprachige Namen versteht sie weiterhin nicht sicher, zum Beispiel „Uhu“, „Birke“ und „Bizet“. Ob die Stimme gefällt, hat kein Mensch beurteilt.
+- Unit-Tests stellen sicher, dass jeder Satz in jeder Antwortreihenfolge eine Aufnahme hat. Browsertests prüfen Wiedergabe, Abbruch, Betrieb ohne Netz und den Rückfall auf die Gerätestimme.
 - Neu in 2.3.0: axe in Hell und Dunkel sowie Browsertests für Helligkeit, Wegwischen von Dialogen und den wachen Bildschirm. Letzterer ist nur mit nachgebildeter Schnittstelle geprüft. Die Vibration ist nicht automatisch geprüft und auf keinem echten Gerät ausprobiert.
 - Moderationskarte in 2.2.0: Antwortflächen zu schmal, Margot im Querformat verdeckt, Punktleiste über den Rollen. Behoben, der Browsertest prüft jetzt auch Breite und Sichtbarkeit.
 - Beim Austausch der Moderationsfigur gingen Regeln für die Spielfiguren verloren, die Punktestrecke zeigte falsche Positionen. Behoben, ein Browsertest prüft die Position.
@@ -76,7 +78,7 @@ Mit größerer Textgröße kann auf kleinen Bildschirmen Scrollen nötig sein, d
 
 - Safari, Firefox und Edge, echte iPhones, iPads und Android-Geräte
 - tatsächliche Installation auf einem Gerät
-- Klang von Musik, Effekten und Gerätestimmen
+- Klang von Musik, Effekten und Stimmen mit menschlichem Ohr
 - echte Spracherkennung und echte Screenreader
 - eine Partie mit zwei Menschen am selben Gerät
 

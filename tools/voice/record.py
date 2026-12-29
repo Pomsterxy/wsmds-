@@ -16,6 +16,9 @@ from num2words import num2words
 
 VOICE = 3  # F4: klar, bestimmt, ausdrucksvoll
 SPELL = {'WWW': 'Weh Weh Weh', 'LED': 'Ell Eh Deh', 'UN-Sicherheitsrat': 'U-N-Sicherheitsrat', 'Z3': 'Zett drei', 'HTTP': 'Ha Teh Teh Peh', '°C': 'Grad Celsius', 'cm': 'Zentimeter'}
+# Namen und Fremdwörter, die das Modell sonst falsch betont
+SOUND = {'Georges': 'Schorsch', 'Bizet': 'Biseh', 'Braque': 'Brack', 'Família': 'Familia', 'Symbol „Fe“': 'Symbol Eff Eh', 'Symbol Fe': 'Symbol Eff Eh', 'Light-emitting diode': 'Leit imitting Deiohd', 'Low-energy device': 'Loh Ennerdschi Diweis',
+         'Slam Dunk': 'Släm Dank', 'carpe diem': 'Karpe Diem', 'Wright': 'Reit', 'Ohm': 'Oohm', 'Dmitri': 'Dimitri', 'Giuseppe Verdi': 'Dschuseppe Werdi', 'Volt': 'Wolt', 'Emu': 'Ehmu', 'Yucca': 'Jucka', 'Edvard Munch': 'Edward Munk', 'Lira': 'Lihra', 'Río': 'Rio', 'und ß': 'und Eszett'}
 LETTER = {'A.': 'Ah.', 'B.': 'Beh.', 'C.': 'Zeh.', 'D.': 'Deh.', 'E.': 'Eh.', 'F.': 'Eff.'}
 
 
@@ -28,7 +31,8 @@ def readable(text):
     """Schreibt Zahlen und Abkürzungen so aus, wie sie gesprochen werden."""
     if text in LETTER:
         return LETTER[text]
-    for a, b in SPELL.items():
+    text = re.sub(r'(?<=\d)\.(?=\d{3}\b)', '', text)
+    for a, b in {**SPELL, **SOUND}.items():
         text = re.sub(rf'(?<!\w){re.escape(a)}(?!\w)', b, text)
     text = text.replace('9. Sinfonie', 'neunte Sinfonie').replace('200-Meter', 'Zweihundert-Meter')
     text = re.sub(r'(\d+)-mal', lambda m: words(m[1], False) + 'mal', text)
@@ -71,7 +75,7 @@ def main():
             continue
         best = None
         # Mehrere Versuche mit leicht anderem Tempo. Es gewinnt die Aufnahme, die am besten verstanden wird.
-        for steps, speed in ((16, 1.0), (16, 0.95), (12, 1.04), (20, 0.9), (10, 0.98)):
+        for steps, speed in ((16, 1.0), (16, 0.95), (12, 1.04), (20, 0.9), (10, 0.98), (16, 1.08), (24, 1.02), (16, 0.86)):
             g = so.GenerationConfig()
             g.sid, g.num_steps, g.speed, g.extra = VOICE, steps, speed, {'lang': 'de'}
             r = tts.generate(text, g)
@@ -80,10 +84,11 @@ def main():
             quiet = np.zeros(int(rate * 0.4), np.float32)
             st.accept_waveform(rate, np.concatenate([quiet, x, quiet]))
             asr.decode_stream(st)
-            err = error_rate(text, st.result.text)
+            err = min(error_rate(text, st.result.text), error_rate(item['text'], st.result.text))
             if best is None or err < best[0]:
                 best = (err, x, st.result.text)
-            if err <= 0.02:
+            # Kurze Wörter klingen ohne Zusammenhang oft mehrdeutig, dort lohnen sich mehr Versuche.
+            if err <= 0.02 or (steps, speed) == (10, 0.98) and err <= 0.06:
                 break
         sf.write(base + '.wav', best[1], rate)
         json.dump({'text': item['text'], 'said': text, 'heard': best[2], 'error': round(best[0], 3), 'seconds': round(len(best[1]) / rate, 2)}, open(base + '.json', 'w'), ensure_ascii=False)

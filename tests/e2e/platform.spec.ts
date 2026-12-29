@@ -137,14 +137,16 @@ test('Aufnahmen werden gespeichert und klingen auch ohne Netz', async ({ page, c
   await btn(page, 'Ton testen').click();
   await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
 });
-test('fehlen die Aufnahmen, spricht die Gerätestimme', async ({ page }) => {
-  await page.route('**/stimme/**', (r) => r.abort());
-  await page.addInitScript(() => Object.defineProperty(navigator, 'serviceWorker', { value: undefined }));
-  await page.addInitScript(fakeVoice('ok'));
-  await begin(page);
-  await btn(page, 'Weiter').click();
-  const prompt = (await page.getByRole('heading', { level: 1 }).textContent())!;
-  await expect.poll(() => page.evaluate(() => (window as never as { __said: string[] }).__said)).toContain(prompt);
+test.describe(() => {
+  test.use({ serviceWorkers: 'block' });
+  test('fehlen die Aufnahmen, spricht die Gerätestimme', async ({ page }) => {
+    await page.route('**/stimme/**', (r) => r.abort());
+    await page.addInitScript(fakeVoice('ok'));
+    await begin(page);
+    await btn(page, 'Weiter').click();
+    const prompt = (await page.getByRole('heading', { level: 1 }).textContent())!;
+    await expect.poll(() => page.evaluate(() => (window as never as { __said: string[] }).__said)).toContain(prompt);
+  });
 });
 test('T21: verweigertes Mikrofon führt zur Texteingabe', async ({ page }) => {
   await page.addInitScript(() => { const w = window as never as { SpeechRecognition: unknown; webkitSpeechRecognition: unknown }; w.SpeechRecognition = w.webkitSpeechRecognition = class { onerror?: (e: { error: string }) => void; onend?: () => void; start() { setTimeout(() => { this.onerror?.({ error: 'not-allowed' }); this.onend?.(); }, 50); } stop() {} abort() {} }; });

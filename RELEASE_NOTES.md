@@ -1,5 +1,15 @@
 # Versionshinweise
 
+## 2.2.0
+
+- Fragen stehen auf einer Moderationskarte: Die Rückseite zeigt das Thema mit eigener Illustration, dann dreht sie sich zur Frage um.
+- Margot steht in einem Studio mit farbiger Wand und Scheinwerferlicht.
+- Der Zeitbalken sitzt direkt über den beiden Antwortflächen und bleibt immer sichtbar.
+- Der Fragetext ist auf allen neun geprüften Bildschirmgrößen ohne Scrollen ganz zu sehen, für alle 177 Fragen des Pools.
+- Große Bildschirme bekommen größere Schrift.
+- Kopfbereich aufgeräumt: Punkte als Leiste am unteren Rand, „Notiert“ als Haken an der Figur
+- Tablets im Hochformat bekommen einen eigenen, größeren Aufbau. Kleine Handys im Querformat zeigen beide Pulte.
+
 ## 2.1.0
 
 **Neue Oberfläche**

@@ -7,6 +7,7 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 | Moderationsfigur | „Margot“, eine trockene Quizmasterin mit rostrotem Bob, runder Brille und Karten | Ersetzt das Maskottchen „Kegel“, das zu kindlich wirkte. Blick und offene Hand zeigen auf die Person, die dran ist |
 | Moderationstexte | Jeder Satz sagt, was passiert ist oder wer handelt. Serien, Bluffs, letzte Münze und Führungswechsel kommen aus dem verbuchten Rundenverlauf (`src/moderator/remarks.ts`) | Keine Füllsätze, keine erfundenen Tatsachen, kein Spott über falsche Antworten |
 | Gestaltung | Die Fläche gehört farblich der Person, die dran ist. Gelb nur für Münzen und Licht, Hauptknöpfe dunkelblau und unten | Aus der Entfernung erkennbar, wer handeln muss. Pastellfarben wie im Master-Prompt verlangt |
+| Moderationskarte | Thema und Frage sind zwei Seiten derselben Karte, dazu elf eigene Themenbilder | Füllt die Fläche mit Inhalt statt Leere und trennt Thema, Frage und Auflösung (Zettel) klar |
 | Wertung mit einem Tipp | „Richtig“ oder „Falsch“ gilt sofort, Ändern bleibt in der Auflösung und im Zwischenstand möglich | Zwei Bestätigungen hintereinander hielten nur auf |
 | Schriften | Gabarito und Atkinson Hyperlegible Next, lokal gebündelt | Gut lesbar auf Distanz, freie Lizenz, keine Fremdanfragen |
 | Ton | Alles mit WebAudio erzeugt | Keine Lizenzfragen, keine Dateien, offline |

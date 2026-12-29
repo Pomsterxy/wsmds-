@@ -22,14 +22,14 @@ async function check(p: Page, where: string) {
   });
   expect(bad, where).toEqual([]);
 }
-for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [844, 390], [1280, 720], [1920, 1080]] as const) {
+for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [844, 390], [667, 375], [1280, 720], [1920, 1080]] as const) {
   test(`T34: Ansichten bei ${w}×${h}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await settings(page);
     for (const r of ['', 'vorbereitung', 'einstellungen', 'fragen', 'regeln', 'verlauf']) { await page.goto(`./#/${r}`); await expect(page.locator('main')).toBeVisible(); expect(await overflow(page), r).toBeLessThanOrEqual(0); }
     await page.goto('./#/'); await begin(page, { thinkingSeconds: 60 });
     await check(page, 'Vorbereitung');
-    await toThinking(page); await check(page, 'Bedenkzeit');
+    await toThinking(page); await checkThinking(page); await check(page, 'Bedenkzeit');
     await note(page); await check(page, 'Gesperrt');
     await btn(page, 'Auflösen').click(); await btn(page, 'Sofort auflösen').click(); await check(page, 'Klärung');
     await btn(page, 'Richtig').click(); await check(page, 'Auflösung');
@@ -39,6 +39,18 @@ for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [844, 390], [1280, 72
     await btn(page, 'Letzte Wertung korrigieren').click(); await check(page, 'Korrektur'); await btn(page, 'Abbrechen').click();
     await btn(page, 'Pause').click(); await check(page, 'Pause');
   });
+}
+/** Margot und beide Antwortflächen müssen in jeder Größe wirklich zu sehen sein. */
+async function checkThinking(p: Page) {
+  const r = await p.evaluate(() => {
+    scrollTo(0, 0);
+    const box = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+    const h = box('.host-figure'), g = box('.ready-grid'), scene = box('.scene');
+    const hit = document.elementFromPoint(h.x + h.width / 2, h.y + h.height * 0.35);
+    return { margot: !!hit?.closest('.host'), anteil: g.width / scene.width };
+  });
+  expect(r.margot, 'Margot ist verdeckt').toBe(true);
+  expect(r.anteil, 'Antwortflächen füllen die Breite').toBeGreaterThan(0.9);
 }
 test('T35: Drehen behält Zustand und Eingabe', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

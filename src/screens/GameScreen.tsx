@@ -3,6 +3,7 @@ import { Avatar, type AvatarMood } from '../components/Avatar';
 import { Confetti } from '../components/Confetti';
 import { Icon } from '../components/Icon';
 import { Host } from '../components/Host';
+import { TopicArt } from '../components/TopicArt';
 import { Button, Dialog, IconButton } from '../components/ui';
 import { canReplace, determineOutcome, lastDelta, liveScores, other, PLAYER_IDS, playerWithRole, winsAtOnce, type Action, type PlayerId, type RoundResult, type Session } from '../game/engine';
 import { dictate, dictationSupported } from '../moderator/dictation';
@@ -54,7 +55,7 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
 
       <section className="host" aria-label="Moderation">
         <Host mood={moodFor(s)} look={lookFor(turn)} speaking={speech.speaking} />
-        <p className="bubble" role="status">{bubble ?? ''}</p>
+        <p className="bubble" role="status">{bubble ?? (speech.line && speech.speaking ? <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span> : '')}</p>
         <IconButton label={settings.soundOn || settings.speechOn ? 'Ton ausschalten' : 'Ton einschalten'} icon={settings.soundOn || settings.speechOn ? 'sound' : 'mute'} onClick={() => { const on = !(settings.soundOn || settings.speechOn); store.setSettings({ soundOn: on, speechOn: on }); if (!on) window.speechSynthesis?.cancel(); }} />
         {save === 'unavailable' && <span className="save-warn" role="status">Speicherung nicht verfügbar</span>}
       </section>
@@ -133,7 +134,7 @@ function PlayerPanel({ s, id, lit }: { s: Session; id: PlayerId; lit: boolean })
       </div>
       <p className="score"><span className="sr">Punkte: </span><b key={points}>{points}</b>{summary && <em>{deltaText(s, id)}</em>}</p>
       <p className="pips" aria-hidden="true">{Array.from({ length: s.rules.targetPoints }, (_, i) => <i key={i} data-on={i < points} />)}</p>
-      {noted && <p className="noted"><Icon name="check" size={18} />Notiert</p>}
+      {noted && <p className="noted"><Icon name="check" size={18} /><span className="sr">Notiert</span></p>}
     </section>
   );
 }
@@ -151,7 +152,12 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
     case 'INTRO':
       return <Panel title={`${nm(playerWithRole(s, 'champion'))} gegen ${nm(chal)}`} sub={`${nm(champ)} verteidigt die Show. ${nm(chal)} will sie haben und bringt ${coinText(s.rules.coins)} mit.`} actions={<Button kind="primary" onClick={() => send({ type: 'BEGIN' })}>{speech.speaking ? 'Überspringen und starten' : 'Erste Frage'}</Button>}><Versus s={s} /></Panel>;
     case 'ROUND_PREPARE':
-      return <Panel className="topic" title={r!.question.category} sub={`Schwierigkeit ${DIFFICULTY_LABEL[r!.question.difficulty]}`} actions={<Button kind="primary" onClick={() => send({ type: 'ROUND_READY' })}>Weiter</Button>} />;
+      return (
+        <div className="panel topic">
+          <div className="panel-body"><div className="card card-back"><TopicArt topic={r!.question.category} /><h1 data-focus tabIndex={-1}>{r!.question.category}</h1><p>Schwierigkeit {DIFFICULTY_LABEL[r!.question.difficulty]}</p></div></div>
+          <div className="actions"><Button kind="primary" onClick={() => send({ type: 'ROUND_READY' })}>Weiter</Button></div>
+        </div>
+      );
     case 'QUESTION_PRESENT':
       return <QuestionView q={r!.question} actions={<Button kind="primary" onClick={() => send({ type: 'QUESTION_READ' })}>{speech.speaking ? 'Vorlesen überspringen' : 'Bedenkzeit starten'}</Button>} />;
     case 'THINKING': return <Thinking s={s} send={send} />;
@@ -160,7 +166,7 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
         <Panel title="Beide Antworten stehen" sub={`${nm(chal)} wird zuerst geprüft. ${nm(champ)}, dein Zettel bleibt verdeckt.`}
           actions={<><Button kind="quiet" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'capture' })}>Antwort eintragen</Button><Button kind="primary" onClick={() => send({ type: 'CHOOSE_MODE', mode: 'quick' })}>Auflösen</Button></>}>
           <div className="two-slips" aria-hidden="true">{PLAYER_IDS.map((id) => <Sealed key={id} s={s} id={id} />)}</div>
-          <p className="muted">Beim Auflösen vergleicht ihr den Zettel selbst. Tragt ihr die Antwort ein, prüft Margot.</p>
+          <p className="muted">„Auflösen“: Ihr vergleicht selbst. „Antwort eintragen“: Margot prüft.</p>
         </Panel>
       );
     case 'CAPTURE': return <Capture key={r!.turn} s={s} send={send} />;
@@ -209,14 +215,20 @@ function Options({ q }: { q: Question }) {
   if (!q.options) return null;
   return <ol className="options">{q.options.map((o, i) => <li key={o.id}><b>{'ABCDEF'[i]}</b><span>{o.text}</span></li>)}</ol>;
 }
-function QuestionView({ q, actions, children }: { q: Question; actions?: ReactNode; children?: ReactNode }) {
+/** Margots Moderationskarte: Die Rückseite zeigt das Thema, hier liegt die Vorderseite mit der Frage. */
+function QuestionView({ q, actions, tool, children }: { q: Question; actions?: ReactNode; tool?: ReactNode; children?: ReactNode }) {
   return (
     <div className="panel question">
       <div className="panel-body">
-        <h1 data-focus tabIndex={-1} data-long={q.prompt.length > 110}>{q.prompt}</h1>
-        {q.unit && <p className="sub">Antwort in {q.unit}</p>}
-        <Options q={q} />
-        {children}
+        <div className="card">
+          <div className="card-head"><TopicArt topic={q.category} /><b>{q.category}</b>{tool}</div>
+          <div className="card-text">
+            <h1 data-focus tabIndex={-1} data-long={q.prompt.length > 80}>{q.prompt}</h1>
+            {q.unit && <p className="sub">Antwort in {q.unit}</p>}
+            {children}
+          </div>
+          <Options q={q} />
+        </div>
       </div>
       {actions && <div className="actions">{actions}</div>}
     </div>
@@ -227,17 +239,16 @@ function Thinking({ s, send }: { s: Session; send: Send }) {
   const r = s.round!;
   const again = () => { const { settings: x } = store.state; void store.speech.run([{ text: r.question.prompt, kind: 'question' }], { enabled: x.speechOn, rate: x.rate, volume: x.speechVolume, voiceURI: x.voiceURI }); };
   return (
-    <QuestionView q={r.question} actions={
+    <QuestionView q={r.question} tool={<IconButton label="Noch einmal vorlesen" icon="replay" onClick={again} />} actions={<>
+      {r.remainingMs !== null && <Timer s={s} send={send} />}
       <div className="ready-grid">
         {PLAYER_IDS.map((id) => (
           <button key={id} type="button" className="ready-main" style={{ '--c': s.players[id].color } as CSSProperties} data-done={r.ready[id]} aria-pressed={r.ready[id]} onClick={() => { store.audio.play('ready'); send({ type: 'MARK_READY', player: id }); }}>
             <Icon name={r.ready[id] ? 'check' : 'pen'} size={26} /><span><b>{s.players[id].name}</b>{r.ready[id] ? 'ist fertig' : 'Antwort notiert'}</span>
           </button>
         ))}
-      </div>}>
-      {r.remainingMs !== null && <Timer s={s} send={send} />}
-      <div className="think-help"><p className="muted">Keine Ahnung? Leeren Zettel falten, bestätigen, nichts anmerken lassen.</p>
-        <Button kind="quiet" icon="replay" onClick={again}>Noch einmal vorlesen</Button></div>
+      </div></>}>
+      {r.number === 1 && <p className="muted">Keine Ahnung? Leeren Zettel falten, bestätigen, nichts anmerken lassen.</p>}
     </QuestionView>
   );
 }
@@ -348,7 +359,6 @@ function Confirm({ s, send }: { s: Session; send: Send }) {
         {r.question.acceptedVariants.length > 0 && r.question.type === 'text' && <p className="muted">Gilt auch: {r.question.acceptedVariants.slice(0, 5).join(', ')}</p>}
         {r.mode === 'capture' && <p>{name} schrieb „{shownAnswer(r.question, r.answers[id])}“. {r.evaluation!.reason}</p>}
         <h2>Steht das auf dem Zettel von {name}?</h2>
-        {r.turn === 'challenger' && <p className="muted">{s.players[other(id)].name}, dein Zettel bleibt verdeckt.</p>}
         <div className="inline">
           {canReplace(s) && <Button kind="quiet" onClick={() => send({ type: 'REQUEST_REPLACEMENT' })}>Wir werden uns nicht einig</Button>}
           {r.mode === 'capture' && <Button kind="quiet" onClick={() => send({ type: 'EDIT_ANSWER' })}>Eingabe ändern</Button>}
@@ -370,7 +380,7 @@ function Doubt({ s, send }: { s: Session; send: Send }) {
       <div className="panel-body">
         <h1 data-focus tabIndex={-1}>{r.results[chal] ? `Wusste ${b} das auch?` : `Wusste ${b} es besser?`}</h1>
         <Sealed s={s} id={champ} />
-        <p className="sub">{a}, du entscheidest. Die Lösung war „{formatAnswer(r.question)}“.</p>
+        <p className="sub">{a}, du entscheidest. Die Lösung war „{r.question.unit ? formatAnswer(r.question).replace(/ /g, '\u00a0') : formatAnswer(r.question)}“.</p>
       </div>
       <div className="actions duo">
         <button type="button" className="pick-big" data-kind="trust" onClick={() => send({ type: 'DECIDE', doubt: false })}><b>Glauben</b><span>{atStake ? `${b} bekommt den Punkt und gewinnt.` : `Punkt für ${b}, der Zettel bleibt zu.`}</span></button>

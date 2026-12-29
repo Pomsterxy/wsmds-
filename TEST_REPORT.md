@@ -1,4 +1,4 @@
-# Testbericht, Version 2.1.0
+# Testbericht, Version 2.2.0
 
 Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
@@ -6,7 +6,7 @@ Ausgeführt am 28.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chr
 |---|---|
 | Typprüfung und Produktions-Build | bestanden |
 | Unit-Tests (`npm test`) | 87 von 87 bestanden |
-| Browsertests (`npm run e2e`) | 34 von 34 bestanden, gegen den Produktions-Build |
+| Browsertests (`npm run e2e`) | 35 von 35 bestanden, gegen den Produktions-Build |
 | axe, Regeln WCAG 2 A/AA, geprüfte Ansichten | keine Verstöße |
 | `npm audit --omit=dev` | keine bekannten Schwachstellen |
 | Update von 1.0.0 auf 2.0.0 mit laufender Partie und Verlauf | bestanden: Hinweis auf frühere Regeln, Verlauf und Einstellungen bleiben, neues Finale startet |
@@ -45,7 +45,7 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 | T31 | B | bestanden |
 | T32 | B | bestanden |
 | T33 | U, B | bestanden |
-| T34 | B bei 320×568, 390×844, 768×1024, 844×390, 1280×720, 1920×1080, dazu S | bestanden |
+| T34 | B bei 320×568, 390×844, 768×1024, 844×390, 667×375, 1280×720, 1920×1080, dazu S | bestanden |
 | T35 | B | bestanden |
 | T36 | B Tastatur und axe | teilweise, kein echter Screenreader |
 | T37 | B | bestanden |
@@ -58,6 +58,8 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 
 Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
 
+- `node tools/fit-questions.mjs` misst alle 177 Fragen auf neun Größen: Fragetext nie verdeckt. Antwortmöglichkeiten brauchen nur auf sehr kleinen Handys vereinzelt Scrollen (667×375 und 320×568).
+- Moderationskarte in 2.2.0: Antwortflächen zu schmal, Margot im Querformat verdeckt, Punktleiste über den Rollen. Behoben, der Browsertest prüft jetzt auch Breite und Sichtbarkeit.
 - Beim Austausch der Moderationsfigur gingen Regeln für die Spielfiguren verloren, die Punktestrecke zeigte falsche Positionen. Behoben, ein Browsertest prüft die Position.
 - Neue Oberfläche in 2.1.0: Figuren verschwanden auf ihrer eigenen Farbe, Punktzahl und Rolle überlappten am Smartphone, ein Zettel wurde abgeschnitten, im Querformat war der Pause-Knopf verdeckt. Alles behoben. Der Test für verdeckte Knöpfe prüft jetzt auch Kopfzeile und Moderation.
 - Bei vier Antwortoptionen stand eine allein in der letzten Zeile. Jetzt gibt es 1, 2 oder 4 Spalten.

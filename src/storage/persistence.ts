@@ -44,8 +44,8 @@ export interface Persistence {
 }
 
 const ACTIVE = 'active';
-export const DB_NAME = 'finale-das-duell';
-export function historyOf(s: Session): HistoryEntry | null {
+const DB_NAME = 'finale-das-duell';
+function historyOf(s: Session): HistoryEntry | null {
   if (!s.outcome) return null;
   const p = (id: PlayerId) => ({ name: s.players[id].name, avatar: s.players[id].avatar, color: s.players[id].color, role: s.players[id].role });
   return { id: s.id, finishedAt: s.updatedAt, players: { p1: p('p1'), p2: p('p2') }, scores: { ...s.scores }, winner: s.outcome.winner, reason: s.outcome.reason, rounds: s.committed.length };

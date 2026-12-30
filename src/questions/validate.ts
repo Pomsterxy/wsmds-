@@ -3,8 +3,8 @@ import type { AnswerOption, Difficulty, Question, QuestionStatus, QuestionType, 
 
 export const LIMITS = { prompt: 400, answer: 160, category: 60, explanation: 600, variants: 30, options: 6, fileBytes: 5_000_000, rows: 5000 };
 
-export const fingerprint = (prompt: string) => normalizeText(prompt).replace(/[^a-z0-9]/g, '');
-export const safeUrl = (raw: unknown): string | undefined => {
+const fingerprint = (prompt: string) => normalizeText(prompt).replace(/[^a-z0-9]/g, '');
+const safeUrl = (raw: unknown): string | undefined => {
   if (typeof raw !== 'string' || !raw.trim()) return undefined;
   try {
     const u = new URL(raw.trim());

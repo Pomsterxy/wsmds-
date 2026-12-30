@@ -13,7 +13,7 @@ import { formatAnswer, optionParts, optionText } from '../utils/format';
  * Die Regie verbindet Spielzustand mit Moderation und Ton. Sie liest nur geprüfte Werte aus
  * der Session. Bricht ein Effekt ab, bleibt der Spielzustand unverändert.
  */
-export const isTense = (s: Session) => s.coins === 1 || Math.max(...Object.values(liveScores(s))) >= s.rules.targetPoints - 1;
+const isTense = (s: Session) => s.coins === 1 || Math.max(...Object.values(liveScores(s))) >= s.rules.targetPoints - 1;
 export const coinText = (n: number) => (n === 1 ? 'eine Münze' : `${['keine', 'eine', 'zwei', 'drei'][n] ?? n} Münzen`);
 
 export function moodFor(s: Session): HostMood {

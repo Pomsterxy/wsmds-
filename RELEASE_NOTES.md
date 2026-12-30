@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## 2.4.1
+
+- 25 Ansagen von Margot umgeschrieben und neu aufgenommen: weniger Sprüche und Pathos, klarere Ansagen.
+- Kürzere Texte auf der Startseite, im Zwischenstand und in der Spielübersicht. Die Startseite sagt jetzt, was ihr zum Spielen braucht.
+- Ungenutzten Code entfernt und den Testbericht gekürzt. Regeln, Fragen und gespeicherte Partien sind unverändert.
+
 ## 2.4.0
 
 - Margot hat eine eigene, natürlich klingende Stimme. Moderation, mitgelieferte Fragen, Antworten, Lösungen und Erklärungen sind vorab aufgenommen und klingen auf jedem Gerät gleich.

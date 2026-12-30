@@ -196,7 +196,7 @@ export function computeScores(rules: Ruleset, players: PerPlayer<Player>, rounds
   return { p1: sum('p1'), p2: sum('p2') };
 }
 /** Eine Münze geht nur verloren, wenn der Showmaster trotz Zweifel richtig lag. */
-export const computeCoins = (rules: Ruleset, rounds: readonly RoundResult[]) => rules.coins - rounds.filter((r) => r.doubt === true && r.champion === true).length;
+const computeCoins = (rules: Ruleset, rounds: readonly RoundResult[]) => rules.coins - rounds.filter((r) => r.doubt === true && r.champion === true).length;
 /** Anzeigestand: verbuchte Runden plus der schon bestätigte Punkt des Herausforderers in der laufenden Runde. */
 export function liveScores(s: Session): PerPlayer<number> {
   const c = playerWithRole(s, 'challenger'), r = s.round;

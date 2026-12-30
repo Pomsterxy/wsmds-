@@ -1,6 +1,6 @@
-# Testbericht, Version 2.4.0
+# Testbericht, Version 2.4.1
 
-Ausgeführt am 29.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
+Ausgeführt am 30.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -56,21 +56,12 @@ U = Unit-Test, B = Browsertest, S = Sichtprüfung. T07 bis T14 prüfen seit Vers
 
 ## Sichtprüfung
 
-Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`. Danach wurde geändert:
+Bilder aus fünf Größen liegen in [docs/screenshots](docs/screenshots), neu erzeugbar mit `npm run screenshots`.
 
 - `node tools/fit-questions.mjs` misst alle 177 Fragen auf neun Größen: Frage und Antwortmöglichkeiten sind ohne Scrollen ganz zu sehen (Textgröße „Normal“).
-- Neu in 2.4.0: Eine Spracherkennung hat alle 1.053 Aufnahmen der Moderation gegengehört. Auffällige Sätze wurden neu aufgenommen, darunter „1.440 Minuten“, das falsch gelesen wurde. Einzelne kurze Wörter und fremdsprachige Namen versteht sie weiterhin nicht sicher, zum Beispiel „Uhu“, „Birke“ und „Bizet“. Ob die Stimme gefällt, hat kein Mensch beurteilt.
+- Eine Spracherkennung hat alle Aufnahmen der Moderation gegengehört. Auffällige Sätze wurden neu aufgenommen, darunter „1.440 Minuten“, das falsch gelesen wurde. Einzelne kurze Wörter und fremdsprachige Namen versteht sie weiterhin nicht sicher, zum Beispiel „Uhu“, „Birke“ und „Bizet“. Ob die Stimme gefällt, hat kein Mensch beurteilt.
 - Unit-Tests stellen sicher, dass jeder Satz in jeder Antwortreihenfolge eine Aufnahme hat. Browsertests prüfen Wiedergabe, Abbruch, Betrieb ohne Netz und den Rückfall auf die Gerätestimme.
-- Neu in 2.3.0: axe in Hell und Dunkel sowie Browsertests für Helligkeit, Wegwischen von Dialogen und den wachen Bildschirm. Letzterer ist nur mit nachgebildeter Schnittstelle geprüft. Die Vibration ist nicht automatisch geprüft und auf keinem echten Gerät ausprobiert.
-- Moderationskarte in 2.2.0: Antwortflächen zu schmal, Margot im Querformat verdeckt, Punktleiste über den Rollen. Behoben, der Browsertest prüft jetzt auch Breite und Sichtbarkeit.
-- Beim Austausch der Moderationsfigur gingen Regeln für die Spielfiguren verloren, die Punktestrecke zeigte falsche Positionen. Behoben, ein Browsertest prüft die Position.
-- Neue Oberfläche in 2.1.0: Figuren verschwanden auf ihrer eigenen Farbe, Punktzahl und Rolle überlappten am Smartphone, ein Zettel wurde abgeschnitten, im Querformat war der Pause-Knopf verdeckt. Alles behoben. Der Test für verdeckte Knöpfe prüft jetzt auch Kopfzeile und Moderation.
-- Bei vier Antwortoptionen stand eine allein in der letzten Zeile. Jetzt gibt es 1, 2 oder 4 Spalten.
-- Auf kleinen und niedrigen Bildschirmen verdeckten Schaltflächen das Ergebnis. Sie stehen dort nun unter dem Inhalt.
-- Zweistellige Punktstände überlappten auf Smartphones die Rollenbezeichnung.
-- Die Siegerfigur erschien am Desktop doppelt.
-- Knöpfe zitterten, wenn der Mauszeiger genau auf ihrer Unterkante stand (gefunden für 2.0.0). Die Verschiebung beim Überfahren ist entfernt.
-- „Hat notiert“ und „Antwort notiert“ waren kaum unterscheidbar. Bestätigte Personen heißen jetzt „ist fertig“.
+- axe in Hell und Dunkel sowie Browsertests für Helligkeit, Wegwischen von Dialogen und den wachen Bildschirm. Letzterer ist nur mit nachgebildeter Schnittstelle geprüft. Die Vibration ist nicht automatisch geprüft und auf keinem echten Gerät ausprobiert.
 
 Mit größerer Textgröße kann auf kleinen Bildschirmen Scrollen nötig sein, das ist nicht für alle Fragen gemessen. Bilder im dunklen Design entstehen mit `node tools/screenshots.mjs <Ordner> dunkel`, vier davon liegen als `dunkel-*.jpg` bei.
 

@@ -3,7 +3,7 @@
   /* Farben. --ink ist Text, --fill die Fläche der wichtigsten Taste. --on-tint steht auf Spielerfarben, Gelb und Papier und bleibt immer dunkel. */
   --ink: #1d2547; --ink-2: #434c70; --fill: #1d2547; --fill-2: #323c6c; --on-fill: #ffffff; --on-tint: #1d2547;
   --paper: #f4f1ff; --surface: #ffffff; --studio: #d8cff6; --line: #cfcbe6; --line-strong: #7f86ab; --tone: #e8e3fa; --tone-2: #dad3f4; --off: #8a90ae; --soft: rgb(56 68 156 / .13);
-  --lavender: #e4ddfb; --mint: #d5f1e6; --lamp: #ffd166; --focus: #2f49c9; --indigo: #38449c;
+  --lavender: #e4ddfb; --lamp: #ffd166; --focus: #2f49c9; --indigo: #38449c;
   --good: #14694b; --bad: #a3303a; --bad-bg: #fbe0e0; --warn-bg: #ffefc4;
   /* Schrift */
   --display: 'Gabarito Variable', system-ui, sans-serif;
@@ -22,7 +22,7 @@
   color-scheme: dark;
   --ink: #f2efff; --ink-2: #bdc1e0; --fill: #f2efff; --fill-2: #ffffff; --on-fill: #1d2547;
   --paper: #141833; --surface: #242b57; --studio: #2c2c62; --line: #3d4577; --line-strong: #959dcb; --tone: #2b3265; --tone-2: #38407a; --off: #767ea9; --soft: rgb(242 239 255 / .14);
-  --lavender: #2f3568; --mint: #1f4a48; --focus: #a9baff; --indigo: #424eb0;
+  --lavender: #2f3568; --focus: #a9baff; --indigo: #424eb0;
   --bad-bg: #4b2540; --float: 0 18px 44px -16px rgb(0 0 0 / .7);
 }
 :root[data-contrast=high] { --ink: #0a0f28; --ink-2: #252c4d; --fill: #0a0f28; --line: #5b6288; --line-strong: #0a0f28; --tone: #e6e2f3; }

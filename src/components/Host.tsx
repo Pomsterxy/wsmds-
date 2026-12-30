@@ -8,9 +8,9 @@ const MOUTH: Record<HostMood, string> = {
   idle: 'M108 122q12 6 25-2', greet: 'M105 118q15 15 30 0z', read: 'M110 122h20', think: 'M110 124q10-5 19-1', tension: 'M109 123h22', surprise: 'M114 122a6 7 0 1012 0 6 7 0 10-12 0',
   approve: 'M105 119q16 12 31-2', comfort: 'M110 124q10-6 20 0', cheer: 'M103 115h34q-3 18-17 18t-17-18z', farewell: 'M106 119q14 11 28 0',
 };
-/** Halb gesenkte Lider: Sie hat schon viele Bluffs gesehen. */
+/** Halb gesenkte Lider */
 const LIDDED: HostMood[] = ['idle', 'read', 'think', 'tension', 'approve', 'comfort', 'farewell'];
-/** Brauen links und rechts. Die hochgezogene rechte ist ihr Markenzeichen. */
+/** Brauen links und rechts. */
 const BROWS: Record<HostMood, [string, string]> = {
   idle: ['M88 76q10-6 20-2', 'M132 71q11-8 21-1'], greet: ['M88 72q10-8 20-3', 'M132 69q11-8 21-1'], read: ['M88 77q10-4 20 0', 'M132 77q10-4 20 0'], think: ['M88 79q10-3 20 2', 'M132 69q11-8 21-1'],
   tension: ['M88 76l20 5', 'M132 80q10-8 21-9'], surprise: ['M88 69q10-9 20-3', 'M132 66q10-6 20 3'], approve: ['M88 75q10-6 20-2', 'M132 69q11-8 21-1'], comfort: ['M88 79q8-6 20-8', 'M132 71q12 2 20 8'],

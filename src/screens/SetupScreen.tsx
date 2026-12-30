@@ -51,7 +51,7 @@ export function SetupScreen({ go, initial }: { go: (r: Route) => void; initial: 
           <fieldset className="setup-row coin-choice">
             <legend>Münzen für {shown(p.p1.role === 'challenger' ? 'p1' : 'p2')}</legend>
             <div>{COIN_CHOICES.map((n) => <label key={n}><input type="radio" name="coins" aria-label={n === 1 ? '1 Münze' : `${n} Münzen`} checked={settings.coins === n} onChange={() => store.setSettings({ coins: n })} /><span>{Array.from({ length: n }, (_, i) => <i key={i} className="coin" />)}</span></label>)}</div>
-            <p className="muted">{['', 'Sehr schwer: Ein falscher Zweifel, und alles ist vorbei.', 'Schwer: ein falscher Zweifel ist erlaubt.', 'Am ausgewogensten.'][settings.coins]}</p>
+            <p className="muted">{['', 'Sehr schwer: Der erste falsche Zweifel beendet das Finale.', 'Schwer: ein falscher Zweifel ist erlaubt.', 'Am ausgewogensten.'][settings.coins]}</p>
           </fieldset>
         </div>
         <details className="more"><summary>So läuft eine Runde</summary><RoundSteps /></details>

@@ -20,7 +20,7 @@ export function HomeScreen({ go }: { go: (r: Route) => void }) {
       <main className="desk">
         <div className="home-actions">
           {stored ? <><ScoreLine s={stored} scores={stored.scores} note={stored.round ? `Frage ${stored.round.number}` : 'vor der ersten Frage'} /><Button kind="primary" icon="play" onClick={() => void resume()}>Spiel fortsetzen</Button><Button onClick={() => setAsk('new')}>Neues Finale</Button></>
-            : <><Button kind="primary" onClick={() => go('vorbereitung')}>Finale starten</Button><p>Zwei Personen, zwei Zettel. Wer blufft besser?</p></>}
+            : <><Button kind="primary" onClick={() => go('vorbereitung')}>Finale starten</Button><p>Ihr braucht zwei Stifte und zwei Zettel.</p></>}
           {damaged && <p className="notice" role="alert">Die gespeicherte Partie lässt sich nicht fortsetzen. Sie ist beschädigt oder wurde nach den früheren Regeln begonnen. Ein neues Finale ersetzt sie.</p>}
           {save === 'unavailable' && <p className="notice" role="alert">Der Browser stellt keinen Speicher bereit. Ihr könnt spielen, aber nach dem Schließen des Tabs ist die Partie weg.</p>}
         </div>

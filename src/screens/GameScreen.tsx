@@ -185,7 +185,6 @@ function Scene({ s, send, onCorrect, onLeave, onRematch }: { s: Session; send: S
   }
 }
 
-/** Gefalteter Zettel. Was darauf steht, weiß nur, wer ihn geschrieben hat. */
 function Sealed({ s, id, shaking = false }: { s: Session; id: PlayerId; shaking?: boolean }) {
   const p = s.players[id];
   return <div className="sealed-slip" data-shaking={shaking} style={{ '--c': p.color } as CSSProperties} aria-hidden="true"><Avatar id={p.avatar} color={p.color} mood={shaking ? 'focus' : 'neutral'} /><i>?</i></div>;
@@ -429,9 +428,9 @@ function Summary({ s, send, onCorrect }: { s: Session; send: Send; onCorrect: ()
   const a = s.players[chal].name, b = s.players[other(chal)].name;
   const { p1, p2 } = s.scores;
   const over = determineOutcome(s);
-  const story = last.doubt === null ? `${a} holt den entscheidenden Punkt.` : last.doubt === false ? `${a} hat ${b} geglaubt. Der Zettel bleibt verdeckt.` : last.champion ? `${a} hat gezweifelt, aber ${b} lag richtig. Eine Münze ist weg.` : `${a} hat zu Recht gezweifelt und behält die Münze.`;
+  const story = last.doubt === null ? `${a} holt den letzten Punkt und gewinnt.` : last.doubt === false ? `${a} hat ${b} geglaubt. Der Zettel bleibt verdeckt.` : last.champion ? `${a} hat gezweifelt, aber ${b} lag richtig. Eine Münze ist weg.` : `${a} hat zu Recht gezweifelt und behält die Münze.`;
   return (
-    <Panel className="summary" title={over ? 'Die Entscheidung ist gefallen' : p1 === p2 ? 'Gleichstand' : `${s.players[p1 > p2 ? 'p1' : 'p2'].name} führt`} sub={`${story}${last.corrected ? ' Diese Wertung wurde gemeinsam korrigiert.' : ''}`}
+    <Panel className="summary" title={over ? 'Das Finale ist entschieden' : p1 === p2 ? 'Gleichstand' : `${s.players[p1 > p2 ? 'p1' : 'p2'].name} führt`} sub={`${story}${last.corrected ? ' Diese Wertung wurde gemeinsam korrigiert.' : ''}`}
       actions={<><Button kind="quiet" onClick={onCorrect}>Letzte Wertung korrigieren</Button><Button kind="primary" onClick={() => send({ type: 'CONTINUE' })}>{over ? 'Ergebnis verkünden' : 'Nächste Frage'}</Button></>}>
       <Race s={s} />
     </Panel>
@@ -478,7 +477,6 @@ function Finish({ s, onLeave, onRematch }: { s: Session; onLeave: () => void; on
     </Panel>
   );
 }
-/** Entscheidende Momente, ausschließlich aus verbuchten Runden abgeleitet. */
 function Moments({ s }: { s: Session }) {
   if (s.outcome?.reason === 'aborted' || !s.committed.length) return null;
   const out: string[] = [];
@@ -487,7 +485,7 @@ function Moments({ s }: { s: Session }) {
   const doubts = s.committed.filter((r) => r.doubt), hits = doubts.filter((r) => r.champion === false).length, trusted = s.committed.filter((r) => r.doubt === false).length;
   out.push(`${a}: ${s.committed.filter((r) => r.challenger).length} von ${n} Fragen richtig.`);
   out.push(doubts.length ? `${a} hat ${times(doubts.length)} gezweifelt, davon ${times(hits)} zu Recht.` : `${a} hat nie gezweifelt.`);
-  if (trusted) out.push(`${b} wurde ${times(trusted)} geglaubt. Ob das immer stimmte, steht nur auf den Zetteln.`);
+  if (trusted) out.push(`${b} wurde ${times(trusted)} geglaubt.`);
   return <ul className="moments">{out.map((t) => <li key={t}>{t}</li>)}</ul>;
 }
 const times = (n: number) => (n === 0 ? 'keinmal' : n === 1 ? 'einmal' : `${n}-mal`);

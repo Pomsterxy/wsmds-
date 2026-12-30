@@ -1,5 +1,5 @@
 import type { Question } from '../questions/types';
-export const formatNumber = (n: number, year = false) => (year ? String(n) : new Intl.NumberFormat('de-DE', { maximumFractionDigits: 6 }).format(n));
+const formatNumber = (n: number, year = false) => (year ? String(n) : new Intl.NumberFormat('de-DE', { maximumFractionDigits: 6 }).format(n));
 /** Jahreszahlen ohne Tausenderpunkt. */
 const isYear = (q: Question) => /\bJahr\b/.test(q.prompt) && !q.unit;
 export function formatAnswer(q: Question): string {

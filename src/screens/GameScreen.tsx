@@ -67,7 +67,7 @@ function Stage({ session: s, lockLost, onLeave, onRematch }: { session: Session;
         <div className="step" key={token}><Scene s={s} send={send} onCorrect={() => setDialog('correct')} onLeave={onLeave} onRematch={() => onRematch(s)} /></div>
       </main>
 
-      {s.phase === 'FINISH' && s.outcome?.winner && <Confetti colors={['#ffd166', '#ef7b6c', '#7fd1b0', s.players[s.outcome.winner].color, '#5a63b8']} amount={confettiAmount()} />}
+      {s.phase === 'FINISH' && s.outcome?.winner && <Confetti colors={['#ffd166', '#ef7b6c', '#7fd1b0', s.players[s.outcome.winner].color, '#2d4f82']} amount={confettiAmount()} />}
 
       {lockLost ? (
         <Dialog title="In einem anderen Tab geöffnet" onClose={onLeave} closable={false}>
@@ -251,7 +251,7 @@ function Thinking({ s, send }: { s: Session; send: Send }) {
           </button>
         ))}
       </div></>}>
-      {r.number === 1 && <p className="muted">Keine Ahnung? Leeren Zettel falten, bestätigen, nichts anmerken lassen.</p>}
+      {r.number === 1 && <p className="muted">Keine Ahnung? Leeren Zettel falten und bestätigen.</p>}
     </QuestionView>
   );
 }

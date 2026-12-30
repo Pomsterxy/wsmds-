@@ -6,10 +6,11 @@ Die Vorgaben F-01 bis F-36 stammen aus dem Master-Prompt. Hier stehen die Festle
 |---|---|---|
 | Moderationsfigur | „Margot“, eine trockene Quizmasterin mit rostrotem Bob, runder Brille und Karten | Ersetzt das Maskottchen „Kegel“, das zu kindlich wirkte. Blick und offene Hand zeigen auf die Person, die dran ist |
 | Moderationstexte | Jeder Satz sagt, was passiert ist oder wer handelt. Serien, Bluffs, letzte Münze und Führungswechsel kommen aus dem verbuchten Rundenverlauf (`src/moderator/remarks.ts`) | Keine Füllsätze, keine erfundenen Tatsachen, kein Spott über falsche Antworten |
+| Formensprache | Papier hat Ecken, rund sind nur Münzen, Figuren, Schalter und runde Symboltasten. Keine Schatten unter Flächen, keine Farbverläufe | Die Gestaltung kommt aus Zettel, Karteikarte und Strichliste statt aus gleichförmigen runden Karten |
 | Gestaltung | Die Fläche gehört farblich der Person, die dran ist. Gelb nur für Münzen und Licht, Hauptknöpfe dunkelblau und unten | Aus der Entfernung erkennbar, wer handeln muss. Pastellfarben wie im Master-Prompt verlangt |
-| Moderationskarte | Thema und Frage sind zwei Seiten derselben Karte, dazu elf eigene Themenbilder | Füllt die Fläche mit Inhalt statt Leere und trennt Thema, Frage und Auflösung (Zettel) klar |
+| Moderationskarte | Thema und Frage sind zwei Seiten derselben linierten Karteikarte, dazu elf eigene Themenbilder | Füllt die Fläche mit Inhalt statt Leere und trennt Thema, Frage und Auflösung (Zettel) klar |
 | Aufbau der Bühne | Ein Studio als Hintergrund, davor ein Blatt mit Inhalt und Tasten | Ersetzt gestapelte Farbbalken, hält Handlungen in Daumennähe |
-| Dunkles Design | Folgt dem Gerät, abendliches Indigo statt Schwarz. Zettel, Münzen und Spielerfarben bleiben hell | Blendet abends nicht. Hell bleibt die pastellfarbene Grundgestaltung aus dem Master-Prompt |
+| Dunkles Design | Folgt dem Gerät, Nachtblau und dunkles Rosa statt Schwarz. Zettel, Münzen und Spielerfarben bleiben hell | Blendet abends nicht. Hell bleibt die pastellfarbene Grundgestaltung aus dem Master-Prompt |
 | Bildschirm und Vibration | Wake Lock und Vibration API, beide ohne Meldung übergangen, wenn sie fehlen | Beim Schreiben auf Papier berührt niemand das Gerät, der Bildschirm ginge sonst aus |
 | Stimme | Vorab mit Supertonic 3 erzeugt (Stimme F4), als MP3 beigelegt. Gerätestimme nur für eigene Fragen und als Ersatz | Gerätestimmen klingen je nach Gerät blechern oder fehlen. Ein Online-Dienst bräuchte einen Schlüssel und Internet, das Modell im Browser über 100 MB |
 | Namen in der Sprache | Gesprochen „Showmaster“ und „Herausforderer“, sichtbar der Name | Zwei verschiedene Stimmen in einem Satz klängen schlechter als eine Rolle |

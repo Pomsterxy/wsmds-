@@ -1,5 +1,14 @@
 # Versionshinweise
 
+## 2.5.0
+
+- Neue Gestaltung aus den Dingen, mit denen ihr spielt: Fragen stehen auf einer linierten Karteikarte, Punkte zählt eine Strichliste.
+- Lavendel, runde Karten, Schatten und Farbverläufe sind weg. Die Kulisse ist altrosa, die Kartenrückseiten sind rot.
+- Der Punktestand trägt auch am Telefon die Farben der beiden Personen.
+- Die großen Tasten am unteren Rand füllen die ganze Breite.
+- Einstellungen, Vorbereitung und Fragenliste sind durch Linien gegliedert statt durch Kästen.
+- Das dunkle Design ist angepasst. Spielablauf, Regeln und gespeicherte Daten sind unverändert.
+
 ## 2.4.1
 
 - 25 Ansagen von Margot umgeschrieben und neu aufgenommen: weniger Sprüche und Pathos, klarere Ansagen.

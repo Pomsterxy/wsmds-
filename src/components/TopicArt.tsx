@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-const INK = '#1d2547', W = '#fff', L = '#c9c1f3', C = '#f08a72', M = '#7fd1b0', S = '#8db8f5', LAMP = '#ffd166';
+const INK = '#1d2547', W = '#fff', L = '#f3c4bc', C = '#f8b878', M = '#7fd1b0', S = '#8db8f5', LAMP = '#ffd166';
 const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 /** Eigene Zeichnungen für die Themen des Grundpools. Eigene Kategorien bekommen den gefalteten Zettel. */
 const ART: Record<string, ReactNode> = {

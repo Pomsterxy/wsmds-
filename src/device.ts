@@ -44,7 +44,7 @@ export function useAppearance(s: Settings) {
       const dark = isDark(s.theme);
       root.dataset.motion = s.reduceMotion || still.matches ? 'none' : s.motion;
       root.dataset.theme = dark ? 'dark' : 'light';
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#141833' : '#f4f1ff');
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#54303a' : '#f3c4bc');
     };
     apply();
     root.dataset.contrast = s.highContrast ? 'high' : 'normal';

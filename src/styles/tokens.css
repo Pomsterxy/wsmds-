@@ -2,8 +2,8 @@
   color-scheme: light;
   /* Farben. --ink ist Text, --fill die Fläche der wichtigsten Taste. --on-tint steht auf Spielerfarben, Gelb und Papier und bleibt immer dunkel. */
   --ink: #1d2547; --ink-2: #434c70; --fill: #1d2547; --fill-2: #323c6c; --on-fill: #ffffff; --on-tint: #1d2547;
-  --paper: #f4f1ff; --surface: #ffffff; --studio: #d8cff6; --line: #cfcbe6; --line-strong: #7f86ab; --tone: #e8e3fa; --tone-2: #dad3f4; --off: #8a90ae; --soft: rgb(56 68 156 / .13);
-  --lavender: #e4ddfb; --lamp: #ffd166; --focus: #2f49c9; --indigo: #38449c;
+  --paper: #ffffff; --surface: #ffffff; --studio: #f3c4bc; --sheet: #fbe9e5; --line: #dccdc9; --line-strong: #7f829b; --tone: #f7e6e2; --tone-2: #efd3cd; --off: #8a8c9e; --soft: rgb(29 37 71 / .1); --rule: #c4d8f3;
+  --lamp: #ffd166; --beam: #ffe08f; --focus: #2f49c9; --red: #b23a2a;
   --good: #14694b; --bad: #a3303a; --bad-bg: #fbe0e0; --warn-bg: #ffefc4;
   /* Schrift */
   --display: 'Gabarito Variable', system-ui, sans-serif;
@@ -12,20 +12,19 @@
   --fs-s: .9rem; --fs-m: 1.0625rem; --fs-l: 1.3rem; --fs-xl: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem); --fs-2xl: clamp(1.9rem, 1.2rem + 2.9vw, 3.5rem);
   /* Abstände */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
-  /* Rundungen: je größer die Fläche, desto runder */
-  --r-s: 12px; --r-m: 18px; --r-l: 26px; --r-xl: 32px;
-  --float: 0 18px 44px -20px rgb(29 37 71 / .45);
+  /* Papier hat Ecken. Rund sind nur Münzen, Figuren und Schalter. */
+  --r: 4px;
   /* Bewegung */
   --t-fast: .14s; --t: .34s; --t-slow: .6s; --ease: cubic-bezier(.2, .8, .3, 1); --spring: linear(0, .36 12%, .78 24%, 1.02 36%, 1.07 46%, 1.03 60%, .99 76%, 1);
 }
 :root[data-theme=dark] {
   color-scheme: dark;
   --ink: #f2efff; --ink-2: #bdc1e0; --fill: #f2efff; --fill-2: #ffffff; --on-fill: #1d2547;
-  --paper: #141833; --surface: #242b57; --studio: #2c2c62; --line: #3d4577; --line-strong: #959dcb; --tone: #2b3265; --tone-2: #38407a; --off: #767ea9; --soft: rgb(242 239 255 / .14);
-  --lavender: #2f3568; --focus: #a9baff; --indigo: #424eb0;
-  --bad-bg: #4b2540; --float: 0 18px 44px -16px rgb(0 0 0 / .7);
+  --paper: #161b2d; --surface: #212940; --studio: #54303a; --sheet: #2b2636; --line: #434d6b; --line-strong: #98a2c0; --tone: #2d3751; --tone-2: #3b4664; --off: #7681a0; --rule: #37486b; --soft: rgb(242 239 255 / .14);
+  --beam: #7d6437; --focus: #a9baff; --red: #a03325;
+  --bad-bg: #4b2540;
 }
-:root[data-contrast=high] { --ink: #0a0f28; --ink-2: #252c4d; --fill: #0a0f28; --line: #5b6288; --line-strong: #0a0f28; --tone: #e6e2f3; }
+:root[data-contrast=high] { --ink: #0a0f28; --ink-2: #252c4d; --fill: #0a0f28; --line: #5b6288; --line-strong: #0a0f28; --tone: #f3e4e0; }
 :root[data-theme=dark][data-contrast=high] { --ink: #ffffff; --ink-2: #e6e8fa; --fill: #ffffff; --paper: #070a1c; --surface: #10142f; --line: #a5abd0; --line-strong: #ffffff; --tone: #232a55; }
 :root[data-motion=subtle] { --t: .18s; --t-slow: .22s; --spring: var(--ease); }
 :root[data-motion=none] { --t-fast: 0s; --t: 0s; --t-slow: 0s; }

@@ -1,4 +1,4 @@
-# Testbericht, Version 2.4.1
+# Testbericht, Version 2.5.0
 
 Ausgeführt am 30.12.2026 in einem Linux-Container mit Node.js 22.24 und dem Chromium von Playwright 1.63 (ohne sichtbares Fenster).
 

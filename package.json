@@ -1,6 +1,6 @@
 {
   "name": "finale-das-duell",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
   "description": "Eigenständiges Quiz-Finale für zwei Personen an einem Gerät. Offline-fähige PWA.",

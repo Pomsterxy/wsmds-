@@ -3,7 +3,7 @@ export type HostMood = 'idle' | 'greet' | 'read' | 'think' | 'tension' | 'surpri
 export type HostLook = 'left' | 'right' | 'front';
 type Pose = 'rest' | 'cards' | 'open' | 'chin' | 'up';
 
-const INK = '#1d2547', SUIT = '#38449c', SUIT_DARK = '#283178', SKIN = '#efb795', SKIN_DARK = '#dd9c78', HAIR = '#c8452f', HAIR_DARK = '#a23522', LIPS = '#a8303a';
+const INK = '#1d2547', SUIT = '#2d4f82', SUIT_DARK = '#1f3860', SKIN = '#efb795', SKIN_DARK = '#dd9c78', HAIR = '#c8452f', HAIR_DARK = '#a23522', LIPS = '#a8303a';
 const MOUTH: Record<HostMood, string> = {
   idle: 'M108 122q12 6 25-2', greet: 'M105 118q15 15 30 0z', read: 'M110 122h20', think: 'M110 124q10-5 19-1', tension: 'M109 123h22', surprise: 'M114 122a6 7 0 1012 0 6 7 0 10-12 0',
   approve: 'M105 119q16 12 31-2', comfort: 'M110 124q10-6 20 0', cheer: 'M103 115h34q-3 18-17 18t-17-18z', farewell: 'M106 119q14 11 28 0',
@@ -30,7 +30,7 @@ function Arm({ pose, left = false }: { pose: Pose; left?: boolean }) {
   return (
     <g transform={left ? 'matrix(-1 0 0 1 240 0)' : undefined}>
       <g className="h-arm" key={pose} data-pose={pose}>
-        {pose === 'cards' && <g><path d="M92 200l48-7 7 42-48 8z" fill="#cbc4e6" /><path d="M88 205l48-7 7 42-48 8z" fill="#fff" /><path d="M96 215l30-4M98 224l22-3" stroke="#b5add6" strokeWidth="3" strokeLinecap="round" /></g>}
+        {pose === 'cards' && <g><path d="M92 200l48-7 7 42-48 8z" fill="#c9d3e2" /><path d="M88 205l48-7 7 42-48 8z" fill="#fff" /><path d="M96 215l30-4M98 224l22-3" stroke="#9db3d4" strokeWidth="3" strokeLinecap="round" /></g>}
         <path d={SLEEVE[pose]} stroke={SUIT_DARK} strokeWidth="25" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         {h && <g transform={`translate(${h[0]} ${h[1]}) rotate(${h[2]})`}>
           <path d="M-9 13h18" stroke="#fff" strokeWidth="7" />
